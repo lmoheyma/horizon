@@ -27,7 +27,8 @@ function lireStock(login: string): Stock | null {
 
 export function lireEtats(login: string): Record<string, EtatConcept> {
   const stock = lireStock(login) ?? { lus: [], compris: [] }
-  const etats: Record<string, EtatConcept> = {}
+  // Sans prototype : une cle comme « __proto__ » reste une cle ordinaire.
+  const etats: Record<string, EtatConcept> = Object.create(null)
   for (const cle of stock.lus) etats[cle] = 'lu'
   for (const cle of stock.compris) etats[cle] = 'compris'
   return etats

@@ -42,7 +42,8 @@ export function lirePlan(login: string): Plan {
   } catch {
     return {}
   }
-  const plan: Plan = {}
+  // Sans prototype : un slug comme « __proto__ » reste une cle ordinaire.
+  const plan: Plan = Object.create(null)
   if (typeof val !== 'object' || val === null || Array.isArray(val)) return plan
   for (const [slug, note] of Object.entries(val)) {
     if (slug !== '' && (note === 80 || note === 100 || note === 125)) plan[slug] = note
