@@ -22,6 +22,9 @@ import { effacerSession, exigerSession } from './session.js'
 
 type Quoi = 'accueil' | 'projets' | 'progression' | 'cluster' | 'pairs'
 type Cohorte = 'me' | 'catalogue' | 'scale' | 'evenements' | 'locations' | 'cluster' | 'pairs'
+// Donnee de reference, non personnelle : gardee perimee pour degrader, absente de « lu il y a ».
+// Toute autre cohorte, y compris une nouvelle, est personnelle et purgee a 60 s.
+const estReference = (cohorte: Cohorte) => cohorte === 'catalogue'
 
 const FUSEAU = 'Europe/Paris' as const
 const JOUR_MS = 86_400_000
@@ -133,7 +136,7 @@ class Lecture {
     const { cache } = this.deps
     let valeur: T
     try {
-      valeur = await cache.getOrSet(cle, fabrique, cohorte === 'catalogue' ? {} : PURGE_PERSONNELLE)
+      valeur = await cache.getOrSet(cle, fabrique, estReference(cohorte) ? {} : PURGE_PERSONNELLE)
     } catch (e) {
       const perimee = cache.getStale<T>(cle)
       if (!(e instanceof UpstreamUnavailable || e instanceof QuotaExhausted) || perimee === undefined) throw e
@@ -141,8 +144,7 @@ class Lecture {
       this.perime = Math.max(this.perime ?? 0, cache.staleAge(cle)!)
       valeur = perimee
     }
-    // Le catalogue (reference, relu chaque heure) ne compte pas dans « lu il y a ».
-    if (cohorte !== 'catalogue') this.ages.push(cache.staleAge(cle) ?? 0)
+    if (!estReference(cohorte)) this.ages.push(cache.staleAge(cle) ?? 0)
     return valeur
   }
 
