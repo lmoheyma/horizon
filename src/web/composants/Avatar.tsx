@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react'
 
-// Photo de profil ; les URLs cdn.intra.42.fr passent par le relais authentifie /api/avatar.
-// Une image absente ou qui ne charge pas devient l'initiale du login.
+// Photo de profil, toujours par le relais authentifie /api/avatar. Une image absente, hors de
+// cdn.intra.42.fr (la CSP la bloquerait de toute facon) ou qui ne charge pas devient l'initiale.
+const CDN = 'https://cdn.intra.42.fr/'
 export function Avatar({ url, login }: { url: string | null; login: string }) {
   const [casse, setCasse] = useState(false)
   useEffect(() => setCasse(false), [url])
   const base = 'flex size-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-raised'
-  if (!url || casse) {
+  if (!url || !url.startsWith(CDN) || casse) {
     return <span className={`${base} font-titre text-[11px] font-bold text-bone uppercase`}>{login.charAt(0)}</span>
   }
-  const src = url.startsWith('https://cdn.intra.42.fr/') ? `/api/avatar?u=${encodeURIComponent(url)}` : url
   return (
     <img
-      src={src}
+      src={`/api/avatar?u=${encodeURIComponent(url)}`}
       alt=""
       width={28}
       height={28}
