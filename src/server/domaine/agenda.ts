@@ -1,17 +1,11 @@
 // Agenda (corrections) et « alerte du jour ». Module pur : l'instant
 // courant est toujours un parametre, jamais Date.now().
+import type * as Json from '../../partage/ecrans.js'
 import type { Projet, ScaleTeam } from '../api42/modeles.js'
 
-export type Entree = {
-  genre: 'je_corrige' | 'on_me_corrige'
-  debut: Date
-  fin: Date | null
-  titre: string
-  sousTitre: string
-  lienIntra: string
-}
-
-export type AlerteBlackhole = { genre: 'blackhole'; joursRestants: number; titre: string }
+export type AlerteBlackhole = Json.AlerteBlackhole
+// Json.Entree avec de vraies dates : converties en ISO a la sortie de l'API.
+export type Entree = Omit<Json.Entree, 'debut' | 'fin'> & { debut: Date; fin: Date | null }
 
 const HEURE = 3_600_000
 const JOUR = 24 * HEURE

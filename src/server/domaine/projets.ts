@@ -1,19 +1,10 @@
 // File de projets du visiteur (cursus 21) : ce qu'il fait, ce qu'il peut
 // commencer, ce qui vient ensuite. Pur : l'horloge est un parametre.
 import { ALTERNANCE } from '../../partage/rncp/evaluer.js'
+import type { LigneProjet } from '../../partage/ecrans.js'
 import type { Projet, ProjetUser } from '../api42/modeles.js'
 
-export type LigneProjet = {
-  projetId: number
-  nom: string
-  slug: string
-  xp: number // difficulte ; 0 quand le catalogue ne la donne pas
-  equipe: 'seul' | 'equipe' | null
-  statut: 'en_cours' | 'en_correction' | 'inscriptible' | 'retry' | 'ensuite'
-  detail: string
-  repousseHorizon: boolean
-  debloque: string[] // noms des enfants directs
-}
+export type { LigneProjet } from '../../partage/ecrans.js'
 
 export type FileDeProjets = { enCours: LigneProjet[]; inscriptibles: LigneProjet[]; ensuite: LigneProjet[] }
 

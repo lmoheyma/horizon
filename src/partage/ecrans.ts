@@ -32,12 +32,12 @@ export type LigneProjet = {
   projetId: number
   nom: string
   slug: string
-  xp: number
+  xp: number // difficulte ; 0 quand le catalogue ne la donne pas
   equipe: 'seul' | 'equipe' | null
   statut: 'en_cours' | 'en_correction' | 'inscriptible' | 'retry' | 'ensuite'
   detail: string
   repousseHorizon: boolean
-  debloque: string[]
+  debloque: string[] // noms des enfants directs
 }
 
 export type ProjetAccueil = LigneProjet & { debut: string | null; examen: boolean; docs: DocsProjet | null }
