@@ -4,7 +4,7 @@ import type { ProjetListe } from '../../partage/docs'
 import type { Projets } from '../../partage/ecrans'
 import { ErreurHttp, lireListeDocs, lireProjets } from '../api'
 import { useSession } from '../useSession'
-import { sections } from './BarreHaute'
+import { CLASSEMENT, sections } from './BarreHaute'
 
 // Sans accents ni majuscules : « mini » trouve « Minishell ».
 export const normaliser = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -100,6 +100,16 @@ export function Palette({ fermer }: { fermer: () => void }) {
       nom: s.nom,
       choisir: () => aller(s.chemin),
     })),
+    {
+      groupe: 'NAVIGATION' as const,
+      id: 'nav-classement',
+      nom: 'Classement',
+      action: '42ranking.fr ↗',
+      choisir: () => {
+        fermer()
+        window.open(CLASSEMENT, '_blank', 'noopener')
+      },
+    },
   ]
   const mots = normaliser(requete).split(/\s+/).filter(Boolean)
   const visibles = entrees.filter((e) => {

@@ -75,6 +75,17 @@ test('« minish » filtre sur Minishell', async () => {
   expect(dans().queryByText('NAVIGATION')).toBeNull()
 })
 
+test('« Classement » ouvre 42ranking dans un nouvel onglet et ferme la palette', async () => {
+  const ouvrirFenetre = vi.fn()
+  vi.stubGlobal('open', ouvrirFenetre)
+  monter()
+  await ouvrir()
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classement' } })
+  fireEvent.click(screen.getByRole('option', { name: /Classement.*42ranking\.fr/ }))
+  expect(ouvrirFenetre).toHaveBeenCalledWith('https://42ranking.fr/', '_blank', 'noopener')
+  expect(document.querySelector('dialog')).toBeNull()
+})
+
 test('↵ sur l’item Objectif RNCP navigue vers /projets et ferme', async () => {
   monter()
   await ouvrir()
