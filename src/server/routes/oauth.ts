@@ -9,7 +9,8 @@ import type { Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
 import { hashLogin } from '../observabilite.js'
 import { decoderState, encoderState, expiresAtDepuis, type SessionData } from '../session.js'
-import { cleMe, COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
+import { cleMe } from '../cachePersonnel.js'
+import { COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
 
 const LOGGER = 'oauth'
 const INDISPONIBLE = "L'intra 42 ne repond pas. Reessaie dans un instant."

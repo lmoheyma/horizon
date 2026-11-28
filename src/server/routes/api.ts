@@ -4,7 +4,8 @@ import type { Blackhole } from '../../partage/ecrans.js'
 import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import { cursusDe, type Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
-import { cleMe, effacerSession, exigerSession } from './session.js'
+import { cleMe } from '../cachePersonnel.js'
+import { effacerSession, exigerSession } from './session.js'
 
 const JOUR = 86400
 const isoJour = (d: Date) => d.toISOString().slice(0, 10)
