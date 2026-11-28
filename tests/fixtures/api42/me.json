@@ -1,0 +1,2604 @@
+{
+  "id": 424242,
+  "login": "user_1",
+  "url": "https://api.intra.42.fr/v2/users/user_1",
+  "kind": "student",
+  "image": {
+    "link": "https://example.test/u.jpg",
+    "versions": {
+      "small": "https://example.test/u-small.jpg"
+    }
+  },
+  "staff?": false,
+  "correction_point": 2,
+  "pool_month": "july",
+  "pool_year": "2023",
+  "location": null,
+  "wallet": 650,
+  "anonymize_date": "2029-10-22T00:00:00.000+02:00",
+  "data_erasure_date": "2029-10-22T00:00:00.000+02:00",
+  "created_at": "2023-06-23T09:50:53.910Z",
+  "updated_at": "2026-09-09T18:23:37.547Z",
+  "alumnized_at": null,
+  "alumni?": false,
+  "active?": true,
+  "groups": [],
+  "cursus_users": [
+    {
+      "id": 220562,
+      "begin_at": "2023-06-26T07:42:00.000Z",
+      "end_at": "2023-07-21T16:00:00.000Z",
+      "grade": "Pisciner",
+      "level": 10.03,
+      "skills": [
+        {
+          "id": 4,
+          "name": "Unix",
+          "level": 10.7
+        },
+        {
+          "id": 1,
+          "name": "Algorithms & AI",
+          "level": 8.36
+        },
+        {
+          "id": 3,
+          "name": "Rigor",
+          "level": 7.62
+        },
+        {
+          "id": 14,
+          "name": "Adaptation & creativity",
+          "level": 5.7
+        },
+        {
+          "id": 7,
+          "name": "Group & interpersonal",
+          "level": 1.52
+        }
+      ],
+      "cursus_id": 9,
+      "has_coalition": true,
+      "blackholed_at": null,
+      "created_at": "2023-06-23T09:50:54.673Z",
+      "updated_at": "2023-06-23T09:50:54.673Z",
+      "user": {
+        "id": 424242,
+        "login": "user_1",
+        "url": "https://api.intra.42.fr/v2/users/user_1",
+        "kind": "student",
+        "image": {
+          "link": "https://example.test/u.jpg",
+          "versions": {
+            "small": "https://example.test/u-small.jpg"
+          }
+        },
+        "staff?": false,
+        "correction_point": 2,
+        "pool_month": "july",
+        "pool_year": "2023",
+        "location": null,
+        "wallet": 650,
+        "anonymize_date": "2029-10-22T00:00:00.000+02:00",
+        "data_erasure_date": "2029-10-22T00:00:00.000+02:00",
+        "created_at": "2023-06-23T09:50:53.910Z",
+        "updated_at": "2026-09-09T18:23:37.547Z",
+        "alumnized_at": null,
+        "alumni?": false,
+        "active?": true
+      },
+      "cursus": {
+        "id": 9,
+        "created_at": "2015-11-04T10:58:13.979Z",
+        "name": "C Piscine",
+        "slug": "c-piscine",
+        "kind": "piscine"
+      }
+    },
+    {
+      "id": 228433,
+      "begin_at": "2023-11-06T08:42:00.000Z",
+      "end_at": null,
+      "grade": "Transcender",
+      "level": 21.06,
+      "skills": [
+        {
+          "id": 16,
+          "name": "Company experience",
+          "level": 16.88
+        },
+        {
+          "id": 1,
+          "name": "Algorithms & AI",
+          "level": 15.86
+        },
+        {
+          "id": 3,
+          "name": "Rigor",
+          "level": 14.84
+        },
+        {
+          "id": 7,
+          "name": "Group & interpersonal",
+          "level": 14.23
+        },
+        {
+          "id": 10,
+          "name": "Network & system administration",
+          "level": 12.81
+        },
+        {
+          "id": 6,
+          "name": "Web",
+          "level": 9.43
+        },
+        {
+          "id": 17,
+          "name": "Object-oriented programming",
+          "level": 7.58
+        },
+        {
+          "id": 15,
+          "name": "Technology integration",
+          "level": 5.9399999999999995
+        },
+        {
+          "id": 12,
+          "name": "DB & Data",
+          "level": 5.72
+        },
+        {
+          "id": 14,
+          "name": "Adaptation & creativity",
+          "level": 5.39
+        },
+        {
+          "id": 2,
+          "name": "Imperative programming",
+          "level": 5.22
+        },
+        {
+          "id": 4,
+          "name": "Unix",
+          "level": 4.48
+        },
+        {
+          "id": 11,
+          "name": "Security",
+          "level": 4.33
+        },
+        {
+          "id": 13,
+          "name": "Organization",
+          "level": 4.33
+        },
+        {
+          "id": 8,
+          "name": "Functional programming",
+          "level": 3.84
+        },
+        {
+          "id": 5,
+          "name": "Graphics",
+          "level": 3.42
+        }
+      ],
+      "cursus_id": 21,
+      "has_coalition": true,
+      "blackholed_at": null,
+      "created_at": "2023-08-04T15:04:39.199Z",
+      "updated_at": "2023-08-04T15:04:39.199Z",
+      "user": {
+        "id": 424242,
+        "login": "user_1",
+        "url": "https://api.intra.42.fr/v2/users/user_1",
+        "kind": "student",
+        "image": {
+          "link": "https://example.test/u.jpg",
+          "versions": {
+            "small": "https://example.test/u-small.jpg"
+          }
+        },
+        "staff?": false,
+        "correction_point": 2,
+        "pool_month": "july",
+        "pool_year": "2023",
+        "location": null,
+        "wallet": 650,
+        "anonymize_date": "2029-10-22T00:00:00.000+02:00",
+        "data_erasure_date": "2029-10-22T00:00:00.000+02:00",
+        "created_at": "2023-06-23T09:50:53.910Z",
+        "updated_at": "2026-09-09T18:23:37.547Z",
+        "alumnized_at": null,
+        "alumni?": false,
+        "active?": true
+      },
+      "cursus": {
+        "id": 21,
+        "created_at": "2019-07-29T08:45:17.896Z",
+        "name": "42cursus",
+        "slug": "42cursus",
+        "kind": "main"
+      }
+    }
+  ],
+  "projects_users": [
+    {
+      "id": 5109839,
+      "occurrence": 0,
+      "final_mark": null,
+      "status": "in_progress",
+      "validated?": null,
+      "current_team_id": 7671216,
+      "project": {
+        "id": 2745,
+        "name": "Call Me Maybe",
+        "slug": "42cursus-call-me-maybe",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": null,
+      "marked": false,
+      "retriable_at": null,
+      "created_at": "2026-09-09T16:47:03.773Z",
+      "updated_at": "2026-09-09T16:49:39.182Z"
+    },
+    {
+      "id": 4874952,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 7361093,
+      "project": {
+        "id": 2372,
+        "name": "Leaffliction",
+        "slug": "leaffliction",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-04-09T21:50:36.168Z",
+      "marked": true,
+      "retriable_at": "2026-04-12T21:50:36.710Z",
+      "created_at": "2026-04-09T18:52:53.844Z",
+      "updated_at": "2026-04-09T21:50:37.261Z"
+    },
+    {
+      "id": 4872480,
+      "occurrence": 0,
+      "final_mark": 116,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 7357762,
+      "project": {
+        "id": 1427,
+        "name": "music-room",
+        "slug": "42cursus-music-room",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-04-08T19:01:09.501Z",
+      "marked": true,
+      "retriable_at": "2026-04-11T19:01:10.044Z",
+      "created_at": "2026-04-08T13:43:39.973Z",
+      "updated_at": "2026-04-08T19:01:10.631Z"
+    },
+    {
+      "id": 4279053,
+      "occurrence": 0,
+      "final_mark": 111,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 7278033,
+      "project": {
+        "id": 2098,
+        "name": "ft_kalman",
+        "slug": "ft_kalman",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-03-30T18:17:37.003Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2025-05-04T13:15:39.123Z",
+      "updated_at": "2026-03-30T18:17:37.672Z"
+    },
+    {
+      "id": 4836470,
+      "occurrence": 0,
+      "final_mark": 115,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 7310786,
+      "project": {
+        "id": 1428,
+        "name": "red-tetris",
+        "slug": "42cursus-red-tetris",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-03-13T20:56:42.598Z",
+      "marked": true,
+      "retriable_at": "2026-03-16T20:56:43.212Z",
+      "created_at": "2026-03-12T17:57:34.490Z",
+      "updated_at": "2026-03-13T20:56:43.768Z"
+    },
+    {
+      "id": 4692139,
+      "occurrence": 0,
+      "final_mark": 98,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 7128353,
+      "project": {
+        "id": 1649,
+        "name": "Work Experience II - Peer Video",
+        "slug": "work-experience-ii-work-experience-ii-peer-video",
+        "parent_id": 1644
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-12-12T20:51:21.690Z",
+      "marked": true,
+      "retriable_at": "2025-12-12T20:51:23.096Z",
+      "created_at": "2025-12-11T15:03:24.501Z",
+      "updated_at": "2025-12-12T20:51:23.118Z"
+    },
+    {
+      "id": 4307596,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6581523,
+      "project": {
+        "id": 1644,
+        "name": "Work Experience II",
+        "slug": "work-experience-ii",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-12-12T20:51:21.994Z",
+      "marked": true,
+      "retriable_at": "2025-12-15T20:51:23.030Z",
+      "created_at": "2025-05-23T12:59:31.355Z",
+      "updated_at": "2025-12-12T20:51:23.052Z"
+    },
+    {
+      "id": 4307952,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6581987,
+      "project": {
+        "id": 1648,
+        "name": "Work Experience II - Company Final Evaluation",
+        "slug": "work-experience-ii-work-experience-ii-company-final-evaluation",
+        "parent_id": 1644
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-12-11T15:02:11.016Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2025-05-23T19:47:07.888Z",
+      "updated_at": "2025-12-11T15:02:11.103Z"
+    },
+    {
+      "id": 4307951,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6581986,
+      "project": {
+        "id": 1647,
+        "name": "Work Experience II - Company Mid Evaluation",
+        "slug": "work-experience-ii-work-experience-ii-company-mid-evaluation",
+        "parent_id": 1644
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-10-08T21:45:36.631Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2025-05-23T19:47:07.593Z",
+      "updated_at": "2025-10-08T21:45:36.691Z"
+    },
+    {
+      "id": 4463911,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6802444,
+      "project": {
+        "id": 2064,
+        "name": "Inception-of-Things",
+        "slug": "inception-of-things",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-08-11T13:40:21.762Z",
+      "marked": true,
+      "retriable_at": "2025-08-14T13:40:22.214Z",
+      "created_at": "2025-08-08T09:27:53.714Z",
+      "updated_at": "2025-08-11T13:40:22.267Z"
+    },
+    {
+      "id": 4453568,
+      "occurrence": 0,
+      "final_mark": null,
+      "status": "in_progress",
+      "validated?": null,
+      "current_team_id": 6786432,
+      "project": {
+        "id": 1433,
+        "name": "computorv2",
+        "slug": "42cursus-computorv2",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": null,
+      "marked": false,
+      "retriable_at": null,
+      "created_at": "2025-08-04T17:32:35.161Z",
+      "updated_at": "2025-08-04T17:34:13.695Z"
+    },
+    {
+      "id": 4307950,
+      "occurrence": 0,
+      "final_mark": 116,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6581985,
+      "project": {
+        "id": 1646,
+        "name": "Work Experience II - Duration",
+        "slug": "work-experience-ii-work-experience-ii-duration",
+        "parent_id": 1644
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-05-23T19:47:07.527Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2025-05-23T19:47:07.284Z",
+      "updated_at": "2025-05-23T19:47:07.567Z"
+    },
+    {
+      "id": 4307949,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6581984,
+      "project": {
+        "id": 1645,
+        "name": "Work Experience II - Contract Upload",
+        "slug": "work-experience-ii-work-experience-ii-contract-upload",
+        "parent_id": 1644
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-05-23T19:47:07.202Z",
+      "marked": true,
+      "retriable_at": "2025-05-23T19:47:07.243Z",
+      "created_at": "2025-05-23T19:47:06.977Z",
+      "updated_at": "2025-05-23T19:47:07.257Z"
+    },
+    {
+      "id": 4259942,
+      "occurrence": 0,
+      "final_mark": 115,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6518440,
+      "project": {
+        "id": 2551,
+        "name": "Learn2Slither",
+        "slug": "learn2slither",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-05-05T14:04:21.163Z",
+      "marked": true,
+      "retriable_at": "2025-05-08T14:04:21.729Z",
+      "created_at": "2025-04-21T15:46:31.651Z",
+      "updated_at": "2025-05-05T14:04:21.754Z"
+    },
+    {
+      "id": 4279054,
+      "occurrence": 0,
+      "final_mark": null,
+      "status": "in_progress",
+      "validated?": null,
+      "current_team_id": 6544423,
+      "project": {
+        "id": 1460,
+        "name": "total-perspective-vortex",
+        "slug": "42cursus-total-perspective-vortex",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": null,
+      "marked": false,
+      "retriable_at": null,
+      "created_at": "2025-05-04T13:16:03.960Z",
+      "updated_at": "2025-05-04T13:17:56.708Z"
+    },
+    {
+      "id": 4233917,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6482332,
+      "project": {
+        "id": 1457,
+        "name": "multilayer-perceptron",
+        "slug": "42cursus-multilayer-perceptron",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-04-16T15:38:00.953Z",
+      "marked": true,
+      "retriable_at": "2025-04-19T15:38:01.517Z",
+      "created_at": "2025-04-02T14:36:17.325Z",
+      "updated_at": "2025-04-16T15:38:01.532Z"
+    },
+    {
+      "id": 4212003,
+      "occurrence": 0,
+      "final_mark": 93,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6450899,
+      "project": {
+        "id": 1643,
+        "name": "Work Experience I - Peer Video",
+        "slug": "work-experience-i-work-experience-i-peer-video",
+        "parent_id": 1638
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-04-01T20:13:30.076Z",
+      "marked": true,
+      "retriable_at": "2025-04-01T20:13:31.307Z",
+      "created_at": "2025-03-17T15:15:21.385Z",
+      "updated_at": "2025-04-01T20:13:31.323Z"
+    },
+    {
+      "id": 3920494,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6040980,
+      "project": {
+        "id": 1638,
+        "name": "Work Experience I",
+        "slug": "work-experience-i",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-04-01T20:13:30.282Z",
+      "marked": true,
+      "retriable_at": "2025-04-01T20:13:31.255Z",
+      "created_at": "2024-09-12T15:32:40.556Z",
+      "updated_at": "2025-04-01T20:13:31.274Z"
+    },
+    {
+      "id": 3939074,
+      "occurrence": 0,
+      "final_mark": 123,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6068813,
+      "project": {
+        "id": 1642,
+        "name": "Work Experience I - Company Final Evaluation",
+        "slug": "work-experience-i-work-experience-i-company-final-evaluation",
+        "parent_id": 1638
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-03-17T15:13:38.702Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-09-20T09:20:53.258Z",
+      "updated_at": "2025-03-17T15:13:38.747Z"
+    },
+    {
+      "id": 4135154,
+      "occurrence": 0,
+      "final_mark": 105,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6341270,
+      "project": {
+        "id": 1453,
+        "name": "dslr",
+        "slug": "42cursus-dslr",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-02-21T19:35:01.561Z",
+      "marked": true,
+      "retriable_at": "2025-02-24T19:35:02.046Z",
+      "created_at": "2025-02-07T16:56:38.245Z",
+      "updated_at": "2025-02-21T19:35:02.503Z"
+    },
+    {
+      "id": 3939073,
+      "occurrence": 0,
+      "final_mark": 117,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6068812,
+      "project": {
+        "id": 1641,
+        "name": "Work Experience I - Company Mid Evaluation",
+        "slug": "work-experience-i-work-experience-i-company-mid-evaluation",
+        "parent_id": 1638
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-01-04T18:55:13.444Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-09-20T09:20:52.894Z",
+      "updated_at": "2025-01-04T18:55:13.491Z"
+    },
+    {
+      "id": 4046254,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6220647,
+      "project": {
+        "id": 2485,
+        "name": "Tokenizer",
+        "slug": "tokenizer",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-12-13T18:48:08.637Z",
+      "marked": true,
+      "retriable_at": "2024-12-16T18:48:09.022Z",
+      "created_at": "2024-11-30T00:17:42.866Z",
+      "updated_at": "2024-12-13T18:48:09.035Z"
+    },
+    {
+      "id": 4034189,
+      "occurrence": 1,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6221475,
+      "project": {
+        "id": 1383,
+        "name": "gomoku",
+        "slug": "42cursus-gomoku",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-12-01T18:49:57.511Z",
+      "marked": true,
+      "retriable_at": "2024-12-04T18:49:57.980Z",
+      "created_at": "2024-11-21T18:14:30.716Z",
+      "updated_at": "2024-12-01T18:49:57.994Z"
+    },
+    {
+      "id": 3722891,
+      "occurrence": 0,
+      "final_mark": 115,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5749609,
+      "project": {
+        "id": 1391,
+        "name": "ft_linear_regression",
+        "slug": "42cursus-ft_linear_regression",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-11-11T14:45:09.349Z",
+      "marked": true,
+      "retriable_at": "2024-11-14T14:45:09.850Z",
+      "created_at": "2024-06-24T19:11:02.083Z",
+      "updated_at": "2024-11-11T14:45:09.866Z"
+    },
+    {
+      "id": 3806033,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6100231,
+      "project": {
+        "id": 2077,
+        "name": "matrix",
+        "slug": "matrix",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-10-11T18:49:49.950Z",
+      "marked": true,
+      "retriable_at": "2024-10-14T18:49:50.434Z",
+      "created_at": "2024-07-26T16:29:47.220Z",
+      "updated_at": "2024-10-11T18:49:50.457Z"
+    },
+    {
+      "id": 3950578,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6087604,
+      "project": {
+        "id": 1393,
+        "name": "rubik",
+        "slug": "42cursus-rubik",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-09-26T18:17:39.262Z",
+      "marked": true,
+      "retriable_at": "2024-09-29T18:17:39.715Z",
+      "created_at": "2024-09-26T14:37:32.217Z",
+      "updated_at": "2024-09-26T18:17:39.732Z"
+    },
+    {
+      "id": 3939072,
+      "occurrence": 0,
+      "final_mark": 115,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6068811,
+      "project": {
+        "id": 1639,
+        "name": "Work Experience I - Duration",
+        "slug": "work-experience-i-work-experience-i-duration",
+        "parent_id": 1638
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-09-20T09:20:52.789Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-09-20T09:20:52.454Z",
+      "updated_at": "2024-09-20T09:20:52.835Z"
+    },
+    {
+      "id": 3939071,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 6068810,
+      "project": {
+        "id": 1640,
+        "name": "Work Experience I  - Contract Upload",
+        "slug": "work-experience-i-work-experience-i-contract-upload",
+        "parent_id": 1638
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-09-20T09:20:52.365Z",
+      "marked": true,
+      "retriable_at": "2024-09-20T09:20:52.406Z",
+      "created_at": "2024-09-20T09:20:51.997Z",
+      "updated_at": "2024-09-20T09:20:52.422Z"
+    },
+    {
+      "id": 3700949,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5758765,
+      "project": {
+        "id": 2268,
+        "name": "Python - 0 - Starting",
+        "slug": "python-0-starting",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-27T18:25:31.303Z",
+      "marked": true,
+      "retriable_at": "2024-06-27T18:25:31.769Z",
+      "created_at": "2024-06-10T11:25:52.435Z",
+      "updated_at": "2024-06-28T15:50:18.301Z"
+    },
+    {
+      "id": 3698549,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5716433,
+      "project": {
+        "id": 2267,
+        "name": "Python for Data Science",
+        "slug": "python-for-data-science",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-27T21:30:08.747Z",
+      "marked": true,
+      "retriable_at": "2024-06-27T21:30:08.697Z",
+      "created_at": "2024-06-07T12:59:17.368Z",
+      "updated_at": "2024-06-27T21:30:08.752Z"
+    },
+    {
+      "id": 3718869,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5744519,
+      "project": {
+        "id": 2272,
+        "name": "Python - 4 - Dod",
+        "slug": "python-4-dod",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-22T20:21:54.703Z",
+      "marked": true,
+      "retriable_at": "2024-06-22T20:21:55.120Z",
+      "created_at": "2024-06-22T14:58:34.238Z",
+      "updated_at": "2024-06-24T15:04:42.325Z"
+    },
+    {
+      "id": 3717090,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5742082,
+      "project": {
+        "id": 2271,
+        "name": "Python - 3 - OOP",
+        "slug": "python-3-oop",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-21T16:11:57.981Z",
+      "marked": true,
+      "retriable_at": "2024-06-21T16:11:58.420Z",
+      "created_at": "2024-06-20T15:59:15.818Z",
+      "updated_at": "2024-06-22T16:07:10.559Z"
+    },
+    {
+      "id": 3715593,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5739998,
+      "project": {
+        "id": 2270,
+        "name": "Python - 2 - DataTable",
+        "slug": "python-2-datatable",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-19T17:29:19.416Z",
+      "marked": true,
+      "retriable_at": "2024-06-19T17:29:19.970Z",
+      "created_at": "2024-06-19T15:30:06.440Z",
+      "updated_at": "2024-06-21T15:37:13.660Z"
+    },
+    {
+      "id": 3707687,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5729194,
+      "project": {
+        "id": 2269,
+        "name": "Python - 1 - Array",
+        "slug": "python-1-array",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-14T13:46:16.372Z",
+      "marked": true,
+      "retriable_at": "2024-06-14T13:46:16.895Z",
+      "created_at": "2024-06-13T15:08:30.305Z",
+      "updated_at": "2024-06-15T15:15:21.318Z"
+    },
+    {
+      "id": 3690426,
+      "occurrence": 0,
+      "final_mark": 124,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5705680,
+      "project": {
+        "id": 1382,
+        "name": "computorv1",
+        "slug": "42cursus-computorv1",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-06-10T12:30:03.189Z",
+      "marked": true,
+      "retriable_at": "2024-06-13T12:30:03.745Z",
+      "created_at": "2024-05-31T19:37:48.718Z",
+      "updated_at": "2024-06-10T12:30:03.763Z"
+    },
+    {
+      "id": 3650502,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5663248,
+      "project": {
+        "id": 1337,
+        "name": "ft_transcendence",
+        "slug": "ft_transcendence",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-05-16T16:49:39.140Z",
+      "marked": true,
+      "retriable_at": "2024-05-19T16:49:39.632Z",
+      "created_at": "2024-04-23T10:55:13.497Z",
+      "updated_at": "2024-05-16T16:49:40.524Z"
+    },
+    {
+      "id": 3662693,
+      "occurrence": 2,
+      "final_mark": 100,
+      "status": "in_progress",
+      "validated?": true,
+      "current_team_id": 5680587,
+      "project": {
+        "id": 1324,
+        "name": "Exam Rank 06",
+        "slug": "exam-rank-06",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-05-16T14:29:27.259Z",
+      "marked": true,
+      "retriable_at": "2024-05-16T14:29:27.285Z",
+      "created_at": "2024-05-05T03:37:26.985Z",
+      "updated_at": "2024-05-16T14:29:35.678Z"
+    },
+    {
+      "id": 3599980,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5583809,
+      "project": {
+        "id": 1983,
+        "name": "Inception",
+        "slug": "inception",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-04-22T15:43:19.828Z",
+      "marked": true,
+      "retriable_at": "2024-04-25T15:43:20.394Z",
+      "created_at": "2024-03-17T16:17:16.263Z",
+      "updated_at": "2024-04-22T15:43:20.419Z"
+    },
+    {
+      "id": 3634876,
+      "occurrence": 1,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5640337,
+      "project": {
+        "id": 1332,
+        "name": "webserv",
+        "slug": "webserv",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-04-17T14:04:45.234Z",
+      "marked": true,
+      "retriable_at": "2024-04-20T14:04:45.704Z",
+      "created_at": "2024-04-10T15:23:59.224Z",
+      "updated_at": "2024-04-17T14:04:46.216Z"
+    },
+    {
+      "id": 3469474,
+      "occurrence": 3,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5633395,
+      "project": {
+        "id": 1331,
+        "name": "minishell",
+        "slug": "42cursus-minishell",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-04-16T14:12:16.951Z",
+      "marked": true,
+      "retriable_at": "2024-04-18T14:12:17.309Z",
+      "created_at": "2024-01-09T16:38:44.428Z",
+      "updated_at": "2024-04-16T14:12:17.324Z"
+    },
+    {
+      "id": 3592375,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "in_progress",
+      "validated?": true,
+      "current_team_id": 5572966,
+      "project": {
+        "id": 1323,
+        "name": "Exam Rank 05",
+        "slug": "exam-rank-05",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-19T10:21:48.658Z",
+      "marked": true,
+      "retriable_at": "2024-03-19T10:21:48.684Z",
+      "created_at": "2024-03-12T19:20:13.265Z",
+      "updated_at": "2024-03-19T10:22:01.597Z"
+    },
+    {
+      "id": 3594853,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5576217,
+      "project": {
+        "id": 2309,
+        "name": "CPP Module 09",
+        "slug": "cpp-module-09",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-15T23:32:45.563Z",
+      "marked": true,
+      "retriable_at": "2024-03-16T23:32:46.031Z",
+      "created_at": "2024-03-13T17:14:01.617Z",
+      "updated_at": "2024-03-15T23:32:46.043Z"
+    },
+    {
+      "id": 3592617,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5573274,
+      "project": {
+        "id": 1346,
+        "name": "CPP Module 08",
+        "slug": "cpp-module-08",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-13T17:13:30.338Z",
+      "marked": true,
+      "retriable_at": "2024-03-14T17:13:30.365Z",
+      "created_at": "2024-03-12T23:35:17.362Z",
+      "updated_at": "2024-03-13T17:13:30.377Z"
+    },
+    {
+      "id": 3590057,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5573063,
+      "project": {
+        "id": 1345,
+        "name": "CPP Module 07",
+        "slug": "cpp-module-07",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-12T23:34:34.904Z",
+      "marked": true,
+      "retriable_at": "2024-03-13T23:34:34.941Z",
+      "created_at": "2024-03-11T16:28:17.191Z",
+      "updated_at": "2024-03-12T23:34:34.953Z"
+    },
+    {
+      "id": 3585794,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5563212,
+      "project": {
+        "id": 1344,
+        "name": "CPP Module 06",
+        "slug": "cpp-module-06",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-11T16:27:41.075Z",
+      "marked": true,
+      "retriable_at": "2024-03-12T16:27:41.108Z",
+      "created_at": "2024-03-07T15:35:08.790Z",
+      "updated_at": "2024-03-11T16:27:41.123Z"
+    },
+    {
+      "id": 3575125,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5547560,
+      "project": {
+        "id": 1343,
+        "name": "CPP Module 05",
+        "slug": "cpp-module-05",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-03-05T19:04:06.385Z",
+      "marked": true,
+      "retriable_at": "2024-03-06T19:04:06.428Z",
+      "created_at": "2024-02-29T15:40:18.455Z",
+      "updated_at": "2024-03-05T19:04:06.444Z"
+    },
+    {
+      "id": 3569607,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5539294,
+      "project": {
+        "id": 1342,
+        "name": "CPP Module 04",
+        "slug": "cpp-module-04",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-28T20:22:32.815Z",
+      "marked": true,
+      "retriable_at": "2024-02-29T20:22:33.251Z",
+      "created_at": "2024-02-27T14:05:09.468Z",
+      "updated_at": "2024-02-28T20:22:33.265Z"
+    },
+    {
+      "id": 3567698,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5536278,
+      "project": {
+        "id": 1341,
+        "name": "CPP Module 03",
+        "slug": "cpp-module-03",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-26T19:47:37.773Z",
+      "marked": true,
+      "retriable_at": "2024-02-27T19:47:37.819Z",
+      "created_at": "2024-02-26T15:06:58.690Z",
+      "updated_at": "2024-02-26T19:47:37.832Z"
+    },
+    {
+      "id": 3563883,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5530259,
+      "project": {
+        "id": 1340,
+        "name": "CPP Module 02",
+        "slug": "cpp-module-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-26T15:03:35.594Z",
+      "marked": true,
+      "retriable_at": "2024-02-27T15:03:35.629Z",
+      "created_at": "2024-02-23T17:20:04.004Z",
+      "updated_at": "2024-02-26T15:03:35.645Z"
+    },
+    {
+      "id": 3559981,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5524779,
+      "project": {
+        "id": 1339,
+        "name": "CPP Module 01",
+        "slug": "cpp-module-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-22T19:53:18.947Z",
+      "marked": true,
+      "retriable_at": "2024-02-23T19:53:18.985Z",
+      "created_at": "2024-02-21T17:35:25.870Z",
+      "updated_at": "2024-02-22T19:53:19.032Z"
+    },
+    {
+      "id": 3521321,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5468985,
+      "project": {
+        "id": 1322,
+        "name": "Exam Rank 04",
+        "slug": "exam-rank-04",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-22T15:14:00.426Z",
+      "marked": true,
+      "retriable_at": "2024-02-22T15:14:00.455Z",
+      "created_at": "2024-02-03T15:24:22.660Z",
+      "updated_at": "2024-02-22T15:14:00.467Z"
+    },
+    {
+      "id": 3553488,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5515835,
+      "project": {
+        "id": 1338,
+        "name": "CPP Module 00",
+        "slug": "cpp-module-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-21T17:34:29.278Z",
+      "marked": true,
+      "retriable_at": "2024-02-22T17:34:29.325Z",
+      "created_at": "2024-02-19T17:26:16.185Z",
+      "updated_at": "2024-02-21T17:34:29.341Z"
+    },
+    {
+      "id": 3544551,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5502330,
+      "project": {
+        "id": 1326,
+        "name": "cub3d",
+        "slug": "cub3d",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-19T16:29:42.067Z",
+      "marked": true,
+      "retriable_at": "2024-02-22T16:29:42.471Z",
+      "created_at": "2024-02-14T14:30:49.570Z",
+      "updated_at": "2024-02-19T16:29:42.979Z"
+    },
+    {
+      "id": 3525204,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5474319,
+      "project": {
+        "id": 2007,
+        "name": "NetPractice",
+        "slug": "netpractice",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2024-02-06T18:43:13.505Z",
+      "marked": true,
+      "retriable_at": "2024-02-09T18:43:13.942Z",
+      "created_at": "2024-02-05T17:15:04.239Z",
+      "updated_at": "2024-02-06T18:43:13.956Z"
+    },
+    {
+      "id": 3453223,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5375310,
+      "project": {
+        "id": 1334,
+        "name": "Philosophers",
+        "slug": "42cursus-philosophers",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-27T18:52:52.540Z",
+      "marked": true,
+      "retriable_at": "2023-12-29T18:52:52.970Z",
+      "created_at": "2023-12-16T15:59:24.177Z",
+      "updated_at": "2023-12-27T18:52:53.008Z"
+    },
+    {
+      "id": 3453224,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5382682,
+      "project": {
+        "id": 1321,
+        "name": "Exam Rank 03",
+        "slug": "exam-rank-03",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-26T09:20:44.970Z",
+      "marked": true,
+      "retriable_at": "2023-12-26T09:20:44.998Z",
+      "created_at": "2023-12-16T15:59:41.903Z",
+      "updated_at": "2023-12-26T09:20:45.023Z"
+    },
+    {
+      "id": 3447679,
+      "occurrence": 1,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5374331,
+      "project": {
+        "id": 2004,
+        "name": "pipex",
+        "slug": "pipex",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-15T18:29:48.116Z",
+      "marked": true,
+      "retriable_at": "2023-12-17T18:29:48.482Z",
+      "created_at": "2023-12-11T18:57:10.337Z",
+      "updated_at": "2023-12-15T18:29:48.511Z"
+    },
+    {
+      "id": 3440201,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5356300,
+      "project": {
+        "id": 1476,
+        "name": "fract-ol",
+        "slug": "42cursus-fract-ol",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-11T18:56:32.428Z",
+      "marked": true,
+      "retriable_at": "2023-12-13T18:56:32.799Z",
+      "created_at": "2023-12-05T11:34:45.620Z",
+      "updated_at": "2023-12-11T18:56:32.829Z"
+    },
+    {
+      "id": 3424393,
+      "occurrence": 1,
+      "final_mark": 96,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5361343,
+      "project": {
+        "id": 1471,
+        "name": "push_swap",
+        "slug": "42cursus-push_swap",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-07T20:06:07.372Z",
+      "marked": true,
+      "retriable_at": "2023-12-09T20:06:07.855Z",
+      "created_at": "2023-11-24T11:15:42.330Z",
+      "updated_at": "2023-12-07T20:06:07.887Z"
+    },
+    {
+      "id": 3437451,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5351925,
+      "project": {
+        "id": 1320,
+        "name": "Exam Rank 02",
+        "slug": "exam-rank-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-12-07T16:03:51.307Z",
+      "marked": true,
+      "retriable_at": "2023-12-07T16:03:51.332Z",
+      "created_at": "2023-12-03T00:27:33.284Z",
+      "updated_at": "2023-12-07T16:04:04.529Z"
+    },
+    {
+      "id": 3417075,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5322945,
+      "project": {
+        "id": 1994,
+        "name": "Born2beroot",
+        "slug": "born2beroot",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-11-23T19:16:26.790Z",
+      "marked": true,
+      "retriable_at": "2023-11-24T19:16:27.160Z",
+      "created_at": "2023-11-20T11:45:48.446Z",
+      "updated_at": "2023-11-23T19:16:27.192Z"
+    },
+    {
+      "id": 3409288,
+      "occurrence": 1,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5326093,
+      "project": {
+        "id": 1327,
+        "name": "get_next_line",
+        "slug": "42cursus-get_next_line",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-11-22T12:28:01.815Z",
+      "marked": true,
+      "retriable_at": "2023-11-23T12:28:02.176Z",
+      "created_at": "2023-11-16T09:44:19.319Z",
+      "updated_at": "2023-11-22T12:28:02.207Z"
+    },
+    {
+      "id": 3405760,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5307954,
+      "project": {
+        "id": 1316,
+        "name": "ft_printf",
+        "slug": "42cursus-ft_printf",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-11-16T14:49:10.515Z",
+      "marked": true,
+      "retriable_at": "2023-11-17T14:49:10.818Z",
+      "created_at": "2023-11-14T14:24:19.169Z",
+      "updated_at": "2023-11-16T14:49:10.844Z"
+    },
+    {
+      "id": 3392824,
+      "occurrence": 0,
+      "final_mark": 120,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 5289339,
+      "project": {
+        "id": 1314,
+        "name": "Libft",
+        "slug": "42cursus-libft",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2023-11-14T13:55:24.653Z",
+      "marked": true,
+      "retriable_at": "2023-11-15T13:55:24.913Z",
+      "created_at": "2023-11-06T09:30:17.278Z",
+      "updated_at": "2023-11-14T13:55:24.927Z"
+    },
+    {
+      "id": 3137493,
+      "occurrence": 0,
+      "final_mark": 0,
+      "status": "finished",
+      "validated?": false,
+      "current_team_id": 4905403,
+      "project": {
+        "id": 1301,
+        "name": "C Piscine Exam 00",
+        "slug": "c-piscine-exam-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-21T16:02:46.861Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-06-28T08:05:57.750Z",
+      "updated_at": "2023-07-21T16:02:46.861Z"
+    },
+    {
+      "id": 3178279,
+      "occurrence": 0,
+      "final_mark": 72,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4965150,
+      "project": {
+        "id": 1304,
+        "name": "C Piscine Final Exam",
+        "slug": "c-piscine-final-exam",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-21T13:36:53.194Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-07-18T13:40:56.824Z",
+      "updated_at": "2023-07-21T14:34:32.356Z"
+    },
+    {
+      "id": 3139874,
+      "occurrence": 2,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4969857,
+      "project": {
+        "id": 1258,
+        "name": "C Piscine C 01",
+        "slug": "c-piscine-c-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-19T14:53:17.019Z",
+      "marked": true,
+      "retriable_at": "2023-07-19T15:53:17.202Z",
+      "created_at": "2023-06-29T12:27:05.935Z",
+      "updated_at": "2023-07-19T14:53:17.220Z"
+    },
+    {
+      "id": 3168392,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4952309,
+      "project": {
+        "id": 1309,
+        "name": "C Piscine Rush 02",
+        "slug": "c-piscine-rush-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-18T15:53:15.511Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-07-13T14:30:18.806Z",
+      "updated_at": "2023-07-18T15:53:15.698Z"
+    },
+    {
+      "id": 3147221,
+      "occurrence": 3,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4961401,
+      "project": {
+        "id": 1270,
+        "name": "C Piscine C 07",
+        "slug": "c-piscine-c-07",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-17T17:25:18.717Z",
+      "marked": true,
+      "retriable_at": "2023-07-17T19:25:18.938Z",
+      "created_at": "2023-07-05T09:59:37.246Z",
+      "updated_at": "2023-07-17T17:25:18.953Z"
+    },
+    {
+      "id": 3170470,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4960358,
+      "project": {
+        "id": 1267,
+        "name": "C Piscine C 11",
+        "slug": "c-piscine-c-11",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-17T15:40:16.835Z",
+      "marked": true,
+      "retriable_at": "2023-07-17T16:20:17.035Z",
+      "created_at": "2023-07-14T10:25:50.294Z",
+      "updated_at": "2023-07-17T15:40:17.051Z"
+    },
+    {
+      "id": 3162264,
+      "occurrence": 0,
+      "final_mark": 80,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4940875,
+      "project": {
+        "id": 1303,
+        "name": "C Piscine Exam 02",
+        "slug": "c-piscine-exam-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-14T17:31:02.253Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-07-12T08:36:48.735Z",
+      "updated_at": "2023-07-14T18:00:49.461Z"
+    },
+    {
+      "id": 3160539,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4948889,
+      "project": {
+        "id": 1265,
+        "name": "C Piscine C 09",
+        "slug": "c-piscine-c-09",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-14T10:25:27.773Z",
+      "marked": true,
+      "retriable_at": "2023-07-14T11:05:27.994Z",
+      "created_at": "2023-07-11T16:51:19.515Z",
+      "updated_at": "2023-07-14T10:25:28.016Z"
+    },
+    {
+      "id": 3151705,
+      "occurrence": 0,
+      "final_mark": 0,
+      "status": "finished",
+      "validated?": false,
+      "current_team_id": 4926515,
+      "project": {
+        "id": 1310,
+        "name": "C Piscine Rush 01",
+        "slug": "c-piscine-rush-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-12T15:09:26.339Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-07-07T11:39:06.600Z",
+      "updated_at": "2023-07-12T15:09:26.375Z"
+    },
+    {
+      "id": 3150609,
+      "occurrence": 2,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4943581,
+      "project": {
+        "id": 1264,
+        "name": "C Piscine C 08",
+        "slug": "c-piscine-c-08",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-12T15:08:24.758Z",
+      "marked": true,
+      "retriable_at": "2023-07-12T16:08:25.074Z",
+      "created_at": "2023-07-06T16:06:10.374Z",
+      "updated_at": "2023-07-12T15:08:25.101Z"
+    },
+    {
+      "id": 3143719,
+      "occurrence": 2,
+      "final_mark": 85,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4931108,
+      "project": {
+        "id": 1261,
+        "name": "C Piscine C 04",
+        "slug": "c-piscine-c-04",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-04T15:10:10.549Z",
+      "marked": true,
+      "retriable_at": "2023-07-10T13:13:10.338Z",
+      "created_at": "2023-07-03T12:01:53.252Z",
+      "updated_at": "2023-07-10T12:13:10.353Z"
+    },
+    {
+      "id": 3145986,
+      "occurrence": 1,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4918901,
+      "project": {
+        "id": 1263,
+        "name": "C Piscine C 06",
+        "slug": "c-piscine-c-06",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-10T11:18:44.688Z",
+      "marked": true,
+      "retriable_at": "2023-07-10T11:58:44.874Z",
+      "created_at": "2023-07-04T16:34:49.262Z",
+      "updated_at": "2023-07-10T11:18:44.891Z"
+    },
+    {
+      "id": 3147212,
+      "occurrence": 0,
+      "final_mark": 80,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4919076,
+      "project": {
+        "id": 1302,
+        "name": "C Piscine Exam 01",
+        "slug": "c-piscine-exam-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-07T17:49:25.835Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-07-05T09:59:00.956Z",
+      "updated_at": "2023-07-07T18:49:13.074Z"
+    },
+    {
+      "id": 3145426,
+      "occurrence": 2,
+      "final_mark": 80,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4921365,
+      "project": {
+        "id": 1262,
+        "name": "C Piscine C 05",
+        "slug": "c-piscine-c-05",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-06T12:57:46.077Z",
+      "marked": true,
+      "retriable_at": "2023-07-06T13:57:46.268Z",
+      "created_at": "2023-07-04T12:57:46.730Z",
+      "updated_at": "2023-07-06T12:57:46.282Z"
+    },
+    {
+      "id": 3137497,
+      "occurrence": 0,
+      "final_mark": 116,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4910740,
+      "project": {
+        "id": 1308,
+        "name": "C Piscine Rush 00",
+        "slug": "c-piscine-rush-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-05T19:09:24.736Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2023-06-28T08:06:34.717Z",
+      "updated_at": "2023-07-05T19:09:25.474Z"
+    },
+    {
+      "id": 3141915,
+      "occurrence": 2,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4915074,
+      "project": {
+        "id": 1260,
+        "name": "C Piscine C 03",
+        "slug": "c-piscine-c-03",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-04T09:50:48.645Z",
+      "marked": true,
+      "retriable_at": "2023-07-04T10:50:48.834Z",
+      "created_at": "2023-07-02T10:57:55.905Z",
+      "updated_at": "2023-07-04T09:50:48.848Z"
+    },
+    {
+      "id": 3140320,
+      "occurrence": 2,
+      "final_mark": 75,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4912849,
+      "project": {
+        "id": 1259,
+        "name": "C Piscine C 02",
+        "slug": "c-piscine-c-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-07-03T09:56:24.851Z",
+      "marked": true,
+      "retriable_at": "2023-07-03T10:56:25.046Z",
+      "created_at": "2023-06-29T16:35:40.578Z",
+      "updated_at": "2023-07-03T09:56:25.066Z"
+    },
+    {
+      "id": 3138513,
+      "occurrence": 1,
+      "final_mark": 85,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4909971,
+      "project": {
+        "id": 1257,
+        "name": "C Piscine C 00",
+        "slug": "c-piscine-c-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-06-30T10:33:35.966Z",
+      "marked": true,
+      "retriable_at": "2023-06-30T11:13:36.128Z",
+      "created_at": "2023-06-28T14:06:19.876Z",
+      "updated_at": "2023-06-30T10:33:36.141Z"
+    },
+    {
+      "id": 3134779,
+      "occurrence": 1,
+      "final_mark": 70,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4906390,
+      "project": {
+        "id": 1256,
+        "name": "C Piscine Shell 01",
+        "slug": "c-piscine-shell-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-06-28T13:35:03.952Z",
+      "marked": true,
+      "retriable_at": "2023-06-28T14:15:04.129Z",
+      "created_at": "2023-06-26T14:01:14.709Z",
+      "updated_at": "2023-06-28T13:35:04.145Z"
+    },
+    {
+      "id": 3134310,
+      "occurrence": 2,
+      "final_mark": 85,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 4903632,
+      "project": {
+        "id": 1255,
+        "name": "C Piscine Shell 00",
+        "slug": "c-piscine-shell-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2023-06-27T14:52:37.917Z",
+      "marked": true,
+      "retriable_at": "2023-06-27T15:52:38.088Z",
+      "created_at": "2023-06-26T10:19:17.364Z",
+      "updated_at": "2023-06-27T14:52:38.104Z"
+    }
+  ],
+  "languages_users": [
+    {
+      "id": 952177,
+      "language_id": 1,
+      "user_id": 424242,
+      "position": 1,
+      "created_at": "2024-03-13T23:08:18.745Z"
+    }
+  ],
+  "achievements": [
+    {
+      "id": 40,
+      "name": "404 - Sleep not found",
+      "description": "Logged for 24h straight",
+      "tier": "easy",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/40/users"
+    },
+    {
+      "id": 41,
+      "name": "All work and no play makes Jack a dull boy",
+      "description": "Logged for a total of 90 hours over a week.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/41/users"
+    },
+    {
+      "id": 169,
+      "name": "Bill Gates",
+      "description": "Donated 1 evaluation point to the pool.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 1,
+      "users_url": "https://api.intra.42.fr/v2/achievements/169/users"
+    },
+    {
+      "id": 170,
+      "name": "Bill Gates",
+      "description": "Donated 10 evaluation points to the pool.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 10,
+      "users_url": "https://api.intra.42.fr/v2/achievements/170/users"
+    },
+    {
+      "id": 171,
+      "name": "Bill Gates",
+      "description": "Donated 21 evaluation points to the pool.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 21,
+      "users_url": "https://api.intra.42.fr/v2/achievements/171/users"
+    },
+    {
+      "id": 172,
+      "name": "Bill Gates",
+      "description": "Donated 42 evaluation points to the pool.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 42,
+      "users_url": "https://api.intra.42.fr/v2/achievements/172/users"
+    },
+    {
+      "id": 17,
+      "name": "Bonus Hunter",
+      "description": "Validated 1 project with the maximum score.",
+      "tier": "easy",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 1,
+      "users_url": "https://api.intra.42.fr/v2/achievements/17/users"
+    },
+    {
+      "id": 18,
+      "name": "Bonus Hunter",
+      "description": "Validated 3 projects with the maximum score.",
+      "tier": "medium",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 3,
+      "users_url": "https://api.intra.42.fr/v2/achievements/18/users"
+    },
+    {
+      "id": 19,
+      "name": "Bonus Hunter",
+      "description": "Validated 10 projects with the maximum score.",
+      "tier": "hard",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 10,
+      "users_url": "https://api.intra.42.fr/v2/achievements/19/users"
+    },
+    {
+      "id": 20,
+      "name": "Bonus Hunter",
+      "description": "Validated 21 projects with the maximum score.",
+      "tier": "challenge",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 21,
+      "users_url": "https://api.intra.42.fr/v2/achievements/20/users"
+    },
+    {
+      "id": 4,
+      "name": "Code Explorer",
+      "description": "Validated your first project.",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 1,
+      "users_url": "https://api.intra.42.fr/v2/achievements/4/users"
+    },
+    {
+      "id": 5,
+      "name": "Code Explorer",
+      "description": "Validated 3 projects",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 3,
+      "users_url": "https://api.intra.42.fr/v2/achievements/5/users"
+    },
+    {
+      "id": 6,
+      "name": "Code Explorer",
+      "description": "Validated 10 projects.",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 10,
+      "users_url": "https://api.intra.42.fr/v2/achievements/6/users"
+    },
+    {
+      "id": 7,
+      "name": "Code Explorer",
+      "description": "Validated 21 projects.",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 21,
+      "users_url": "https://api.intra.42.fr/v2/achievements/7/users"
+    },
+    {
+      "id": 45,
+      "name": "Home is where the code is",
+      "description": "Logged into the same cluster for a month in a row",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/45/users"
+    },
+    {
+      "id": 31,
+      "name": "I found the answer",
+      "description": "Validated level 21! You are ready to face the outside world!",
+      "tier": "none",
+      "kind": "pedagogy",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/31/users"
+    },
+    {
+      "id": 82,
+      "name": "I have no idea what I'm doing",
+      "description": "Made a defense without having validated the project.",
+      "tier": "none",
+      "kind": "pedagogy",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/82/users"
+    },
+    {
+      "id": 84,
+      "name": "I'm reliable !",
+      "description": "Participated in 21 defenses in a row without missing any.",
+      "tier": "easy",
+      "kind": "pedagogy",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 21,
+      "users_url": "https://api.intra.42.fr/v2/achievements/84/users"
+    },
+    {
+      "id": 36,
+      "name": "It's a rich man's world",
+      "description": "Collected 100 wallet points.",
+      "tier": "none",
+      "kind": "social",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 100,
+      "users_url": "https://api.intra.42.fr/v2/achievements/36/users"
+    },
+    {
+      "id": 37,
+      "name": "It's a rich man's world",
+      "description": "Collected 200 wallet points.",
+      "tier": "none",
+      "kind": "social",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 200,
+      "users_url": "https://api.intra.42.fr/v2/achievements/37/users"
+    },
+    {
+      "id": 38,
+      "name": "It's a rich man's world",
+      "description": "Collected 500 wallet points.",
+      "tier": "none",
+      "kind": "social",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 500,
+      "users_url": "https://api.intra.42.fr/v2/achievements/38/users"
+    },
+    {
+      "id": 155,
+      "name": "Je voudrais un croissant",
+      "description": "Visited 42 campus in Paris.",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/155/users"
+    },
+    {
+      "id": 12,
+      "name": "Perfectionist",
+      "description": "Validated and redid 1 project.",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 1,
+      "users_url": "https://api.intra.42.fr/v2/achievements/12/users"
+    },
+    {
+      "id": 25,
+      "name": "Rigorous Basterd",
+      "description": "Validated 3 projects in a row (Piscine days included).",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 3,
+      "users_url": "https://api.intra.42.fr/v2/achievements/25/users"
+    },
+    {
+      "id": 26,
+      "name": "Rigorous Basterd",
+      "description": "Validated 10 projects in a row (Piscine days included).",
+      "tier": "easy",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": 10,
+      "users_url": "https://api.intra.42.fr/v2/achievements/26/users"
+    },
+    {
+      "id": 39,
+      "name": "Sleep is for the weak",
+      "description": "Conquered the achievements \"404 - Sleep not found\" and \"All work and no play makes Jack a dull boy\"",
+      "tier": "none",
+      "kind": "scolarity",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/39/users"
+    },
+    {
+      "id": 1,
+      "name": "Welcome, Cadet !",
+      "description": "You have passed the C Piscine! Welcome to 42!",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/1/users"
+    },
+    {
+      "id": 218,
+      "name": "Welcome, Learner !",
+      "description": "You passed the C Piscine. Welcome to 42!",
+      "tier": "none",
+      "kind": "project",
+      "visible": true,
+      "image": {
+        "link": "https://example.test/u.jpg",
+        "versions": {
+          "small": "https://example.test/u-small.jpg"
+        }
+      },
+      "nbr_of_success": null,
+      "users_url": "https://api.intra.42.fr/v2/achievements/218/users"
+    }
+  ],
+  "titles": [
+    {
+      "id": 55,
+      "name": "Mastermind %login"
+    },
+    {
+      "id": 83,
+      "name": "Philanthropist %login"
+    }
+  ],
+  "titles_users": [
+    {
+      "id": 37840,
+      "user_id": 424242,
+      "title_id": 55,
+      "selected": true,
+      "created_at": "2024-04-16T14:12:19.199Z",
+      "updated_at": "2026-07-03T08:10:43.290Z"
+    },
+    {
+      "id": 35928,
+      "user_id": 424242,
+      "title_id": 83,
+      "selected": false,
+      "created_at": "2024-02-18T22:12:34.951Z",
+      "updated_at": "2024-06-11T20:06:35.593Z"
+    }
+  ],
+  "partnerships": [],
+  "patroned": [],
+  "patroning": [],
+  "expertises_users": [],
+  "roles": [],
+  "campus": [
+    {
+      "id": 1,
+      "name": "Paris",
+      "time_zone": "Europe/Paris",
+      "language": {
+        "id": 1,
+        "name": "Français",
+        "identifier": "fr",
+        "created_at": "2014-11-02T16:43:38.466Z",
+        "updated_at": "2026-10-22T13:19:46.163Z"
+      },
+      "users_count": 44489,
+      "vogsphere_id": 1,
+      "country": "France",
+      "address": "96, boulevard Bessières",
+      "zip": "75017",
+      "city": "Paris",
+      "website": "http://www.42.fr/",
+      "facebook": "https://facebook.com/42born2code",
+      "twitter": "https://twitter.com/42born2code",
+      "active": true,
+      "public": true,
+      "email_extension": "42.fr",
+      "default_hidden_phone": true
+    }
+  ],
+  "campus_users": [
+    {
+      "id": 146083,
+      "user_id": 424242,
+      "campus_id": 1,
+      "is_primary": true,
+      "created_at": "2023-06-23T09:50:53.940Z",
+      "updated_at": "2023-06-23T09:50:53.940Z"
+    }
+  ]
+}

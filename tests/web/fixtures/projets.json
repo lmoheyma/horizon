@@ -1,0 +1,112 @@
+{
+  "perime": null,
+  "luIlYA": 0,
+  "enCours": [
+    {
+      "projetId": 2,
+      "nom": "Minishell",
+      "slug": "42cursus-minishell",
+      "xp": 11550,
+      "equipe": "equipe",
+      "statut": "en_cours",
+      "detail": "en cours depuis 9 jours",
+      "repousseHorizon": false,
+      "debloque": [
+        "minirt"
+      ]
+    }
+  ],
+  "inscriptibles": [
+    {
+      "projetId": 3,
+      "nom": "NetPractice",
+      "slug": "netpractice",
+      "xp": 4200,
+      "equipe": "seul",
+      "statut": "inscriptible",
+      "detail": "inscription ouverte",
+      "repousseHorizon": false,
+      "debloque": []
+    },
+    {
+      "projetId": 1,
+      "nom": "Philosophers",
+      "slug": "philosophers",
+      "xp": 4200,
+      "equipe": "seul",
+      "statut": "inscriptible",
+      "detail": "inscription ouverte",
+      "repousseHorizon": true,
+      "debloque": [
+        "minirt",
+        "webserv"
+      ]
+    },
+    {
+      "projetId": 5,
+      "nom": "Cub3d",
+      "slug": "cub3d",
+      "xp": 0,
+      "equipe": null,
+      "statut": "retry",
+      "detail": "Échoué à 12 · retry ouvert",
+      "repousseHorizon": false,
+      "debloque": []
+    }
+  ],
+  "ensuite": [
+    {
+      "projetId": 6,
+      "nom": "Webserv",
+      "slug": "webserv",
+      "xp": 25200,
+      "equipe": "equipe",
+      "statut": "ensuite",
+      "detail": "Après Minishell",
+      "repousseHorizon": true,
+      "debloque": []
+    }
+  ],
+  "rncp": {
+    "etudiant": {
+      "level": 7.42,
+      "grade": null,
+      "evenementsPedago": 0,
+      "valides": {
+        "42cursus-camagru": 100,
+        "42cursus-matcha": 100
+      },
+      "enCours": []
+    },
+    "catalogue": [
+      {
+        "slug": "42cursus-camagru",
+        "nom": "Camagru",
+        "xp": 9000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      },
+      {
+        "slug": "42cursus-matcha",
+        "nom": "Matcha",
+        "xp": 9000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      },
+      {
+        "slug": "42cursus-ft_hangouts",
+        "nom": "ft_hangouts",
+        "xp": 4000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      }
+    ],
+    "reglesDu": "2026-10-24"
+  }
+}

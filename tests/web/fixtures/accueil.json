@@ -1,0 +1,126 @@
+{
+  "perime": null,
+  "luIlYA": 0,
+  "sansCursus": false,
+  "blackhole": {
+    "date": "2026-12-07",
+    "joursRestants": 46,
+    "debut": "2026-09-01",
+    "passe": false
+  },
+  "correction": {
+    "genre": "je_corrige",
+    "debut": "2026-10-25T12:30:00.000Z",
+    "fin": "2026-10-25T13:30:00.000Z",
+    "titre": "Tu corriges Camille sur minishell",
+    "sousTitre": "Salle E1, poste 12",
+    "lienIntra": "https://projects.intra.42.fr/projects/minishell"
+  },
+  "enCours": [
+    {
+      "xp": 2814,
+      "equipe": "equipe",
+      "repousseHorizon": false,
+      "debloque": [],
+      "projetId": 2,
+      "nom": "minishell",
+      "slug": "minishell",
+      "statut": "en_cours",
+      "detail": "en cours depuis 9 jours",
+      "debut": "2026-10-16T09:00:00.000Z",
+      "examen": false,
+      "docs": {
+        "projet": "minishell",
+        "titre": "minishell",
+        "concepts": [
+          {
+            "slug": "vue-ensemble",
+            "titre": "Vue d’ensemble",
+            "disponible": true
+          },
+          {
+            "slug": "pipes",
+            "titre": "File descriptors et pipes",
+            "disponible": true
+          },
+          {
+            "slug": "signaux",
+            "titre": "Signaux",
+            "disponible": false
+          }
+        ],
+        "outils": []
+      }
+    },
+    {
+      "xp": 1000,
+      "equipe": "seul",
+      "repousseHorizon": false,
+      "debloque": [],
+      "projetId": 5,
+      "nom": "Call Me Maybe",
+      "slug": "42cursus-call-me-maybe",
+      "statut": "en_cours",
+      "detail": "en cours depuis 3 semaines",
+      "debut": "2026-10-01T09:00:00.000Z",
+      "examen": false,
+      "docs": null
+    },
+    {
+      "xp": 0,
+      "equipe": null,
+      "repousseHorizon": false,
+      "debloque": [],
+      "projetId": 6,
+      "nom": "Exam Rank 03",
+      "slug": "exam-rank-03",
+      "statut": "en_cours",
+      "detail": "sans XP",
+      "debut": null,
+      "examen": true,
+      "docs": null
+    }
+  ],
+  "rncp": {
+    "etudiant": {
+      "level": 7.42,
+      "grade": null,
+      "evenementsPedago": 0,
+      "valides": {
+        "42cursus-camagru": 100,
+        "42cursus-matcha": 100
+      },
+      "enCours": []
+    },
+    "catalogue": [
+      {
+        "slug": "42cursus-camagru",
+        "nom": "Camagru",
+        "xp": 9000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      },
+      {
+        "slug": "42cursus-matcha",
+        "nom": "Matcha",
+        "xp": 9000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      },
+      {
+        "slug": "42cursus-ft_hangouts",
+        "nom": "ft_hangouts",
+        "xp": 4000,
+        "jours": null,
+        "seul": true,
+        "equipeMax": null,
+        "sujet": null
+      }
+    ],
+    "reglesDu": "2026-10-24"
+  }
+}

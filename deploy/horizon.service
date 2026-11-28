@@ -1,0 +1,53 @@
+[Unit]
+Description=Horizon — copilote de cursus 42, proxy live vers l'API 42, sans persistance
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=horizon
+Group=horizon
+WorkingDirectory=/opt/horizon/app
+EnvironmentFile=/etc/horizon/env
+# WEB_CONCURRENCY doit rester a 1 : le seau du rate limiter, le cache TTL,
+# l'ensemble des nonces OAuth deja consommes et le seau du throttle de
+# connexion vivent tous dans le process (etat en memoire, jamais partage).
+# N workers donneraient N seaux/caches independants et depasseraient d'un
+# facteur N le quota de 1200 requetes/heure que 42 applique par application.
+Environment=WEB_CONCURRENCY=1
+Environment=HOST=127.0.0.1
+Environment=PORT=8100
+# Chemin ABSOLU : /opt/horizon/node est l'archive officielle de Node 24,
+# verifiee par somme SHA-256 et installee par deploy/installer.sh (pas de
+# nvm, rien sous /home : ProtectHome=yes reste possible).
+ExecStart=/opt/horizon/node/bin/node dist/server/main.js
+Restart=always
+RestartSec=3
+
+# Journalisation : l'application ecrit du JSON sur stdout, journald
+# s'occupe de la rotation.
+StandardOutput=journal
+StandardError=journal
+# Espace de nommage journald dedie : seul moyen d'appliquer a CE service une
+# retention bornee, distincte de celle du journal systeme. Voir
+# deploy/journald-horizon.conf (7 jours) et deploy/README.md. Consequence :
+# `journalctl` seul ne montre plus ces logs, il faut --namespace=horizon.
+LogNamespace=horizon
+
+# Durcissement : l'application n'ecrit rien sur disque, par conception
+# (aucune persistance), donc ReadOnlyPaths est sans danger.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/opt/horizon
+# Aucun peripherique hors /dev/null, /dev/zero, /dev/urandom... : un fichier special
+# glisse dans /opt/horizon resterait inutilisable (audit run-2).
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

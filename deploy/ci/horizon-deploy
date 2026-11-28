@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Point d'entree unique de la cle de deploiement (installe en root dans
+# /usr/local/sbin/horizon-deploy par deploy/ci/installer-vps.sh).
+#
+# La cle SSH de l'utilisateur `deploy` est bridee par une commande forcee :
+#   restrict,command="sudo -n /usr/local/sbin/horizon-deploy" ssh-ed25519 ...
+# Elle ne peut donc qu'envoyer une archive sur l'entree standard ; ce script la
+# recoit et lance l'installateur root fige (pas celui de l'archive) en mode CI.
+set -euo pipefail
+
+INSTALLATEUR=/usr/local/lib/horizon/installer.sh
+TAILLE_MAX=$((50 * 1024 * 1024)) # l'archive pese ~0,5 Mo
+
+[ "$(id -u)" -eq 0 ] || { echo "doit tourner en root (sudo)"; exit 1; }
+
+# Un seul deploiement a la fois.
+exec 9>/run/horizon-deploy.lock
+flock -n 9 || { echo "un deploiement est deja en cours"; exit 1; }
+
+archive=$(mktemp /tmp/horizon-XXXXXX.tar.gz)
+trap 'rm -f "$archive"' EXIT
+head -c "$TAILLE_MAX" > "$archive"
+[ -s "$archive" ] || { echo "archive vide"; exit 1; }
+gzip -t "$archive" || { echo "archive illisible"; exit 1; }
+
+HORIZON_MODE=ci bash "$INSTALLATEUR" "$archive"

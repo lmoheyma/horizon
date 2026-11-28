@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.superpowers/
+# Specs et plans de travail (Claude, superpowers) : restent en local, jamais publies
+docs/superpowers/
+.impeccable/
+coverage/
+horizon.tar.gz
+# Fichiers locaux : metadonnees macOS, skills et reglages d'agents
+.DS_Store
+.claude/

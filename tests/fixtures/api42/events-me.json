@@ -1,0 +1,868 @@
+[
+  {
+    "id": 44878,
+    "name": "Soirée des coalitions 🎶 ",
+    "description": "",
+    "location": "",
+    "kind": "event",
+    "max_people": 650,
+    "nbr_subscribers": 341,
+    "begin_at": "2026-10-29T20:00:00.000Z",
+    "end_at": "2026-10-30T02:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78,
+      81
+    ],
+    "created_at": "2026-10-13T08:50:59.039Z",
+    "updated_at": "2026-10-20T16:21:50.768Z",
+    "prohibition_of_cancellation": 28,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 38709,
+    "name": "42Entrepreneur — De dev à CTO : comment construire un produit qui tient la route !",
+    "description": "",
+    "location": "42up - Damogran",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 63,
+    "begin_at": "2026-02-23T17:00:00.000Z",
+    "end_at": "2026-02-23T19:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2026-02-13T09:54:16.036Z",
+    "updated_at": "2026-02-13T09:54:16.049Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 37816,
+    "name": "Plonge dans les métiers de l'Espace 🚀",
+    "description": "",
+    "location": "42up - Damogran",
+    "kind": "event",
+    "max_people": 150,
+    "nbr_subscribers": 100,
+    "begin_at": "2026-01-21T18:00:00.000Z",
+    "end_at": "2026-01-21T19:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2026-01-12T11:06:46.274Z",
+    "updated_at": "2026-01-12T11:06:46.291Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 36649,
+    "name": "🔥 -Wextra Hot : HALLOWEEN 🎃",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "association",
+    "max_people": 450,
+    "nbr_subscribers": 450,
+    "begin_at": "2025-11-14T20:00:00.000Z",
+    "end_at": "2025-11-15T04:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      66,
+      78,
+      81
+    ],
+    "created_at": "2025-11-07T15:26:38.908Z",
+    "updated_at": "2025-11-12T14:37:12.403Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 35714,
+    "name": "Soirée des coalitions 🎶 - Inscriptions closes ",
+    "description": "",
+    "location": "Campus de 42 Paris",
+    "kind": "event",
+    "max_people": 800,
+    "nbr_subscribers": 800,
+    "begin_at": "2025-10-30T20:00:00.000Z",
+    "end_at": "2025-10-31T02:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-10-06T12:03:36.146Z",
+    "updated_at": "2025-10-30T09:55:12.198Z",
+    "prohibition_of_cancellation": 24,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 35452,
+    "name": "42 Artificial Intelligence: Pass the Torch & Pour the Drinks",
+    "description": "",
+    "location": "42up - Damogran",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 57,
+    "begin_at": "2025-10-15T16:45:00.000Z",
+    "end_at": "2025-10-15T21:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-09-29T10:12:31.145Z",
+    "updated_at": "2025-10-08T07:42:05.318Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 34903,
+    "name": "[Dassault Aviation] De 42 à l'ingénierie des systèmes embarqués : parcours et opportunités",
+    "description": "",
+    "location": "42up - Amphi Xavier Niel",
+    "kind": "meet_up",
+    "max_people": 300,
+    "nbr_subscribers": 137,
+    "begin_at": "2025-09-22T13:30:00.000Z",
+    "end_at": "2025-09-22T15:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21,
+      78
+    ],
+    "created_at": "2025-09-04T17:17:39.418Z",
+    "updated_at": "2025-09-19T15:41:58.072Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 32277,
+    "name": "🚀 VivaTech - Ton pass Étudiant Offert 🚀",
+    "description": "",
+    "location": "Viva Technology - Paris Expo Porte de Versailles",
+    "kind": "event",
+    "max_people": 896,
+    "nbr_subscribers": 896,
+    "begin_at": "2025-06-11T07:00:00.000Z",
+    "end_at": "2025-06-14T18:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21
+    ],
+    "created_at": "2025-05-20T15:53:31.671Z",
+    "updated_at": "2025-06-06T17:29:40.920Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 31766,
+    "name": "[42AI] AI-péro ! 🍻",
+    "description": "",
+    "location": "",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 33,
+    "begin_at": "2025-05-15T17:00:00.000Z",
+    "end_at": "2025-05-15T21:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-04-28T12:52:20.533Z",
+    "updated_at": "2025-04-28T12:52:20.548Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 31725,
+    "name": "Conférence CEGEDIM ",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "conference",
+    "max_people": 70,
+    "nbr_subscribers": 38,
+    "begin_at": "2025-04-30T12:00:00.000Z",
+    "end_at": "2025-04-30T13:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-04-25T13:58:13.299Z",
+    "updated_at": "2025-04-28T06:57:19.775Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 30864,
+    "name": "[RE Paris] Retour d'expérience exceptionnel avec Oleksiy Lysogub - De 42 à la création de startups innovantes !",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "meet_up",
+    "max_people": null,
+    "nbr_subscribers": 27,
+    "begin_at": "2025-04-01T14:30:00.000Z",
+    "end_at": "2025-04-01T16:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-03-20T18:47:59.461Z",
+    "updated_at": "2025-03-20T18:47:59.478Z",
+    "prohibition_of_cancellation": 48,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 31032,
+    "name": "Groupe TF1 : les métiers de la Direction des Technologies et leur transformation avec la méthode Agile ",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "conference",
+    "max_people": 70,
+    "nbr_subscribers": 35,
+    "begin_at": "2025-04-01T12:45:00.000Z",
+    "end_at": "2025-04-01T14:15:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-03-27T13:45:27.192Z",
+    "updated_at": "2025-03-27T13:57:19.361Z",
+    "prohibition_of_cancellation": 48,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 29736,
+    "name": "[RE Paris] Coding Challenge Galadrim 2025",
+    "description": "",
+    "location": "2 rue Neuve Saint-Pierre, 75004 Paris",
+    "kind": "hackathon",
+    "max_people": null,
+    "nbr_subscribers": 50,
+    "begin_at": "2025-03-26T18:00:00.000Z",
+    "end_at": "2025-03-26T21:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2025-02-11T10:37:17.046Z",
+    "updated_at": "2025-02-26T13:42:08.925Z",
+    "prohibition_of_cancellation": 48,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 29561,
+    "name": "Le Lab R&D de Veepee : L'innovation au service des nouvelles technologies !",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "conference",
+    "max_people": 100,
+    "nbr_subscribers": 71,
+    "begin_at": "2025-02-19T09:30:00.000Z",
+    "end_at": "2025-02-19T11:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2025-02-05T13:08:51.474Z",
+    "updated_at": "2025-02-05T13:08:51.487Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 23471,
+      "waitlistable_id": 29561,
+      "waitlistable_type": "Exam",
+      "created_at": "2026-05-05T11:27:21.335Z",
+      "updated_at": "2026-05-05T11:27:21.335Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 29649,
+    "name": "Projection du festival Cinema For Change 🎬",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "event",
+    "max_people": null,
+    "nbr_subscribers": 29,
+    "begin_at": "2025-02-12T13:00:00.000Z",
+    "end_at": "2025-02-12T15:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-02-07T15:52:55.002Z",
+    "updated_at": "2025-02-07T15:52:55.016Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 29210,
+    "name": "Réunion d'information en ligne : Découvre l'alternance à 42 Paris !",
+    "description": "",
+    "location": "",
+    "kind": "pedago",
+    "max_people": null,
+    "nbr_subscribers": 58,
+    "begin_at": "2025-02-05T15:00:00.000Z",
+    "end_at": "2025-02-05T16:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-01-22T14:28:27.898Z",
+    "updated_at": "2025-01-22T14:28:27.914Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 23149,
+      "waitlistable_id": 29210,
+      "waitlistable_type": "Exam",
+      "created_at": "2026-04-10T13:17:13.553Z",
+      "updated_at": "2026-04-10T13:17:13.553Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 29425,
+    "name": "Initiation à l'Intelligence Émotionnelle - Découvrez le modèle Homo Emoticus !",
+    "description": "",
+    "location": "BESS - F0 Café Associatif",
+    "kind": "event",
+    "max_people": null,
+    "nbr_subscribers": 33,
+    "begin_at": "2025-02-04T16:00:00.000Z",
+    "end_at": "2025-02-04T18:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-01-31T10:15:25.095Z",
+    "updated_at": "2025-01-31T10:15:25.109Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 29297,
+    "name": "42IA - Technical Paths to AI Safety",
+    "description": "",
+    "location": "BESS - Théâtre 42",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 36,
+    "begin_at": "2025-02-03T17:45:00.000Z",
+    "end_at": "2025-02-03T20:45:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-01-27T13:13:55.335Z",
+    "updated_at": "2025-01-27T13:13:55.353Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 23233,
+      "waitlistable_id": 29297,
+      "waitlistable_type": "Exam",
+      "created_at": "2026-04-17T05:27:17.189Z",
+      "updated_at": "2026-04-17T05:27:17.189Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 28962,
+    "name": "[42AI] AI-péro ! 🍻",
+    "description": "",
+    "location": "",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 38,
+    "begin_at": "2025-01-22T18:00:00.000Z",
+    "end_at": "2025-01-22T22:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      78
+    ],
+    "created_at": "2025-01-13T14:50:44.260Z",
+    "updated_at": "2025-01-13T14:50:44.274Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 22911,
+      "waitlistable_id": 28962,
+      "waitlistable_type": "Exam",
+      "created_at": "2026-03-27T17:51:30.246Z",
+      "updated_at": "2026-03-27T17:51:30.246Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 27520,
+    "name": "Exposition IA @ Grand Palais Immersif ",
+    "description": "",
+    "location": "Grand Palais Immersif ",
+    "kind": "extern",
+    "max_people": null,
+    "nbr_subscribers": 17,
+    "begin_at": "2024-11-05T10:00:00.000Z",
+    "end_at": "2024-11-13T17:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-10-31T11:00:23.588Z",
+    "updated_at": "2024-11-14T09:07:11.035Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 26473,
+    "name": "🎉 Soirée des coalitions 🍻",
+    "description": "",
+    "location": "Le virage, 26 Rue Hélène et François Missoffe, 75017 Paris",
+    "kind": "event",
+    "max_people": 754,
+    "nbr_subscribers": 754,
+    "begin_at": "2024-10-15T20:30:00.000Z",
+    "end_at": "2024-10-16T03:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21
+    ],
+    "created_at": "2024-09-19T12:13:41.996Z",
+    "updated_at": "2024-10-15T15:00:56.988Z",
+    "prohibition_of_cancellation": 24,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 26317,
+    "name": "GENERATIVE AI EVENT - STATION F",
+    "description": "",
+    "location": "STATION F EST SITUÉ AU 5, PARVIS ALAN TURING, 75013 PARIS.",
+    "kind": "conference",
+    "max_people": 200,
+    "nbr_subscribers": 133,
+    "begin_at": "2024-09-27T08:00:00.000Z",
+    "end_at": "2024-09-27T15:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-09-11T16:13:19.319Z",
+    "updated_at": "2024-09-11T16:13:19.331Z",
+    "prohibition_of_cancellation": 120,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 25095,
+    "name": "AMA RNCP",
+    "description": "",
+    "location": "En ligne",
+    "kind": "pedago",
+    "max_people": null,
+    "nbr_subscribers": 40,
+    "begin_at": "2024-08-06T15:00:00.000Z",
+    "end_at": "2024-08-06T15:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-07-18T15:21:25.247Z",
+    "updated_at": "2024-07-18T15:21:25.260Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 24604,
+    "name": "Réunion d'information RNCP",
+    "description": "",
+    "location": "En ligne",
+    "kind": "pedago",
+    "max_people": null,
+    "nbr_subscribers": 76,
+    "begin_at": "2024-07-16T15:00:00.000Z",
+    "end_at": "2024-07-16T15:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-06-24T07:58:38.004Z",
+    "updated_at": "2024-06-24T07:58:38.016Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 19273,
+      "waitlistable_id": 24604,
+      "waitlistable_type": "Exam",
+      "created_at": "2025-06-27T12:45:09.625Z",
+      "updated_at": "2025-06-27T12:45:09.625Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 24190,
+    "name": "Présentation 42UP ",
+    "description": "",
+    "location": "BESS - GARAGE Salle",
+    "kind": "conference",
+    "max_people": 220,
+    "nbr_subscribers": 128,
+    "begin_at": "2024-06-24T16:00:00.000Z",
+    "end_at": "2024-06-24T17:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-06-05T15:44:23.178Z",
+    "updated_at": "2024-06-24T08:09:12.352Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 23816,
+    "name": "Spot The Bug 🐛",
+    "description": "",
+    "location": "Cluster Bess F1 et Bess F2 Garage -2",
+    "kind": "event",
+    "max_people": 175,
+    "nbr_subscribers": 175,
+    "begin_at": "2024-05-27T13:00:00.000Z",
+    "end_at": "2024-05-27T14:30:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21
+    ],
+    "created_at": "2024-05-17T14:16:06.270Z",
+    "updated_at": "2024-05-27T08:01:47.612Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 18559,
+      "waitlistable_id": 23816,
+      "waitlistable_type": "Exam",
+      "created_at": "2025-05-06T04:45:30.900Z",
+      "updated_at": "2025-05-06T04:45:30.900Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 23824,
+    "name": "Towel Day - Afterwork Paint & Drink",
+    "description": "",
+    "location": "MADE - Cluster C",
+    "kind": "event",
+    "max_people": 50,
+    "nbr_subscribers": 50,
+    "begin_at": "2024-05-24T16:00:00.000Z",
+    "end_at": "2024-05-24T18:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2024-05-17T15:08:49.082Z",
+    "updated_at": "2024-05-17T15:10:15.419Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 18566,
+      "waitlistable_id": 23824,
+      "waitlistable_type": "Exam",
+      "created_at": "2025-05-06T13:02:07.080Z",
+      "updated_at": "2025-05-06T13:02:07.080Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 23689,
+    "name": "Projection The Hitchhiker's guide to the galaxy",
+    "description": "",
+    "location": "BESS - GARAGE Salle",
+    "kind": "event",
+    "max_people": null,
+    "nbr_subscribers": 41,
+    "begin_at": "2024-05-17T17:00:00.000Z",
+    "end_at": "2024-05-17T19:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21,
+      66
+    ],
+    "created_at": "2024-05-13T09:44:25.310Z",
+    "updated_at": "2024-05-14T09:42:46.794Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 18458,
+      "waitlistable_id": 23689,
+      "waitlistable_type": "Exam",
+      "created_at": "2025-04-25T18:04:29.677Z",
+      "updated_at": "2025-04-25T18:04:29.677Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 22310,
+    "name": "Web3 Builders Meetup: Sui x Pyratz (Pre-Basecamp)",
+    "description": "",
+    "location": "BESS - GARAGE Salle,BESS - F0 Café Associatif",
+    "kind": "association",
+    "max_people": 80,
+    "nbr_subscribers": 55,
+    "begin_at": "2024-04-04T16:00:00.000Z",
+    "end_at": "2024-04-04T20:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      53
+    ],
+    "created_at": "2024-03-07T08:07:42.013Z",
+    "updated_at": "2024-03-13T13:11:23.110Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 22704,
+    "name": "APT42 - C'es quoi un CTF en sécurité informatique ? Présentation et atelier pratique !",
+    "description": "",
+    "location": "PAUL - F5B Cluster",
+    "kind": "association",
+    "max_people": 30,
+    "nbr_subscribers": 29,
+    "begin_at": "2024-03-28T17:00:00.000Z",
+    "end_at": "2024-03-28T19:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      53
+    ],
+    "created_at": "2024-03-27T17:15:25.419Z",
+    "updated_at": "2024-03-27T17:15:25.438Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 22157,
+    "name": "Projection du festival Cinema For Change ",
+    "description": "",
+    "location": "BESS - GARAGE Salle",
+    "kind": "event",
+    "max_people": 150,
+    "nbr_subscribers": 68,
+    "begin_at": "2024-03-27T14:00:00.000Z",
+    "end_at": "2024-03-27T16:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      53
+    ],
+    "created_at": "2024-02-29T10:39:58.655Z",
+    "updated_at": "2024-02-29T10:39:58.668Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 16974,
+      "waitlistable_id": 22157,
+      "waitlistable_type": "Exam",
+      "created_at": "2025-01-23T20:33:17.996Z",
+      "updated_at": "2025-01-23T20:33:17.996Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 21012,
+    "name": "NFT Paris 2024 x 42",
+    "description": "",
+    "location": "Grand Palais Éphémère",
+    "kind": "event",
+    "max_people": null,
+    "nbr_subscribers": 177,
+    "begin_at": "2024-02-23T08:00:00.000Z",
+    "end_at": "2024-02-24T19:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21,
+      53
+    ],
+    "created_at": "2024-01-11T12:58:53.489Z",
+    "updated_at": "2024-01-11T13:00:34.361Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": null,
+    "themes": []
+  },
+  {
+    "id": 19715,
+    "name": "BDE | Afterwork",
+    "description": "",
+    "location": "BESS - Garage",
+    "kind": "association",
+    "max_people": null,
+    "nbr_subscribers": 146,
+    "begin_at": "2023-11-08T17:00:00.000Z",
+    "end_at": "2023-11-08T21:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      1,
+      21
+    ],
+    "created_at": "2023-10-30T16:47:54.561Z",
+    "updated_at": "2023-11-07T15:18:37.752Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 14724,
+      "waitlistable_id": 19715,
+      "waitlistable_type": "Exam",
+      "created_at": "2024-08-21T13:01:14.697Z",
+      "updated_at": "2024-08-21T13:01:14.697Z"
+    },
+    "themes": []
+  },
+  {
+    "id": 19712,
+    "name": "Rentrée.- Conférence de bienvenue",
+    "description": "",
+    "location": "https://youtube.com/live/SoXTLZtX85Q?feature=share",
+    "kind": "conference",
+    "max_people": 500,
+    "nbr_subscribers": 250,
+    "begin_at": "2023-11-06T14:00:00.000Z",
+    "end_at": "2023-11-06T15:00:00.000Z",
+    "campus_ids": [
+      1
+    ],
+    "cursus_ids": [
+      21
+    ],
+    "created_at": "2023-10-30T16:33:12.278Z",
+    "updated_at": "2023-11-06T13:24:48.828Z",
+    "prohibition_of_cancellation": null,
+    "waitlist": {
+      "id": 14721,
+      "waitlistable_id": 19712,
+      "waitlistable_type": "Exam",
+      "created_at": "2024-08-21T10:32:26.951Z",
+      "updated_at": "2024-08-21T10:32:26.951Z"
+    },
+    "themes": []
+  }
+]
