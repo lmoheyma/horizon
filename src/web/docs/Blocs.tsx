@@ -85,7 +85,9 @@ function BlocPrediction({ prediction, surRevele }: { prediction: Prediction; sur
   return (
     <div>
       <BlocCommande terminal={prediction.terminal} commande={prediction.commande} />
-      <div className="my-3 flex items-center gap-2">
+      {/* En mobile, le champ est trop etroit pour sa consigne : on l'affiche en entier au-dessus. */}
+      <p aria-hidden="true" className="mt-3 text-[13px] leading-5 text-mist sm:hidden">{prediction.placeholder}</p>
+      <div className="my-3 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
         <label className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-sm border border-rule bg-night px-3 focus-within:border-ember">
           <input
             name={`prediction-${prediction.id}`}
@@ -96,7 +98,7 @@ function BlocPrediction({ prediction, surRevele }: { prediction: Prediction; sur
             onKeyDown={(e) => e.key === 'Enter' && reveler()}
             placeholder={prediction.placeholder}
             aria-label={prediction.placeholder}
-            className="min-w-0 flex-1 bg-transparent text-body text-bone outline-none placeholder:text-mist"
+            className="min-w-0 flex-1 bg-transparent text-body text-bone outline-none placeholder:text-transparent sm:placeholder:text-mist"
           />
           <Icone className="size-3.5 shrink-0 text-mist">{ICONES.entree}</Icone>
         </label>
