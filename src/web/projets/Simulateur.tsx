@@ -232,6 +232,11 @@ export function Simulateur({ option, rncp, plan, changer, fermer }: Props) {
               </div>
             )}
           </div>
+          {q !== '' && affiches.every((g) => g.visibles.length === 0) && (
+            <p role="status" className="text-[13.5px] text-mist">
+              Aucun projet ne correspond à «{'\u00A0'}{recherche.trim()}{'\u00A0'}».
+            </p>
+          )}
           {affiches.map(({ nom, bloc, visibles }) => {
             if (visibles.length === 0) return q === '' ? <p key={nom} className="text-[13.5px] text-mist">Aucun projet de ce groupe sur ton campus.</p> : null
             const b = bloc && etatBloc(bloc.id)
