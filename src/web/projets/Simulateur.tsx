@@ -355,7 +355,19 @@ export function Simulateur({ option, rncp, plan, changer, fermer }: Props) {
               {ev.valide ? `Titre validé · level ${niveau(ev.level)}` : `level ${niveau(avant.level)} → ${niveau(ev.level)}`}
             </span>
           </div>
-          <a href="#resultat" className={`shrink-0 rounded-[8px] bg-bone px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-bone/90 ${focus}`}>
+          {/* Défile sans pousser d'entrée d'historique : « Revenir à l'objectif » revient en arrière d'un cran (Objectif.tsx). */}
+          <a
+            href="#resultat"
+            onClick={(e) => {
+              e.preventDefault()
+              const cible = document.getElementById('resultat')
+              if (!cible) return
+              const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+              cible.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' })
+              if (!cible.hasAttribute('tabindex')) cible.setAttribute('tabindex', '-1')
+              cible.focus({ preventScroll: true })
+            }}
+            className={`shrink-0 rounded-[8px] bg-bone px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-bone/90 ${focus}`}>
             Voir le résultat
           </a>
         </div>
