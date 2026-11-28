@@ -109,6 +109,24 @@ test('↓ déplace la sélection d’une entrée, ↑ revient', async () => {
   expect(actif()).toBe(0)
 })
 
+// Recette : la liste defile pour garder visible l'entree choisie au clavier.
+test('↓ fait défiler la liste jusqu’à l’entrée choisie', async () => {
+  const vus: string[] = []
+  const origine = Element.prototype.scrollIntoView
+  Element.prototype.scrollIntoView = function (this: Element) {
+    vus.push(this.id)
+  }
+  try {
+    monter()
+    await ouvrir()
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'ArrowDown' })
+    const deuxieme = dans().getAllByRole('option')[1]!
+    expect(vus).toEqual([deuxieme.id])
+  } finally {
+    Element.prototype.scrollIntoView = origine
+  }
+})
+
 test('un clic hors du panneau ferme', async () => {
   monter()
   const dialog = await ouvrir()

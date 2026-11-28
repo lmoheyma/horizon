@@ -109,7 +109,10 @@ export function Palette({ fermer }: { fermer: () => void }) {
       e.preventDefault()
       if (!visibles.length) return
       const pas = e.key === 'ArrowDown' ? 1 : -1
-      setChoix((actif + pas + visibles.length) % visibles.length)
+      const suivant = (actif + pas + visibles.length) % visibles.length
+      setChoix(suivant)
+      // Au clavier seulement (pas au survol) : la liste suit l'entree choisie.
+      document.getElementById(`palette-${visibles[suivant]!.id}`)?.scrollIntoView?.({ block: 'nearest' })
     } else if (e.key === 'Enter') {
       e.preventDefault()
       visibles[actif]?.choisir()
