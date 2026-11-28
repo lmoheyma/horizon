@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { niveauDepuisXp, TABLE_XP, xpDepuisNiveau } from '../../src/server/domaine/niveau.js'
+import { niveauDepuisXp, TABLE_XP, xpDepuisNiveau } from '../../src/partage/niveau.js'
 
 describe('niveauDepuisXp', () => {
   it('rend les seuils exacts', () => {

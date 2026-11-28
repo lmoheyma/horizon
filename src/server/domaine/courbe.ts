@@ -1,7 +1,7 @@
 // Courbe du niveau : chaque projet valide du cursus 21 ajoute son XP a la date de sa validation.
 // Pur, sans horloge. Point initial a la premiere validation (niveau 0) ; aucun valide -> [].
 import type { Projet, ProjetUser } from '../api42/modeles.js'
-import { niveauDepuisXp } from './niveau.js'
+import { niveauDepuisXp } from '../../partage/niveau.js'
 
 const CURSUS = 21
 

@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { jetonVisiteur } from '../../scripts/jeton-visiteur.js'
 import { Api42 } from '../../src/server/api42/client.js'
 import { lireConfig } from '../../src/server/config.js'
-import { niveauDepuisXp } from '../../src/server/domaine/niveau.js'
+import { niveauDepuisXp } from '../../src/partage/niveau.js'
 import { RateLimiter } from '../../src/server/limiteur.js'
 import { creerJournal } from '../../src/server/observabilite.js'
 
