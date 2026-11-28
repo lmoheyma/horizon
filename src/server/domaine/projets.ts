@@ -3,12 +3,12 @@
 import { ALTERNANCE } from '../../partage/rncp/evaluer.js'
 import type { LigneProjet } from '../../partage/ecrans.js'
 import type { Projet, ProjetUser } from '../api42/modeles.js'
+import { CURSUS_42 } from '../config.js'
 
 export type { LigneProjet } from '../../partage/ecrans.js'
 
 export type FileDeProjets = { enCours: LigneProjet[]; inscriptibles: LigneProjet[]; ensuite: LigneProjet[] }
 
-const CURSUS = 21
 const EN_COURS = new Set(['in_progress', 'searching_a_group', 'creating_group'])
 const MAX_ENSUITE = 5
 
@@ -21,7 +21,7 @@ export function fileDeProjets(catalogue: Projet[], miens: ProjetUser[], maintena
   const parId = new Map(catalogue.map((p) => [p.id, p]))
   const lignes = new Map<number, ProjetUser[]>()
   for (const m of miens) {
-    if (m.cursusIds.includes(CURSUS)) lignes.set(m.projetId, [...(lignes.get(m.projetId) ?? []), m])
+    if (m.cursusIds.includes(CURSUS_42)) lignes.set(m.projetId, [...(lignes.get(m.projetId) ?? []), m])
   }
   const valide = (id: number) => lignes.get(id)?.some((m) => m.valide === true) ?? false
   // Plusieurs lignes pour un projet (tentatives) : celle en cours prime, sinon la derniere.

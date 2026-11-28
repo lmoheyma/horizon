@@ -19,6 +19,7 @@ import type { SessionData } from '../session.js'
 import { blackholeDe } from './api.js'
 import { cleMe, PURGE_PERSONNELLE } from '../cachePersonnel.js'
 import { effacerSession, exigerSession } from './session.js'
+import { CURSUS_42 } from '../config.js'
 
 type Quoi = 'accueil' | 'projets' | 'progression' | 'cluster' | 'pairs'
 type Cohorte = 'me' | 'catalogue' | 'scale' | 'evenements' | 'locations' | 'cluster' | 'pairs'
@@ -30,10 +31,10 @@ const FUSEAU = 'Europe/Paris' as const
 const JOUR_MS = 86_400_000
 
 // Non personnel, partage entre visiteurs, jamais purge : relu au plus une fois par heure.
-const CATALOGUE = 'catalogue:21'
+const CATALOGUE = `catalogue:${CURSUS_42}`
 const AGE_CATALOGUE = 3600
 // Marque de la derniere relecture du catalogue en echec : la suivante attend 300 s.
-const PAUSE_CATALOGUE = 'catalogue:21:pause'
+const PAUSE_CATALOGUE = `catalogue:${CURSUS_42}:pause`
 const PAUSE_APRES_ECHEC = 300
 
 const mettreCatalogueEnPause = (cache: Deps['cache']) => cache.set(PAUSE_CATALOGUE, true)

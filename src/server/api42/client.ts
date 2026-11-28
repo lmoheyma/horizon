@@ -1,5 +1,5 @@
 // Client de l'API 42 : transport, reprises, journal amont, OAuth.
-import type { Config } from '../config.js'
+import { type Config, CURSUS_42 } from '../config.js'
 import type { RateLimiter } from '../limiteur.js'
 import type { Journal } from '../observabilite.js'
 import { QuotaExhausted, TokenExpired, UpstreamMalformed, UpstreamUnavailable } from './erreurs.js'
@@ -182,7 +182,7 @@ export class Api42 {
    * dont on lit `solo`. `compte.pages` recoit le nombre de requetes de pages.
    */
   async catalogueProjets(token: string, campusId: number | null = null, compte: { pages: number } = { pages: 0 }): Promise<Projet[]> {
-    const brut = await this.pages('/v2/cursus/21/projects', token, {}, 50, 20, 'erreur', 2, compte)
+    const brut = await this.pages(`/v2/cursus/${CURSUS_42}/projects`, token, {}, 50, 20, 'erreur', 2, compte)
     return brut.flatMap((b) => parserProjet(b, campusId) ?? [])
   }
 
