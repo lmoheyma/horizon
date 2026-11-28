@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef } from 'react'
 import { sections } from '../composants/BarreHaute'
-import { SectionFonctionnalites } from './ConnexionApercus'
+import { DEPOT, IconeGitHub, SectionFonctionnalites } from './ConnexionApercus'
 
 gsap.registerPlugin(useGSAP)
 
@@ -357,6 +357,15 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
             <a href="#rncp" className={`hidden rounded-sm text-[#4B4F5C] hover:text-[#0B0C10] md:inline ${focus}`}>
               RNCP
             </a>
+            <a
+              href={DEPOT}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`hidden items-center gap-1.5 rounded-sm text-[#4B4F5C] hover:text-[#0B0C10] md:inline-flex ${focus}`}
+            >
+              <IconeGitHub className="size-3.5" />
+              GitHub
+            </a>
             <a href="/confidentialite" className={`rounded-sm text-[#0B0C10] hover:underline ${focus}`}>
               Confidentialité
             </a>
@@ -396,9 +405,9 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
             </span>
           </h1>
 
-          <p data-anim="texte" className="max-w-[610px] text-[16px] leading-[25px] text-[#4B4F5C] sm:text-[18px] sm:leading-[28px]">
-            Des ateliers ludiques pour comprendre tes projets sans le corrigé, progresser en peer-to-peer et planifier ton
-            RNCP&nbsp;6&nbsp;&amp;&nbsp;7.
+          <p data-anim="texte" className="max-w-[700px] text-[16px] leading-[25px] text-[#4B4F5C] sm:text-[18px] sm:leading-[28px]">
+            Des concepts à manipuler pour comprendre tes projets par toi-même, sans corrigé ni&nbsp;IA qui code à ta place,
+            progresser en peer-to-peer et planifier ton RNCP&nbsp;6&nbsp;&amp;&nbsp;7.
           </p>
 
           <div data-anim="texte" className="flex flex-col items-center gap-3 pt-1">
@@ -416,7 +425,7 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
               </span>
             </a>
             <p className="text-[12px] font-medium text-[#787C8A]">
-              Connexion avec ton compte Intra v2
+              Connexion avec ton compte Intra v2 · code open source
             </p>
           </div>
         </section>

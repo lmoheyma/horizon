@@ -2,6 +2,17 @@ import { useState } from 'react'
 import { IllustrationProjet } from '../docs/IllustrationsProjets'
 import { milliers, niveau } from '../format'
 
+// Depot public d'Horizon (licence MIT).
+export const DEPOT = 'https://github.com/lmoheyma/horizon'
+
+export function IconeGitHub({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  )
+}
+
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember'
 
 const PREUVES = [
@@ -108,29 +119,40 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
         <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-20 md:px-10 md:py-24">
           <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="flex flex-col gap-2">
-              <span className="font-mono text-[11px] tracking-[0.12em] text-ember uppercase">05 · Architecture &amp; confiance</span>
+              <span className="font-mono text-[11px] tracking-[0.12em] text-ember uppercase">05 · Open source &amp; confiance</span>
               <h2 className="titre-point font-titre text-[32px] leading-[1.06] font-extrabold tracking-[-0.04em] text-balance text-bone lowercase sm:text-[40px]">
-                Lecture seule, zéro base de données
+                Lecture seule, code ouvert
               </h2>
             </div>
-            <a
-              href="/confidentialite"
-              className={`self-start rounded-[6px] border border-white/[0.1] bg-night px-4 py-2 text-[13px] font-medium text-bone transition-colors hover:border-white/[0.2] md:self-auto ${focus}`}
-            >
-              Lire la politique de confidentialité →
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
+              <a
+                href={DEPOT}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-[6px] bg-bone px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-bone/90 ${focus}`}
+              >
+                <IconeGitHub className="size-3.5" />
+                Voir le code sur GitHub ↗
+              </a>
+              <a
+                href="/confidentialite"
+                className={`rounded-[6px] border border-white/[0.1] bg-night px-4 py-2 text-[13px] font-medium text-bone transition-colors hover:border-white/[0.2] ${focus}`}
+              >
+                Lire la politique de confidentialité →
+              </a>
+            </div>
           </div>
 
-          <div data-reveal className="surface-v8 grid overflow-hidden rounded-[10px] border border-white/[0.07] bg-night md:grid-cols-3">
-            <div className="flex flex-col gap-2.5 border-b border-white/[0.06] p-6 md:border-r md:border-b-0">
+          <div data-reveal className="surface-v8 grid overflow-hidden rounded-[10px] border border-white/[0.07] bg-night md:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-col gap-2.5 border-b border-white/[0.06] p-6 md:border-r lg:border-b-0">
               <span className="font-mono text-[11px] text-ember">01 · OAUTH INTRA V2</span>
               <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">Aucune écriture sur ton compte</h3>
               <p className="text-[13.5px] leading-[22px] text-mist">
                 Connexion en <span className="font-mono text-[12px] text-bone">scope=public</span>. Horizon lit ton cursus pour
-                calculer tes vues et révoque le jeton dès ta déconnexion.
+                calculer tes vues et révoque tes jetons dès ta déconnexion.
               </p>
             </div>
-            <div className="flex flex-col gap-2.5 border-b border-white/[0.06] p-6 md:border-r md:border-b-0">
+            <div className="flex flex-col gap-2.5 border-b border-white/[0.06] p-6 lg:border-r lg:border-b-0">
               <span className="font-mono text-[11px] text-ember">02 · CACHE MÉMOIRE 60&nbsp;S</span>
               <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">Rien sur disque, zéro tracker</h3>
               <p className="text-[13.5px] leading-[22px] text-mist">
@@ -138,12 +160,20 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
                 <span className="font-mono text-[12px] text-bone"> script-src &apos;self&apos;</span>, hébergé à Francfort (UE).
               </p>
             </div>
-            <div className="flex flex-col gap-2.5 p-6">
+            <div className="flex flex-col gap-2.5 border-b border-white/[0.06] p-6 md:border-r md:border-b-0">
               <span className="font-mono text-[11px] text-ember">03 · ESPRIT 42</span>
-              <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">Comprendre sans jamais copier</h3>
+              <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">Apprendre sans IA</h3>
               <p className="text-[13.5px] leading-[22px] text-mist">
-                Aucun corrigé ni lien vers des solutions. Des ateliers concrets pour tester tes hypothèses et le cluster en
-                direct pour échanger entre étudiants.
+                Aucun corrigé, aucune IA qui code à ta place. Des ateliers pour tester tes hypothèses et le cluster en direct
+                pour échanger entre étudiants.
+              </p>
+            </div>
+            <div className="flex flex-col gap-2.5 p-6">
+              <span className="font-mono text-[11px] text-ember">04 · OPEN SOURCE · MIT</span>
+              <h3 className="font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">Code ouvert, vérifiable</h3>
+              <p className="text-[13.5px] leading-[22px] text-mist">
+                Tout le code est public sur GitHub. Tu peux vérifier ce qu’Horizon fait de tes données, signaler un bug ou
+                proposer une page.
               </p>
             </div>
           </div>
@@ -187,6 +217,15 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
             <div className="flex flex-wrap items-center gap-5">
               <span>OAuth 42 · lecture seule</span>
               <span>Hébergé en UE (Francfort)</span>
+              <a
+                href={DEPOT}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 rounded-[4px] text-[#B9BAC2] transition-colors hover:text-bone ${focus}`}
+              >
+                <IconeGitHub className="size-3" />
+                Open source · MIT
+              </a>
               <a href="/confidentialite" className={`rounded-[4px] transition-colors hover:text-bone ${focus}`}>
                 Politique de confidentialité
               </a>
@@ -217,8 +256,8 @@ function ChapitreAteliers() {
               Comprendre en manipulant
             </h2>
             <p className="text-[15px] leading-[24px] text-mist">
-              Chaque projet est découpé en concepts visuels et ateliers ludiques que tu manipules pour comprendre les pièges
-              avant même d’écrire ton code — sans jamais afficher de corrigé.
+              Chaque projet est découpé en concepts que tu manipules pour comprendre les pièges avant même d’écrire ton code.{' '}
+              <span className="text-bone">Pas de corrigé, pas d’IA qui répond à ta place&nbsp;: tu prédis, tu testes, tu comprends.</span>
             </p>
           </div>
 
