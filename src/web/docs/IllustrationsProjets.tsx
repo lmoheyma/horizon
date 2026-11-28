@@ -38,11 +38,13 @@ export const metaProjet = (projet: string): MetaProjet | undefined =>
 const SVG_BASE = 'pointer-events-none absolute right-0 bottom-0 z-0 select-none'
 
 // Illustrations techniques vectorielles discretes par projet (un seul point focal ember).
-export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
+// `classe` : classes ajoutees a la base (ex. borner la largeur dans une carte etroite).
+export function IllustrationProjet({ projet, classe = '' }: { projet: string; classe?: string }): ReactNode {
+  const base = `${SVG_BASE} ${classe}`
   switch (projet) {
     case 'libft':
       return (
-        <svg viewBox="0 0 210 140" className={`${SVG_BASE} h-[132px] w-[198px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 210 140" className={`${base} h-[132px] w-[198px]`} fill="none" aria-hidden="true">
           <rect x="16" y="42" width="44" height="28" rx="3" stroke="rgba(255,255,255,0.11)" strokeWidth="1.2" />
           <line x1="46" y1="42" x2="46" y2="70" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
           <circle cx="53" cy="56" r="2.5" fill="rgba(255,255,255,0.22)" />
@@ -62,7 +64,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'ft_printf':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="26" y="34" width="144" height="24" rx="3" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1" />
           <rect x="66" y="38" width="26" height="16" rx="2" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.2" />
           <rect x="118" y="38" width="26" height="16" rx="2" stroke="rgba(255,255,255,0.15)" strokeWidth="1.1" />
@@ -75,7 +77,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'get_next_line':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="22" y="36" width="150" height="22" rx="3" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1" />
           <line x1="60" y1="36" x2="60" y2="58" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
           <line x1="98" y1="36" x2="98" y2="58" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.4" />
@@ -88,7 +90,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'born2beroot':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="40" y="24" width="128" height="92" rx="5" stroke="rgba(255,255,255,0.11)" strokeWidth="1.2" />
           <rect x="52" y="38" width="104" height="24" rx="3" stroke="rgba(255,255,255,0.13)" strokeWidth="1.1" />
           <rect x="52" y="70" width="48" height="34" rx="3" stroke="#FF7A1A" strokeOpacity="0.45" strokeWidth="1.2" />
@@ -98,7 +100,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'push_swap':
       return (
-        <svg viewBox="0 0 190 150" className={`${SVG_BASE} h-[138px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 150" className={`${base} h-[138px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="28" y="96" width="54" height="9" rx="2" stroke="rgba(255,255,255,0.12)" strokeWidth="1.1" />
           <rect x="36" y="81" width="46" height="9" rx="2" stroke="rgba(255,255,255,0.12)" strokeWidth="1.1" />
           <rect x="44" y="66" width="38" height="9" rx="2" stroke="rgba(255,255,255,0.14)" strokeWidth="1.1" />
@@ -113,7 +115,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'pipex':
       return (
-        <svg viewBox="0 0 200 140" className={`${SVG_BASE} h-[132px] w-[190px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 200 140" className={`${base} h-[132px] w-[190px]`} fill="none" aria-hidden="true">
           <rect x="18" y="56" width="36" height="28" rx="3" stroke="rgba(255,255,255,0.13)" strokeWidth="1.1" />
           <line x1="54" y1="70" x2="78" y2="70" stroke="#FF7A1A" strokeOpacity="0.5" strokeWidth="1.3" />
           <rect x="78" y="62" width="44" height="16" rx="8" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.2" />
@@ -124,7 +126,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'minitalk':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <path
             d="M18 86 H40 V54 H62 V86 H84 V54 H116 V86 H138 V54 H160 V86 H176"
             stroke="rgba(255,255,255,0.13)"
@@ -137,7 +139,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'so_long':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="44" y="28" width="124" height="84" rx="3" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1" />
           <line x1="75" y1="28" x2="75" y2="112" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
           <line x1="106" y1="28" x2="106" y2="112" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
@@ -151,7 +153,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'fdf':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <path d="M36 84 L106 42 L174 84 L106 118 Z" stroke="rgba(255,255,255,0.11)" strokeWidth="1.1" />
           <path d="M58 70 L106 48 L152 70" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
           <path d="M72 98 L106 34 L140 98" stroke="#FF7A1A" strokeOpacity="0.5" strokeWidth="1.3" />
@@ -160,7 +162,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'fract-ol':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <circle cx="114" cy="74" r="46" stroke="rgba(255,255,255,0.09)" strokeWidth="1.1" />
           <circle cx="102" cy="74" r="32" stroke="rgba(255,255,255,0.12)" strokeWidth="1.1" />
           <circle cx="92" cy="74" r="18" stroke="#FF7A1A" strokeOpacity="0.5" strokeWidth="1.2" />
@@ -171,7 +173,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'philosophers':
       return (
-        <svg viewBox="0 0 176 156" className={`${SVG_BASE} h-[142px] w-[166px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 176 156" className={`${base} h-[142px] w-[166px]`} fill="none" aria-hidden="true">
           <circle cx="96" cy="84" r="42" stroke="rgba(255,255,255,0.09)" strokeWidth="1.2" />
           <circle cx="96" cy="84" r="22" stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="3 4" />
           <path d="M96 42 A42 42 0 0 1 136 71" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.8" />
@@ -184,7 +186,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'minishell':
       return (
-        <svg viewBox="0 0 210 150" className={`${SVG_BASE} h-[140px] w-[198px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 210 150" className={`${base} h-[140px] w-[198px]`} fill="none" aria-hidden="true">
           <rect x="74" y="20" width="52" height="24" rx="3" stroke="rgba(255,255,255,0.18)" strokeWidth="1.2" />
           <path d="M88 44 V60 H48 V76 M112 44 V60 H156 V76" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" />
           <rect x="24" y="76" width="48" height="28" rx="3" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" />
@@ -197,7 +199,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'netpractice':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="24" y="54" width="32" height="24" rx="3" stroke="rgba(255,255,255,0.13)" strokeWidth="1.1" />
           <circle cx="104" cy="66" r="14" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.2" />
           <rect x="146" y="34" width="30" height="22" rx="3" stroke="rgba(255,255,255,0.13)" strokeWidth="1.1" />
@@ -209,7 +211,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'minirt':
       return (
-        <svg viewBox="0 0 190 140" className={`${SVG_BASE} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 140" className={`${base} h-[132px] w-[180px]`} fill="none" aria-hidden="true">
           <circle cx="122" cy="72" r="34" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
           <ellipse cx="122" cy="72" rx="34" ry="12" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="3 3" />
           <line x1="28" y1="104" x2="92" y2="62" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.3" />
@@ -219,7 +221,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'cub3d':
       return (
-        <svg viewBox="0 0 190 150" className={`${SVG_BASE} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 150" className={`${base} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
           <line x1="40" y1="24" x2="176" y2="24" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
           <line x1="40" y1="54" x2="176" y2="54" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
           <line x1="40" y1="84" x2="176" y2="84" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
@@ -240,7 +242,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'cpp':
       return (
-        <svg viewBox="0 0 190 150" className={`${SVG_BASE} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 150" className={`${base} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="74" y="22" width="56" height="28" rx="3" stroke="rgba(255,255,255,0.16)" strokeWidth="1.2" />
           <line x1="74" y1="33" x2="130" y2="33" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
           <polygon points="102,51 97,59 107,59" stroke="rgba(255,255,255,0.18)" strokeWidth="1.1" />
@@ -252,7 +254,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'inception':
       return (
-        <svg viewBox="0 0 190 150" className={`${SVG_BASE} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 150" className={`${base} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
           <rect x="44" y="20" width="132" height="106" rx="6" stroke="rgba(255,255,255,0.09)" strokeWidth="1.1" strokeDasharray="4 4" />
           <path d="M110 34 L156 50 L110 66 L64 50 Z" stroke="#FF7A1A" strokeOpacity="0.45" strokeWidth="1.2" fill="rgba(255,122,26,0.04)" />
           <path d="M110 58 L156 74 L110 90 L64 74 Z" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" />
@@ -261,7 +263,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'webserv':
       return (
-        <svg viewBox="0 0 200 150" className={`${SVG_BASE} h-[140px] w-[190px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 200 150" className={`${base} h-[140px] w-[190px]`} fill="none" aria-hidden="true">
           <circle cx="122" cy="76" r="34" stroke="rgba(255,255,255,0.13)" strokeWidth="1.2" />
           <path d="M122 42 A34 34 0 0 1 154 64" stroke="#FF7A1A" strokeOpacity="0.55" strokeWidth="1.6" />
           <circle cx="122" cy="76" r="14" stroke="rgba(255,255,255,0.08)" strokeWidth="1.1" />
@@ -276,7 +278,7 @@ export function IllustrationProjet({ projet }: { projet: string }): ReactNode {
       )
     case 'ft_irc':
       return (
-        <svg viewBox="0 0 190 150" className={`${SVG_BASE} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
+        <svg viewBox="0 0 190 150" className={`${base} h-[140px] w-[180px]`} fill="none" aria-hidden="true">
           <line x1="106" y1="74" x2="54" y2="42" stroke="rgba(255,255,255,0.1)" strokeWidth="1.1" />
           <line x1="106" y1="74" x2="156" y2="38" stroke="#FF7A1A" strokeOpacity="0.4" strokeWidth="1.2" />
           <line x1="106" y1="74" x2="162" y2="96" stroke="rgba(255,255,255,0.12)" strokeWidth="1.1" />
