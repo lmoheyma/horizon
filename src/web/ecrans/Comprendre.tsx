@@ -131,12 +131,12 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
                   className={`flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 transition-colors ${focus} ${actif ? 'bg-raised font-medium text-bone' : 'text-[#8A8E99] hover:bg-night hover:text-bone'}`}
                 >
                   <Pastille etat={etat(c)} courant={actif} />
-                  <span className="min-w-0 truncate">{c.titre}</span>
+                  <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                 </Link>
               ) : (
                 <span className="flex items-center gap-2.5 px-2.5 py-2 text-[#5C606D]">
                   <Pastille etat="rien" />
-                  <span className="min-w-0 truncate">{c.titre}</span>
+                  <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                   <span className="ml-auto shrink-0 font-mono text-[10px]">bientôt</span>
                 </span>
               )}
@@ -150,7 +150,7 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
             {projet.outils.map((o) => (
               <li key={o.url}>
                 <a href={o.url} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] text-[#5C606D] transition-colors hover:text-bone ${focus}`}>
-                  <span className="min-w-0 truncate">{o.titre}</span>
+                  <span className="min-w-0 leading-snug text-pretty">{o.titre}</span>
                   <span className="shrink-0" aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -254,6 +254,7 @@ export function ComprendreIndexEcran() {
                     <button
                       key={cat}
                       type="button"
+                      aria-pressed={filtre === cat}
                       onClick={() => setFiltre(cat)}
                       className={`cursor-pointer rounded-[4px] transition-colors ${focus} ${filtre === cat ? 'font-semibold text-bone' : 'text-mist hover:text-bone'}`}
                     >
