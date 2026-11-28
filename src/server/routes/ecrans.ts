@@ -32,6 +32,11 @@ const AGE_CATALOGUE = 3600
 const PAUSE_CATALOGUE = 'catalogue:21:pause'
 const PAUSE_APRES_ECHEC = 300
 
+const catalogueEnPause = (cache: Deps['cache']) => {
+  const age = cache.staleAge(PAUSE_CATALOGUE)
+  return age !== undefined && age < PAUSE_APRES_ECHEC
+}
+
 const entreeJson = (e: Entree): Json.Entree => ({ ...e, debut: e.debut.toISOString(), fin: e.fin?.toISOString() ?? null })
 
 // Cle partagee : le token du visiteur qui la lit n'engage pas les autres. Sa mort en vol devient une
@@ -86,8 +91,7 @@ async function relireCatalogue(deps: Deps, quoi: Quoi | 'rechauffe', lire: () =>
  * Respecte la pause posee par un echec recent. Journalise `catalogue_rechauffe` (aucun login).
  */
 export async function rechaufferCatalogue(deps: Deps): Promise<void> {
-  const pause = deps.cache.staleAge(PAUSE_CATALOGUE)
-  if (pause !== undefined && pause < PAUSE_APRES_ECHEC) return
+  if (catalogueEnPause(deps.cache)) return
   const debut = performance.now()
   const compte = { pages: 0 }
   const lire = async () => deps.api.catalogueProjets(await deps.api.jetonApplication(), deps.config.campusId, compte)
@@ -166,10 +170,7 @@ class Lecture {
     const age = cache.staleAge(CATALOGUE)
     if (age === undefined) {
       // Pause active apres un echec : pas de relecture a froid de 11 pages, 503 tout de suite.
-      const attente = cache.staleAge(PAUSE_CATALOGUE)
-      if (attente !== undefined && attente < PAUSE_APRES_ECHEC) throw new UpstreamUnavailable('catalogue en pause apres un echec recent')
-    }
-    if (age === undefined) {
+      if (catalogueEnPause(cache)) throw new UpstreamUnavailable('catalogue en pause apres un echec recent')
       try {
         return await this.lire('catalogue', CATALOGUE, sansSession(lire))
       } catch (e) {
@@ -178,8 +179,7 @@ class Lecture {
         throw e
       }
     }
-    const pause = cache.staleAge(PAUSE_CATALOGUE)
-    if (age >= AGE_CATALOGUE && (pause === undefined || pause >= PAUSE_APRES_ECHEC)) {
+    if (age >= AGE_CATALOGUE && !catalogueEnPause(cache)) {
       void relireCatalogue(this.deps, this.quoi, lire)
     }
     return cache.getStale<Projet[]>(CATALOGUE)!
