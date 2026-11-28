@@ -1,6 +1,4 @@
 // Client de l'API 42 : transport, reprises, journal amont, OAuth.
-// Le rang s'obtient par HEAD (204 sans corps, X-Total = position) : aucun
-// octet de donnee personnelle ne traverse le reseau pour un rang.
 import type { Config } from '../config.js'
 import type { RateLimiter } from '../limiteur.js'
 import type { Journal } from '../observabilite.js'
@@ -32,7 +30,7 @@ const AVATAR_EN_VOL_MAX = 16
 const AVATAR_ATTENTE_MAX = 256
 const AVATAR_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp'])
 
-export type JetonBrut = { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown; secret_valid_until?: unknown }
+export type JetonBrut = { access_token?: unknown; refresh_token?: unknown; expires_in?: unknown }
 
 type Motif = 'rafale_ou_quota' | 'reessayable' | 'timeout' | 'reseau' | 'token_mort' | 'parametres_refuses' | 'refuse'
 type Echec = { statut: number | null; motif: Motif; corps: string }
@@ -334,7 +332,7 @@ export class Api42 {
     return tout
   }
 
-  async requete(methode: 'GET' | 'HEAD', chemin: string, token: string, params: Record<string, string>): Promise<Response> {
+  async requete(methode: 'GET', chemin: string, token: string, params: Record<string, string>): Promise<Response> {
     let dernier: Echec = { statut: null, motif: 'reessayable', corps: '' }
     let erreur: Error | null = null
     // 429 CONSECUTIFS : un 429 isole apres des 503 ou des timeouts est une

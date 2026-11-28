@@ -45,8 +45,6 @@ const sansSession = <T>(f: () => Promise<T>) => async () => {
   }
 }
 
-const cleMe = (deps: Deps, login: string) => `me:${hashLogin(login, deps.config.sessionKey)}`
-
 /** File de projets du visiteur ; sans horizon (aucun blackhole, ou deja passe), rien ne le repousse. */
 function fileDe(catalogue: Projet[], me: Me, t: Date, cursusId: number): FileDeProjets {
   const f = fileDeProjets(catalogue, me.projects_users, t)
