@@ -230,3 +230,17 @@ test('simulateur : navigation clavier sur les onglets et les notes radio', async
   fireEvent.keyDown(radio100, { key: 'ArrowRight' })
   expect(within(ligne('taskmaster')).getByRole('radio', { name: '125' }).getAttribute('aria-checked')).toBe('true')
 })
+
+test('ouvrir puis fermer le simulateur : retour à l’URL d’avant, focus sur le titre de chaque vue', async () => {
+  localStorage.setItem(cleObjectif, 'rncp7-sys')
+  monter()
+  const titre = await ouvrir()
+  expect(screen.getByTestId('ou').textContent).toBe('/projets?vue=simulateur')
+  expect(document.activeElement).toBe(titre)
+  fireEvent.click(screen.getByRole('button', { name: 'Revenir à l’objectif' }))
+  const objectif = await screen.findByRole('heading', { level: 1, name: 'RNCP 7 · Systèmes et réseaux' })
+  expect(screen.getByTestId('ou').textContent).toBe('/projets')
+  expect(document.activeElement).toBe(objectif)
+  fireEvent.click(screen.getByRole('button', { name: 'Changer d’objectif' }))
+  expect(document.activeElement?.tagName).toBe('H1')
+})
