@@ -1,6 +1,6 @@
 // Évaluation d'une option RNCP pour un étudiant et un plan simulé (spec, « Règles de calcul »).
 // Pur : partagé entre le serveur et le simulateur du front.
-import { niveauDepuisXp, xpDepuisNiveau } from '../niveau.js'
+import { niveauDepuisXp, xpArrondi, xpDepuisNiveau } from '../niveau.js'
 import { EXPERIENCES_PRO, OPTIONS, PISCINES, SUITE, TRONC_COMMUN, type OptionId, type OptionRncp } from './regles.js'
 import type { Etudiant, Plan, ProjetCatalogue } from './types.js'
 
@@ -11,7 +11,7 @@ export type EtatBloc = { id: string; nom: string; xp: number; xpMin: number; pro
 export type Evaluation = { option: OptionId; conditions: Condition[]; blocs: EtatBloc[]; valide: boolean; level: number }
 
 export function xpProjet(p: ProjetCatalogue, note: number): number {
-  return Math.round((p.xp * note) / 100)
+  return xpArrondi(p.xp, note)
 }
 
 // XP d'un slug du catalogue : une piscine (XP nul au catalogue) vaut la somme de ses sous-projets. `valides` : note réelle d'un

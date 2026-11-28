@@ -18,6 +18,9 @@ function intervalleXp(xp: number): number {
   return i
 }
 
+// XP d'un projet valide : difficulte x note / 100, arrondie comme l'intra.
+export const xpArrondi = (difficulte: number, note: number) => Math.round((difficulte * note) / 100)
+
 export function niveauDepuisXp(xp: number): number {
   if (xp <= 0) return 0
   const i = intervalleXp(xp)

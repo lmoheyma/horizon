@@ -1,7 +1,7 @@
 // Courbe du niveau : chaque projet valide du cursus 21 ajoute son XP a la date de sa validation.
 // Pur, sans horloge. Point initial a la premiere validation (niveau 0) ; aucun valide -> [].
 import type { Projet, ProjetUser } from '../api42/modeles.js'
-import { niveauDepuisXp } from '../../partage/niveau.js'
+import { niveauDepuisXp, xpArrondi } from '../../partage/niveau.js'
 import { CURSUS_42 } from '../config.js'
 
 
@@ -16,7 +16,7 @@ export function courbeDeNiveau(catalogue: Projet[], miens: ProjetUser[]): PointD
   let xp = 0
   const points: PointDeCourbe[] = [{ date: valides[0]!.marqueA!.toISOString(), niveau: 0 }]
   for (const m of valides) {
-    xp += ((parId.get(m.projetId)!.difficulte ?? 0) * (m.noteFinale ?? 0)) / 100
+    xp += xpArrondi(parId.get(m.projetId)!.difficulte ?? 0, m.noteFinale ?? 0)
     points.push({ date: m.marqueA!.toISOString(), niveau: niveauDepuisXp(xp) })
   }
   return points
