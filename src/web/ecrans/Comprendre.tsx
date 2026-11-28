@@ -10,6 +10,7 @@ import { type EtatConcept, lireEtats, marquer, progressionProjet } from '../docs
 import { Quiz } from '../docs/Quiz'
 import { SurCettePage } from '../docs/SurCettePage'
 import { Texte } from '../docs/Texte'
+import { useTitre } from '../titre'
 import { useSession } from '../useSession'
 
 type Chargement<T> = T | undefined | 'introuvable' | 'erreur'
@@ -291,7 +292,8 @@ export function ComprendreIndexEcran() {
                           : 'surface-v8 border-white/[0.06] bg-night hover:border-white/[0.14]'
                       }`}
                     >
-                      <IllustrationProjet projet={p.projet} />
+                      {/* Bornée à 42 % de la carte, le texte prend le reste : l'illustration ne passe plus sous le résumé. */}
+                      <IllustrationProjet projet={p.projet} classe="max-w-[42%] !h-auto" />
 
                       <div className="relative z-1 flex items-center justify-between gap-2 font-mono text-[11px]">
                         <span className="flex items-center gap-1.5 text-mist">
@@ -304,7 +306,7 @@ export function ComprendreIndexEcran() {
                         </span>
                       </div>
 
-                      <div className="relative z-1 flex max-w-[235px] flex-col gap-1.5">
+                      <div className="relative z-1 flex max-w-[56%] flex-col gap-1.5">
                         <span className="font-titre text-[20px] leading-6 font-bold tracking-[-0.03em] text-bone transition-colors group-hover:text-white">
                           {p.titre}
                         </span>
@@ -331,6 +333,7 @@ export function ComprendreProjetEcran() {
   const { me } = useSession()
   const { projet = '' } = useParams()
   const [d, reessayer] = useDocs(() => projetOuNull(projet), [projet])
+  useTitre(typeof d === 'object' && d !== null ? d.titre : '')
   if (d === undefined) return <ChargementDocs />
   if (d === null) return <Nom d="preparation" projet={projet} reessayer={reessayer} />
   if (d === 'introuvable' || d === 'erreur') return <Etat d="erreur" reessayer={reessayer} />
@@ -382,6 +385,7 @@ export function ComprendrePageEcran() {
 
 function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
   const { me } = useSession()
+  useTitre(`${page.titre} · ${projet.titre}`)
   const [params, setParams] = useSearchParams()
   const cle = `${page.projet}/${page.slug}`
   const [etats, setEtats] = useState(() => lireEtats(me.login))

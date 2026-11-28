@@ -78,6 +78,7 @@ const monter = (url: string, recharger = () => {}) => {
 test('page : h1, trois onglets, Comprendre sélectionné, clic sur Essaie', async () => {
   const { container } = monter('/comprendre/minishell/pipes')
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('File descriptors et pipes')
+  expect(document.title).toMatch(/^File descriptors et pipes · .+ · Horizon$/)
   expect(container.querySelector('[style]')).toBeNull()
   const onglets = screen.getAllByRole('tab')
   expect(onglets.length).toBe(3)

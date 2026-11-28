@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router'
 import { lireMe, type Me } from './api'
+import { sections } from './composants/BarreHaute'
 import { Onglets } from './composants/Onglets'
 import { Palette } from './composants/Palette'
 import { Accueil } from './ecrans/Accueil'
@@ -12,6 +13,7 @@ import { Incident } from './ecrans/Incident'
 import { Progression } from './ecrans/Progression'
 import { Projets } from './ecrans/Projets'
 import { SessionProvider } from './session'
+import { useTitre } from './titre'
 import { OuvrirPalette } from './usePalette'
 
 // /docs/:projet(/:slug) devient /comprendre/:projet(/:slug), en gardant les segments, la query et l’ancre.
@@ -23,8 +25,17 @@ function VersComprendre() {
   return <Navigate to={['/comprendre', ...segments].join('/') + search + hash} replace />
 }
 
+// Titre de section ; placé avant <Routes>, son effet passe avant celui des pages de Comprendre, qui le précisent.
+function TitreDeSection() {
+  const { pathname } = useLocation()
+  useTitre(sections.find((s) => s.chemin === pathname)?.nom ?? (pathname === '/confidentialite' ? 'Confidentialité' : ''))
+  return null
+}
+
 export function Itineraire() {
   return (
+    <>
+    <TitreDeSection />
     <Routes>
       <Route path="/" element={<Accueil />} />
       <Route path="/projets" element={<Projets />} />
@@ -40,6 +51,7 @@ export function Itineraire() {
       <Route path="/docs/:projet/:slug" element={<VersComprendre />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   )
 }
 
