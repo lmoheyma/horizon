@@ -33,6 +33,7 @@ const AGE_CATALOGUE = 3600
 const PAUSE_CATALOGUE = 'catalogue:21:pause'
 const PAUSE_APRES_ECHEC = 300
 
+const mettreCatalogueEnPause = (cache: Deps['cache']) => cache.set(PAUSE_CATALOGUE, true)
 const catalogueEnPause = (cache: Deps['cache']) => {
   const age = cache.staleAge(PAUSE_CATALOGUE)
   return age !== undefined && age < PAUSE_APRES_ECHEC
@@ -80,7 +81,7 @@ async function relireCatalogue(deps: Deps, quoi: Quoi | 'rechauffe', lire: () =>
     await deps.cache.getOrSet(CATALOGUE, lire)
     return true
   } catch (e) {
-    deps.cache.set(PAUSE_CATALOGUE, true)
+    mettreCatalogueEnPause(deps.cache)
     if (e instanceof UpstreamError) journaliserDegradation(deps, quoi, 'catalogue', e)
     return false
   }
@@ -175,8 +176,8 @@ class Lecture {
       try {
         return await this.lire('catalogue', CATALOGUE, sansSession(lire))
       } catch (e) {
-        // Comme relireCatalogue : un echec a froid espace aussi la tentative suivante.
-        cache.set(PAUSE_CATALOGUE, true)
+        // Un echec a froid espace aussi la tentative suivante.
+        mettreCatalogueEnPause(cache)
         throw e
       }
     }
