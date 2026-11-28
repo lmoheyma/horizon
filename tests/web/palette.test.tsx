@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { Accueil as Accueil_, Me, Projets as Projets_ } from '../../src/partage/ecrans'
 import { App } from '../../src/web/app'
 import accueil from './fixtures/accueil.json'
-import projets from './fixtures/projets.json'
+import fixtureProjets from './fixtures/projets.json'
 
 // jsdom n'implemente pas showModal / close.
 beforeEach(() => {
@@ -21,6 +21,12 @@ afterEach(() => {
 })
 
 const me: Me = { login: 'lmoheyma', imageUrl: null, level: 7.42, blackhole: null, luIlYA: 0 }
+// ft_hangouts : inscriptible et au catalogue RNCP, le seul que « ajouter à mon plan » propose.
+const base = fixtureProjets as Projets_
+const projets: Projets_ = {
+  ...base,
+  inscriptibles: [...base.inscriptibles, { ...base.inscriptibles[0]!, projetId: 99, nom: 'ft_hangouts', slug: '42cursus-ft_hangouts' }],
+}
 
 const monter = () => {
   const f = vi.fn((url: string) =>
@@ -28,7 +34,7 @@ const monter = () => {
       url === '/api/me'
         ? Response.json(me)
         : url === '/api/projets'
-          ? Response.json(projets as Projets_)
+          ? Response.json(projets)
           : Response.json(accueil as unknown as Accueil_),
     ),
   )
@@ -82,9 +88,11 @@ test('« ajouter à mon plan » : navigue vers /projets avec l’état { ajouter
   monter()
   await ouvrir()
   await dans().findAllByText('NetPractice')
-  fireEvent.click(screen.getByRole('option', { name: /NetPractice.*ajouter à mon plan/ }))
+  // NetPractice est hors du catalogue RNCP : le simulateur l'ignorerait, la palette ne le propose pas.
+  expect(screen.queryByRole('option', { name: /NetPractice.*ajouter à mon plan/ })).toBeNull()
+  fireEvent.click(screen.getByRole('option', { name: /ft_hangouts.*ajouter à mon plan/ }))
   await vi.waitFor(() => expect(location.pathname + location.search).toBe('/projets'))
-  expect((history.state as { usr?: unknown }).usr).toEqual({ ajouter: 'netpractice' })
+  expect((history.state as { usr?: unknown }).usr).toEqual({ ajouter: '42cursus-ft_hangouts' })
 })
 
 test('choisir un projet navigue vers /comprendre/<slug> ; plus d’« ouvrir ↗ »', async () => {
@@ -216,7 +224,7 @@ test('aucun résultat : « Rien pour « q ». » et ce sur quoi porte la recherc
 
 test('projets en échec : on le dit, « Réessayer » relit /api/projets, la navigation reste là', async () => {
   let n = 0
-  const f = monterAvec(() => Promise.resolve(n++ === 0 ? new Response('', { status: 503 }) : Response.json(projets as Projets_)))
+  const f = monterAvec(() => Promise.resolve(n++ === 0 ? new Response('', { status: 503 }) : Response.json(projets)))
   await ouvrir()
   expect(await dans().findByText('Impossible de charger tes projets.')).toBeTruthy()
   expect(dans().getByText('NAVIGATION')).toBeTruthy()
@@ -258,11 +266,11 @@ test('« ajouter à mon plan » depuis /projets : remplace l’entrée d’histo
   history.pushState({}, '', '/projets')
   const avant = history.length
   monter()
-  await screen.findByText('Inscriptible maintenant · 3')
+  await screen.findByText('Inscriptible maintenant · 4')
   fireEvent.keyDown(window, { key: 'k', metaKey: true })
   await screen.findByRole('combobox')
-  await dans().findAllByText('NetPractice')
-  fireEvent.click(screen.getByRole('option', { name: /NetPractice.*ajouter à mon plan/ }))
+  await dans().findAllByText('ft_hangouts')
+  fireEvent.click(screen.getByRole('option', { name: /ft_hangouts.*ajouter à mon plan/ }))
   await vi.waitFor(() => expect(document.querySelector('dialog')).toBeNull())
   expect(history.length).toBe(avant)
 })
@@ -298,7 +306,7 @@ const monterDocs = () => {
       url === '/api/me'
         ? Response.json(me)
         : url === '/api/projets'
-          ? Response.json(projets as Projets_)
+          ? Response.json(projets)
           : url === '/api/docs'
             ? Response.json(listeDocs)
             : Response.json(accueil as unknown as Accueil_),

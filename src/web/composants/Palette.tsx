@@ -66,7 +66,11 @@ export function Palette({ fermer }: { fermer: () => void }) {
       action: 'comprendre',
       choisir: () => aller(`/comprendre/${encodeURIComponent(l.slug)}`, false, { nom: l.nom }),
     })),
-    ...(typeof projets === 'object' && projets ? projets.inscriptibles : []).map((l) => ({
+    // Seulement ce que le simulateur accepte (Objectif.tsx) : un projet du catalogue RNCP pas encore validé.
+    ...(typeof projets === 'object' && projets
+      ? projets.inscriptibles.filter((l) => projets.rncp.catalogue.some((p) => p.slug === l.slug) && projets.rncp.etudiant.valides[l.slug] === undefined)
+      : []
+    ).map((l) => ({
       groupe: 'PROJETS' as const,
       id: `ajouter-${l.projetId}`,
       nom: l.nom,
