@@ -7,7 +7,7 @@
 
 # Horizon
 
-**Le copilote de cursus pour les étudiants de 42 : savoir quoi faire maintenant, sans se faire rattraper par le blackhole.**
+**Le copilote de cursus pour les étudiants de 42 : comprendre tes projets par toi-même, sans corrigé ni IA qui code à ta place et progresser en peer-to-peer.**
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![Node 24](https://img.shields.io/badge/node-24-339933.svg)](.nvmrc)
