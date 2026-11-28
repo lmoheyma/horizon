@@ -71,8 +71,8 @@ export function pairNode(c: Context): string | undefined {
  * X-Real-IP d'abord : nginx le pose via `$remote_addr`, qui REMPLACE toute valeur du client.
  * A defaut, la DERNIERE entree de X-Forwarded-For -- jamais la premiere :
  * `$proxy_add_x_forwarded_for` AJOUTE le pair reel a la fin de ce que le client a envoye,
- * donc seule la derniere entree echappe au client. Prendre la premiere (erreur du premier
- * jet en v1) rendait la limitation contournable en faisant tourner l'en-tete.
+ * donc seule la derniere entree echappe au client. Prendre la premiere rendrait la limitation
+ * contournable en faisant tourner l'en-tete.
  */
 export function cleClient(c: Context, pair: (c: Context) => string | undefined = pairNode): string {
   const p = pair(c)

@@ -384,8 +384,7 @@ export class Api42 {
       if (!RETRYABLE_STATUS.has(r.status)) {
         // 403 : un endpoint que le token du visiteur n'a pas le droit de lire
         // (le token applicatif, lui, le lit). Refaire la meme requete ne
-        // changera rien : echec definitif des la premiere reponse. C'est le
-        // cas qu'on a mis une heure a identifier sans journaux.
+        // changera rien : echec definitif des la premiere reponse.
         this.echec(methode, chemin, params, essai + 1, { statut: r.status, motif: 'refuse', corps })
         throw new UpstreamUnavailable(`${gabarit(chemin)} a repondu ${r.status}`)
       }

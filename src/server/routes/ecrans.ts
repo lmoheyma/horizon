@@ -54,7 +54,6 @@ function fileDe(catalogue: Projet[], me: Me, t: Date, cursusId: number): FileDeP
   return { enCours: f.enCours.map(sans), inscriptibles: f.inscriptibles.map(sans), ensuite: f.ensuite.map(sans) }
 }
 
-// Memes champs que la v1 (ranking_service.py::_journalise_degradation) ; aucun login.
 function journaliserDegradation(deps: Deps, quoi: Quoi | 'rechauffe', cohorte: Cohorte, e: Error): void {
   deps.journal.warn('web', `degradation : ${quoi} (${cohorte}) -- ${e.name}`, {
     evenement: 'degradation',

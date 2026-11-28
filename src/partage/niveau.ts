@@ -1,8 +1,7 @@
 // Table XP -> level du cursus 42 (source : table de l'intra reproduite par la
 // communaute 42). XP cumulee au debut de chaque level entier.
-// Ecart mesure le 2026-10-22 : 0,15 (xp=468603, calcule=21.21, reel=21.06). Le visiteur est au-dela du
-// dernier seuil (level 21) : le niveau y est extrapole avec la pente du dernier intervalle, d'ou l'ecart.
-// Les seuils sont ceux de la table communautaire (ecart mesure sur un seul compte, au-dela du level 21) ; au-dela de 21 le simulateur reste une estimation.
+// Au-dela du dernier seuil (level 21), le niveau est extrapole avec la pente du dernier intervalle :
+// ce n'est qu'une estimation.
 export const TABLE_XP: readonly number[] = [
   0, 462, 2688, 5885, 11777, 29217, 46255, 63559, 74340, 85483, 95000, 105630, 124446, 145782, 169932, 197316, 228354,
   263508, 303366, 348516, 399510, 456767,

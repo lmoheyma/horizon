@@ -1,8 +1,4 @@
 // Flux OAuth authorization_code avec protection CSRF par state.
-//
-// La toute premiere version n'envoyait aucun state et acceptait n'importe quel code sur
-// /auth/callback : une balise img sur un site tiers basculait la session d'une victime sur
-// l'identite d'un attaquant. Le logout etait un GET, donc declenchable en drive-by.
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import type { Context } from 'hono'
 import { Hono } from 'hono'
