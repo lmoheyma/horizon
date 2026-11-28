@@ -30,6 +30,8 @@ export type Deps = {
 
 export type Env = { Variables: { deps: Deps } }
 
+const PROVENANCES = new Set(['42ranking-encart', '42ranking-ligne'])
+
 export function creerApp(deps: Deps): Hono<Env> {
   const app = new Hono<Env>()
   // En premier : les 429 et les 404 recoivent eux aussi les en-tetes.
@@ -80,6 +82,10 @@ export function creerApp(deps: Deps): Hono<Env> {
       }
     }
     if (index === null) return c.notFound()
+    // Arrivee par un lien de 42ranking (encart ou ligne du classement) : une ligne de journal, ni login ni IP.
+    // Liste fermee : une valeur libre de l'URL n'entre jamais dans les journaux.
+    const from = c.req.query('from')
+    if (from !== undefined && PROVENANCES.has(from)) deps.journal.info('web', `arrivee depuis ${from}`, { evenement: 'arrivee_externe', from })
     return c.body(index, 200, { 'Content-Type': 'text/html; charset=utf-8' })
   })
   return app

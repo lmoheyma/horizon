@@ -133,6 +133,15 @@ test('GET /projets (route SPA) -> 200 index.html', async () => {
   expect(await r.text()).toContain('<title>Horizon</title>')
 })
 
+test('?from= : arrivée depuis 42ranking journalisée sur liste fermée, valeur libre ignorée', async () => {
+  const m = monter({}, { webDir: webDir() })
+  expect((await m.app.request('/?from=42ranking-encart')).status).toBe(200)
+  await m.app.request('/?from=42ranking-ligne')
+  await m.app.request('/?from=<script>')
+  await m.app.request('/')
+  expect(m.lignes.filter((l) => l.evenement === 'arrivee_externe').map((l) => l.from)).toEqual(['42ranking-encart', '42ranking-ligne'])
+})
+
 test('statique : /assets/ servi tel quel, asset absent -> 404 et pas index.html', async () => {
   const d = webDir()
   const { mkdirSync } = await import('node:fs')
