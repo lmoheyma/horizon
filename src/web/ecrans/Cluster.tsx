@@ -166,7 +166,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
                     ))}
                   </div>
                 )}
-                <div role="group" aria-label="Projets en cours" className="flex items-center gap-0.5 rounded-[6px] border border-white/[0.07] bg-ink p-0.5">
+                <div role="group" aria-label="Projets en cours" className="flex flex-wrap items-center gap-0.5 rounded-[6px] border border-white/[0.07] bg-ink p-0.5">
                   {d.projetsEnCours.map((p) => {
                     const actif = p.projetId === projetActif.projetId
                     return (
@@ -178,7 +178,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
                           setProjetId(p.projetId)
                           setFiltrePair('tous')
                         }}
-                        className={`cursor-pointer rounded-[4px] px-3 py-1 text-[12.5px] transition-colors ${focus} ${
+                        className={`cursor-pointer rounded-[4px] px-3 py-1 text-[12.5px] whitespace-nowrap transition-colors ${focus} ${
                           actif ? 'bg-bone font-medium text-ink' : 'text-mist hover:text-bone'
                         }`}
                       >
