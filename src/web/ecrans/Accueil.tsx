@@ -1,15 +1,16 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import type { Accueil as Donnees, Entree, ProjetAccueil } from '../../partage/ecrans'
 import { evaluer } from '../../partage/rncp/evaluer'
 import { OPTIONS } from '../../partage/rncp/regles'
-import { ErreurHttp, lireAccueil } from '../api'
-import { BandeauDegrade, useRelecture } from '../composants/BandeauDegrade'
+import { lireAccueil } from '../api'
+import { BandeauDegrade } from '../composants/BandeauDegrade'
 import { BarreHaute } from '../composants/BarreHaute'
 import { lireEtats, progressionProjet } from '../docs/progression'
 import { Jauge } from '../projets/Blocs'
 import { ecart, niveau } from '../projets/ChoixObjectif'
 import { lireObjectif, lirePlan } from '../projets/stockage'
+import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Incident } from './Incident'
 
@@ -18,21 +19,7 @@ const PROCHE = 7
 const milliers = new Intl.NumberFormat('fr-FR')
 
 export function Accueil() {
-  const { recharger } = useSession()
-  // undefined = chargement, 'incident' = intra ou reseau en erreur
-  const [d, setD] = useState<Donnees | undefined | 'incident'>(undefined)
-  const charger = () => {
-    setD(undefined)
-    lireAccueil().then(setD, (e) => {
-      if (e instanceof ErreurHttp && e.status === 401) recharger()
-      else setD('incident')
-    })
-  }
-  useEffect(charger, [])
-  // Perime : relecture discrete, la vue reste affichee ; un echec garde la valeur perimee.
-  useRelecture(d !== undefined && d !== 'incident' && d.perime !== null, () =>
-    lireAccueil().then(setD, (e) => e instanceof ErreurHttp && e.status === 401 && recharger()),
-  )
+  const { d, charger } = useEcran(lireAccueil)
   if (d === 'incident') return <Incident reessayer={charger} />
   return (
     <>

@@ -1,28 +1,15 @@
-import { useEffect, useState } from 'react'
 import type { Projets as Donnees } from '../../partage/ecrans'
-import { ErreurHttp, lireProjets } from '../api'
-import { BandeauDegrade, useRelecture } from '../composants/BandeauDegrade'
+import { lireProjets } from '../api'
+import { BandeauDegrade } from '../composants/BandeauDegrade'
 import { BarreHaute } from '../composants/BarreHaute'
 import { TitreGroupe } from '../composants/FileDeProjets'
+import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Objectif } from '../projets/Objectif'
 import { Incident } from './Incident'
 
 export function Projets() {
-  const { recharger } = useSession()
-  const [d, setD] = useState<Donnees | undefined | 'incident'>(undefined)
-  const charger = () => {
-    setD(undefined)
-    lireProjets().then(setD, (e) => {
-      if (e instanceof ErreurHttp && e.status === 401) recharger()
-      else setD('incident')
-    })
-  }
-  useEffect(charger, [])
-  // Perime : relecture discrete, la vue reste affichee ; un echec garde la valeur perimee.
-  useRelecture(d !== undefined && d !== 'incident' && d.perime !== null, () =>
-    lireProjets().then(setD, (e) => e instanceof ErreurHttp && e.status === 401 && recharger()),
-  )
+  const { d, charger } = useEcran(lireProjets)
   if (d === 'incident') return <Incident reessayer={charger} />
   return (
     <>

@@ -1,9 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Progression as Donnees } from '../../partage/ecrans'
-import { ErreurHttp, lireProgression } from '../api'
-import { BandeauDegrade, useRelecture } from '../composants/BandeauDegrade'
+import { lireProgression } from '../api'
+import { BandeauDegrade } from '../composants/BandeauDegrade'
 import { BarreHaute } from '../composants/BarreHaute'
 import { CourbeNiveau } from '../composants/CourbeNiveau'
+import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Incident } from './Incident'
 
@@ -13,19 +14,7 @@ const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember'
 
 export function Progression() {
-  const { recharger } = useSession()
-  const [d, setD] = useState<Donnees | undefined | 'incident'>(undefined)
-  const charger = () => {
-    setD(undefined)
-    lireProgression().then(setD, (e) => {
-      if (e instanceof ErreurHttp && e.status === 401) recharger()
-      else setD('incident')
-    })
-  }
-  useEffect(charger, [])
-  useRelecture(d !== undefined && d !== 'incident' && d.perime !== null, () =>
-    lireProgression().then(setD, (e) => e instanceof ErreurHttp && e.status === 401 && recharger()),
-  )
+  const { d, charger } = useEcran(lireProgression)
   if (d === 'incident') return <Incident reessayer={charger} />
   return (
     <>
