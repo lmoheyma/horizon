@@ -78,12 +78,13 @@ test('↵ sur l’item Objectif RNCP navigue vers /projets et ferme', async () =
   expect(document.querySelector('dialog')).toBeNull()
 })
 
-test('« ajouter à mon plan » : navigue vers /projets?ajouter=<slug>', async () => {
+test('« ajouter à mon plan » : navigue vers /projets avec l’état { ajouter: <slug> }', async () => {
   monter()
   await ouvrir()
   await dans().findAllByText('NetPractice')
   fireEvent.click(screen.getByRole('option', { name: /NetPractice.*ajouter à mon plan/ }))
-  await vi.waitFor(() => expect(location.pathname + location.search).toBe('/projets?ajouter=netpractice'))
+  await vi.waitFor(() => expect(location.pathname + location.search).toBe('/projets'))
+  expect((history.state as { usr?: unknown }).usr).toEqual({ ajouter: 'netpractice' })
 })
 
 test('choisir un projet navigue vers /comprendre/<slug> ; plus d’« ouvrir ↗ »', async () => {

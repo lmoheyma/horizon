@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, expect, test, vi } from 'vitest'
 import type { Me, Projets as Donnees } from '../../src/partage/ecrans'
@@ -39,10 +39,10 @@ const donnees: Donnees = {
 
 function Ou() {
   const l = useLocation()
-  return <p data-testid="ou">{l.pathname + l.search}</p>
+  return <p data-testid="ou">{l.pathname + l.search + (l.state === null ? '' : ' (etat)')}</p>
 }
 
-const monter = (url = '/projets', d: Donnees = donnees) => {
+const monter = (url: string | { pathname: string; state: unknown } = '/projets', d: Donnees = donnees) => {
   vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(Response.json(d))))
   return render(
     <SessionProvider valeur={{ me, recharger: () => {} }}>
@@ -113,18 +113,26 @@ test('plan relu au remontage ; slug inconnu du catalogue ignoré', async () => {
   expect(screen.getByText((_, n) => n!.tagName === 'P' && n!.textContent === `7.42 → ${level(7560)}`)).toBeTruthy()
 })
 
-test('?ajouter=<slug> : ajouté à 100 puis le paramètre disparaît ; slug inconnu ignoré', async () => {
+test('état { ajouter } (palette) : ajouté à 100 puis l’état disparaît ; slug inconnu ignoré', async () => {
   localStorage.setItem(cleObjectif, 'rncp7-sys')
-  monter('/projets?ajouter=42cursus-ft_nmap')
+  monter({ pathname: '/projets', state: { ajouter: '42cursus-ft_nmap' } })
   await screen.findByRole('button', { name: 'Ouvrir le simulateur' })
   // Le plan est ecrit par un effet, pas forcement au meme rendu que le bouton.
   await vi.waitFor(() => expect(plan()).toEqual({ '42cursus-ft_nmap': 100 }))
   await vi.waitFor(() => expect(screen.getByTestId('ou').textContent).toBe('/projets'))
   cleanup()
   localStorage.removeItem(clePlan)
-  monter('/projets?ajouter=pas-un-projet')
+  monter({ pathname: '/projets', state: { ajouter: 'pas-un-projet' } })
   await screen.findByRole('button', { name: 'Ouvrir le simulateur' })
   await vi.waitFor(() => expect(screen.getByTestId('ou').textContent).toBe('/projets'))
+  expect(plan()).toBeNull()
+})
+
+test('?ajouter=<slug> dans l’URL (un lien d’un autre site) : le plan ne change pas', async () => {
+  localStorage.setItem(cleObjectif, 'rncp7-sys')
+  monter('/projets?ajouter=42cursus-ft_nmap')
+  await screen.findByRole('button', { name: 'Ouvrir le simulateur' })
+  await act(async () => {})
   expect(plan()).toBeNull()
 })
 
