@@ -5,7 +5,7 @@ import { sansPrefixeIntra, type DocsPage, type DocsProjet, type EntreeIndex, typ
 import { ErreurHttp, lireDocsPage, lireDocsProjet, lireListeDocs } from '../api'
 import { BarreHaute } from '../composants/BarreHaute'
 import { BlocDoc } from '../docs/Blocs'
-import { type CategorieProjet, IllustrationProjet, METAS_PROJET } from '../docs/IllustrationsProjets'
+import { type CategorieProjet, IllustrationProjet, metaProjet } from '../docs/IllustrationsProjets'
 import { type EtatConcept, lireEtats, marquer, progressionProjet } from '../docs/progression'
 import { Quiz } from '../docs/Quiz'
 import { SurCettePage } from '../docs/SurCettePage'
@@ -210,7 +210,7 @@ export function ComprendreIndexEcran() {
     },
     { compris: 0, total: 0 },
   )
-  const visibles = filtre === 'Tous' ? d : d.filter((p) => METAS_PROJET[p.projet]?.categorie === filtre)
+  const visibles = filtre === 'Tous' ? d : d.filter((p) => metaProjet(p.projet)?.categorie === filtre)
   const enCoursReprise = d.find((p) => {
     const pr = progressionProjet(p, etats)
     return pr.compris > 0 && pr.compris < pr.total && pr.reprendre
@@ -277,7 +277,7 @@ export function ComprendreIndexEcran() {
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {visibles.map((p: ProjetListe) => {
                 const { compris, total } = progressionProjet(p, etats)
-                const meta = METAS_PROJET[p.projet]
+                const meta = metaProjet(p.projet)
                 const termine = total > 0 && compris === total
                 const entame = compris > 0 && !termine
                 return (

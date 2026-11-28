@@ -1,5 +1,5 @@
 // Registre du contenu Docs : projet -> index et pages. Servi seulement derriere la session.
-import { sansPrefixeIntra, type DocsPage, type DocsProjet, type ProjetListe } from '../../partage/docs.js'
+import { PROJETS_DOCS, sansPrefixeIntra, type DocsPage, type DocsProjet, type ProjetDocs, type ProjetListe } from '../../partage/docs.js'
 import { indexBorn2beroot, pagesBorn2beroot } from './born2beroot/index.js'
 import { indexCpp, pagesCpp } from './cpp/index.js'
 import { indexCub3d, pagesCub3d } from './cub3d/index.js'
@@ -20,7 +20,8 @@ import { indexPushSwap, pagesPushSwap } from './push_swap/index.js'
 import { indexSoLong, pagesSoLong } from './so_long/index.js'
 import { indexWebserv, pagesWebserv } from './webserv/index.js'
 
-const projets: Record<string, { index: DocsProjet; pages: Record<string, DocsPage> }> = {
+// Un projet de PROJETS_DOCS sans entree ici ne compile pas.
+const projets: Record<ProjetDocs, { index: DocsProjet; pages: Record<string, DocsPage> }> = {
   libft: { index: indexLibft, pages: pagesLibft },
   ft_printf: { index: indexFtPrintf, pages: pagesFtPrintf },
   get_next_line: { index: indexGetNextLine, pages: pagesGetNextLine },
@@ -42,15 +43,19 @@ const projets: Record<string, { index: DocsProjet; pages: Record<string, DocsPag
   ft_irc: { index: indexFtIrc, pages: pagesFtIrc },
 }
 
-export const projetDocs = (projet: string): DocsProjet | null => (Object.hasOwn(projets, projet) ? projets[projet]!.index : null)
+const estProjetDocs = (projet: string): projet is ProjetDocs => Object.hasOwn(projets, projet)
+
+export const projetDocs = (projet: string): DocsProjet | null => (estProjetDocs(projet) ? projets[projet].index : null)
 
 export function pageDocs(projet: string, slug: string): DocsPage | null {
-  if (!Object.hasOwn(projets, projet)) return null
-  const pages = projets[projet]!.pages
+  if (!estProjetDocs(projet)) return null
+  const pages = projets[projet].pages
   return Object.hasOwn(pages, slug) ? pages[slug]! : null
 }
 
 // Les slugs de l'intra sont prefixes (« 42cursus-minishell »), le registre non.
 export const docsDuSlugIntra = (slug: string): DocsProjet | null => projetDocs(sansPrefixeIntra(slug))
 
-export const listeDocs = (): ProjetListe[] => Object.values(projets).map(({ index }) => ({ projet: index.projet, titre: index.titre, concepts: index.concepts }))
+// Dans l'ordre de PROJETS_DOCS, celui du cursus.
+export const listeDocs = (): ProjetListe[] =>
+  PROJETS_DOCS.map((p) => projets[p].index).map((index) => ({ projet: index.projet, titre: index.titre, concepts: index.concepts }))
