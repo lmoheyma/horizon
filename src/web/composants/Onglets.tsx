@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 import { sections } from './BarreHaute'
 
 // NavLink pose aria-current="page" sur l'onglet actif.
-// Les cinq onglets tiennent dans 320 px : un libellé long passe sur deux lignes plutôt que de défiler.
+// Largeur proportionnelle au libellé (flex-auto), police réduite sous 360 px : les cinq onglets tiennent sur une ligne dès 320 px.
 export function Onglets() {
   return (
     <nav
@@ -15,7 +15,7 @@ export function Onglets() {
           to={o.chemin}
           end={o.chemin === '/'}
           className={({ isActive }) =>
-            `flex h-16 min-w-0 flex-1 items-center justify-center px-1 text-center text-[12px] leading-tight transition-colors hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ember ${isActive ? 'font-medium text-bone' : 'text-mist'}`
+            `flex h-16 min-w-0 flex-auto items-center justify-center px-0.5 text-center text-[11px] leading-tight tracking-[-0.01em] transition-colors min-[360px]:px-1 min-[360px]:text-[12px] min-[360px]:tracking-normal hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ember ${isActive ? 'font-medium text-bone' : 'text-mist'}`
           }
         >
           {o.nom}
