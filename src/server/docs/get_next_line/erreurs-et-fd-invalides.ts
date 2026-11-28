@@ -159,7 +159,7 @@ export const erreursEtFdInvalides: DocsPage = {
       texte: `Le tableau du sujet, à la ligne Return Value${N}: «${N}NULL: there is nothing else to read, or an error occurred${N}». Et plus bas${N}: «${N}If there is nothing left to read or if an error occurs, it should return NULL.${N}» La feuille de correction prend le fd 42 comme exemple de fd «${N}on which it is not possible to read${N}» (la [Vue d'ensemble](/comprendre/get_next_line/vue-ensemble) cite tout le bloc). Ta fonction ne reçoit qu'un entier${N}: c'est par le retour de \`read\` qu'elle apprend qu'un fd est inutilisable. Reste à savoir quels fd donnent -1, et lesquels n'en donnent pas.`,
     },
 
-    { type: 'titre', id: 'ebadf', texte: 'EBADF : pas de fd, ou pas en lecture' },
+    { type: 'titre', id: 'ebadf', texte: 'EBADF : pas de fd, ou pas en lecture' },
     {
       type: 'texte',
       texte: `\`fds.c\` appelle \`read\` sur des fd où l'on ne peut pas lire et affiche le retour, avec le message de \`errno\` quand c'est -1. Avec l'argument \`a\`${N}: le fd -1${N}; le fd 42, jamais ouvert${N}; un fd ouvert puis fermé${N}; un fd ouvert en écriture seule (\`O_WRONLY\`)${N}; enfin le fd 42 avec un \`count\` de 0. Le programme n'affiche aucun numéro de fd.`,

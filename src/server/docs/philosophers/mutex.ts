@@ -237,12 +237,12 @@ export const mutex: DocsPage = {
       placeholder: 'Ce que dit helgrind avec deux mutex, puis avec le même',
       sortie: '-- deux\nPossible data race during read of size 4 by thread #3\nERROR SUMMARY: 1 errors from 1 contexts\n-- meme\nERROR SUMMARY: 0 errors from 0 contexts',
       surligner: ['Possible data race during read of size 4', 'ERROR SUMMARY: 0 errors'],
-      explication: `Avec \`deux\`, chaque thread prend un verrou, mais pas le même${N}: \`a\` et \`b\` sont libres en même temps, rien n'ordonne l'écriture et la lecture, et helgrind signale la data race comme s'il n'y avait aucun mutex. Avec \`meme\`, les deux accès passent par \`a\`${N}: zéro erreur. Si \`regarder\` passe en premier, helgrind rapporte la même paire dans l'autre sens («${N}during write${N}»)${N}; le verdict ne change pas. La bonne question n'est donc pas «${N}ai-je mis un mutex${N}?» mais «${N}quel mutex garde cette donnée, et **chaque** accès, lecture comprise, passe-t-il par lui${N}?»`,
+      explication: `Avec \`deux\`, chaque thread prend un verrou, mais pas le même${N}: \`a\` et \`b\` sont libres en même temps, rien n'ordonne l'écriture et la lecture, et helgrind signale la data race comme s'il n'y avait aucun mutex. Avec \`meme\`, les deux accès passent par \`a\`${N}: zéro erreur. Si \`regarder\` passe en premier, helgrind rapporte la même paire dans l'autre sens («${N}during write${N}»)${N}; le verdict ne change pas. La bonne question n'est donc pas «${N}ai-je mis un mutex${N}? » mais «${N}quel mutex garde cette donnée, et **chaque** accès, lecture comprise, passe-t-il par lui${N}? »`,
       verif: { commande: DEUX_MUTEX, attendu: '(?<![\\s\\S])-- deux\\nPossible data race during (?:read|write) of size 4 by thread #\\d+\\nERROR SUMMARY: 1 errors from 1 contexts\\n-- meme\\nERROR SUMMARY: 0 errors from 0 contexts\\s*(?![\\s\\S])' },
     },
     {
       type: 'texte',
-      texte: `Un mutex garde donc une **donnée** (ou un groupe de données), pas une fonction ni un bout de code. Pour chaque donnée partagée de ta liste (page précédente), il doit y avoir une réponse à «${N}quel mutex${N}?», toujours la même. Combien de mutex faut-il à ton programme, et lequel garde quoi${N}: c'est à toi de le déduire de cette liste.`,
+      texte: `Un mutex garde donc une **donnée** (ou un groupe de données), pas une fonction ni un bout de code. Pour chaque donnée partagée de ta liste (page précédente), il doit y avoir une réponse à «${N}quel mutex${N}? », toujours la même. Combien de mutex faut-il à ton programme, et lequel garde quoi${N}: c'est à toi de le déduire de cette liste.`,
     },
 
     { type: 'titre', id: 'destroy', texte: 'Détruire un mutex encore pris' },

@@ -204,7 +204,7 @@ export const bonusProcessusSemaphores: DocsPage = {
       id: 'tampon-copie',
       terminal: 'bash',
       commande: COPIE,
-      placeholder: 'Combien de fois sort « avant le fork », dans chaque cas',
+      placeholder: 'Combien de fois sort « avant le fork », dans chaque cas',
       sortie: '-- vers un pipe\navant le fork\nenfant : valeur = 42\navant le fork\nparent : valeur = 0\n-- vers un terminal\navant le fork\nenfant : valeur = 42\nparent : valeur = 0',
       surligner: ['avant le fork', 'parent : valeur = 0'],
       explication: `Vers un pipe, \`stdout\` garde les lignes dans un tampon (page [Afficher sans mélanger les lignes](/comprendre/philosophers/afficher-sans-melanger))${N}: au moment du \`fork\`, «${N}avant le fork${N}» n'est pas encore sorti. L'enfant reçoit une copie de ce tampon, comme de \`valeur\`, et chaque processus vide **sa** copie en finissant${N}: la ligne sort deux fois. Vers un terminal, \`printf\` vide le tampon à chaque \`\\n\`${N}: le tampon est vide au moment du \`fork\`, la ligne sort une fois. L'ordre, lui, est garanti${N}: le parent attend l'enfant avec \`waitpid\` avant d'écrire. Les testers et le correcteur redirigent souvent ta sortie. À quel moment ton programme écrit-il, par rapport à ses \`fork\`${N}?`,

@@ -205,7 +205,7 @@ export const signauxNonMisEnFile: DocsPage = {
   prerequis: { slug: 'sigaction-et-handler', titre: 'sigaction et handler' },
   mans: ['man 7 signal', 'man 2 sigaction'],
   comprendre: [
-    { type: 'titre', id: 'en-attente', texte: 'Entre kill et le handler : en attente' },
+    { type: 'titre', id: 'en-attente', texte: 'Entre kill et le handler : en attente' },
     {
       type: 'texte',
       texte: `La page [Les signaux et kill](/comprendre/minitalk/signaux-et-kill) l'a dit${N}: \`kill\` rend la main dès que le noyau a noté le signal, pas quand le destinataire l'a traité. Entre les deux, le signal est **en attente** (*pending* dans \`man 7 signal\`). Il le reste tant que le destinataire n'a pas eu le processeur pour exécuter son handler, ou tant que ce signal est **bloqué** chez lui. Pour noter qu'un signal attend, le noyau ne garde pas une liste${N}: il garde **une case par signal**, un bit qui vaut 0 ou 1. Linux la montre dans \`/proc/<PID>/status\`, à la ligne \`ShdPnd\`. Ce test lance un petit \`sh\` qui attrape SIGUSR1 et SIGUSR2, le gèle avec SIGSTOP (qui ne s'attrape pas) pour qu'il ne puisse plus exécuter ses handlers, puis lui envoie des signaux en lisant la ligne après chaque envoi.`,

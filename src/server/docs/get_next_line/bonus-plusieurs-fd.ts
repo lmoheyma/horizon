@@ -154,7 +154,7 @@ export const bonusPlusieursFd: DocsPage = {
       texte: `La feuille de correction en tire deux contrôles. «${N}Multiple fd reading${N}»${N}: refaire les tests de la partie obligatoire avec plusieurs fd, et «${N}Combine with a non-existing fd to check for errors.${N}» «${N}Single static variable${N}»${N}: «${N}Check the code and verify if there is indeed only one static variable.${N}» Le correcteur **lit** ton code. Rien, dans le sujet ni dans la feuille, ne fixe un nombre maximal de fd. Et ta fonction reçoit toujours la même chose qu'avant${N}: un seul \`int\`.`,
     },
 
-    { type: 'titre', id: 'reference', texte: 'La référence : deux FILE lus en alternance' },
+    { type: 'titre', id: 'reference', texte: 'La référence : deux FILE lus en alternance' },
     {
       type: 'texte',
       texte: `La libc sait déjà lire plusieurs fichiers en alternance. \`deux.c\` ouvre deux fichiers avec \`fopen\`${N}: \`a\` contient \`A1\`, \`A2\`, \`A3\`${N}; \`b\` contient \`B1\`, \`B2\`. Il appelle \`getline\` six fois, une fois sur \`a\`, une fois sur \`b\`, et ainsi de suite, et affiche chaque ligne rendue (ou \`EOF\` quand \`getline\` rend -1).`,
@@ -192,7 +192,7 @@ export const bonusPlusieursFd: DocsPage = {
       texte: `Un numéro ne désigne donc pas un fichier pour toujours${N}: entre deux appels de ta fonction, l'appelant peut fermer un fd et en obtenir un autre avec le même numéro, sans que ta fonction en soit prévenue. Ce que doit rendre ta fonction au premier appel sur ce nouveau fichier, le sujet ne le dit pas${N}; le test «${N}open, error, open${N}» de fsoares en fait une exigence, qui est une **convention de tester**. La page [Erreurs et fd invalides](/comprendre/get_next_line/erreurs-et-fd-invalides) détaille ce test et te propose de mesurer ce que fait ta propre fonction${N}: c'est le même cas, avec plusieurs fd ouverts en même temps.`,
     },
 
-    { type: 'titre', id: 'limite', texte: 'Combien de fd un process peut-il ouvrir ?' },
+    { type: 'titre', id: 'limite', texte: 'Combien de fd un process peut-il ouvrir ?' },
     {
       type: 'texte',
       texte: `Le man de \`getrlimit\` décrit la limite \`RLIMIT_NOFILE\`${N}: «${N}This specifies a value one greater than the maximum file descriptor number that can be opened by this process. Attempts (open(2), pipe(2), dup(2), etc.) to exceed this limit yield the error EMFILE.${N}» Elle a deux valeurs${N}: la limite souple, «${N}the value that the kernel enforces${N}», et la limite dure, son plafond. Dans le shell, \`ulimit -n\` affiche la limite souple, et \`ulimit -n 1024\` la change pour ce shell et les programmes qu'il lance${N}; entre parenthèses, elle ne touche qu'un sous-shell, pas ton terminal.`,

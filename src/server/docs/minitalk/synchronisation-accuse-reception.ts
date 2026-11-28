@@ -162,7 +162,7 @@ export const synchronisationAccuseReception: DocsPage = {
   prerequis: { slug: 'signaux-non-mis-en-file', titre: 'Les signaux ne font pas la queue' },
   mans: ['man 2 pause', 'man 3 usleep', 'man 3 sleep', 'man 7 signal'],
   comprendre: [
-    { type: 'titre', id: 'probleme', texte: 'Le problème : envoyer quand' },
+    { type: 'titre', id: 'probleme', texte: 'Le problème : envoyer quand' },
     {
       type: 'texte',
       texte: `La page [Les signaux ne font pas la queue](/comprendre/minitalk/signaux-non-mis-en-file) l'a mesuré${N}: 1${N}000 \`kill\` envoyés d'affilée n'arrivent pas tous. Un signal qui tombe pendant qu'un autre du même type attend se fond avec lui. Le compteur de la [Vue d'ensemble](/comprendre/minitalk/vue-ensemble), lui, recevait tout${N}: ses signaux étaient espacés de 0,2 s. Cette page regarde ce que valent les outils d'attente du sujet${N}: \`usleep\`, \`sleep\` et \`pause\`.`,
