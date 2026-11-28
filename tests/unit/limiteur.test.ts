@@ -72,7 +72,7 @@ test('observe() ne remonte jamais remaining dans une fenetre, sauf si la limite 
   expect(lim.hourlyRemaining).toBe(40)
   lim.observe({ 'x-hourly-ratelimit-limit': '2400', 'x-hourly-ratelimit-remaining': '2350' })
   expect(lim.hourlyRemaining).toBe(2350)
-  expect(lim.remainingRatio()).toBeCloseTo(2350 / 2400)
+  expect(lim.hourlyLimit).toBe(2400)
 })
 
 test('observe() accepte Headers, ignore casse, absents et invalides', () => {
@@ -86,19 +86,11 @@ test('observe() accepte Headers, ignore casse, absents et invalides', () => {
   }
 })
 
-test('remainingRatio : plein, puis borne a zero', () => {
-  const { lim } = creer()
-  expect(lim.remainingRatio()).toBe(1)
-  lim.observe({ 'x-hourly-ratelimit-remaining': '0' })
-  expect(lim.remainingRatio()).toBe(0)
-})
-
 test('noteQuotaExceeded puis acquire leve QuotaExhausted sans dormir', async () => {
   const c = creer()
   await c.lim.acquire()
   c.lim.noteQuotaExceeded()
   expect(c.lim.hourlyRemaining).toBe(0)
-  expect(c.lim.remainingRatio()).toBe(0)
   await expect(c.lim.acquire()).rejects.toBeInstanceOf(QuotaExhausted)
   expect(c.dormis).toEqual([])
 })

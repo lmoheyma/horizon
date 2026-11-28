@@ -19,7 +19,6 @@ export function Coche({ classe = 'text-bone', label = 'remplie' }: { classe?: st
 
 export function Conditions({ conditions, classe = '', integre = false }: { conditions: Condition[]; classe?: string; integre?: boolean }) {
   const n = conditions.filter((c) => c.etat === 'remplie').length
-  // Une ligne par condition : marque, nom, valeur à droite.
   const liste = (
     <ul className="flex flex-col divide-y divide-white/[0.06]">
       {conditions.map((c) => (

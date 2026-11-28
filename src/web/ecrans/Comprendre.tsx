@@ -162,7 +162,6 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
   )
 }
 
-// Nav a gauche des l'ecran `md`, repliee dans un details au-dessus du contenu en dessous.
 function Cadre({ projet, slug, etats, droite, children }: { projet: DocsProjet; slug?: string; etats: Record<string, EtatConcept>; droite?: ReactNode; children: ReactNode }) {
   return (
     <>
@@ -445,7 +444,6 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
           ))}
         </p>
 
-        {/* Onglets au filet fin */}
         <div role="tablist" aria-label="Sections de la page" className="mt-8 mb-4 flex gap-7 border-b border-white/[0.07]">
           {onglets.map((o, i) => (
             <button

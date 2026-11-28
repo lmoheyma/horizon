@@ -1,6 +1,5 @@
 // Validation des reponses de l'API 42 a la frontiere : toute donnee amont est
-// validee ici et nulle part ailleurs. La v0 indexait user.image.versions.small
-// a nu et levait sur les comptes anonymises. Les champs inconnus sont ignores.
+// validee ici et nulle part ailleurs. Les champs inconnus sont ignores.
 import { z } from 'zod'
 
 const ISO = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/

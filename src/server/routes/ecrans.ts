@@ -9,7 +9,7 @@ import type { Deps, Env } from '../app.js'
 import { alerteDuJour, composerAgenda, type Entree } from '../domaine/agenda.js'
 import { composerCluster, composerPairs } from '../domaine/cluster.js'
 import { courbeDeNiveau } from '../domaine/courbe.js'
-import { xpDepuisNiveau } from '../domaine/niveau.js'
+import { xpDepuisNiveau } from '../../partage/niveau.js'
 import { estEnCours, type FileDeProjets, fileDeProjets, type LigneProjet } from '../domaine/projets.js'
 import { heuresParSemaine, serieDeJours } from '../domaine/serie.js'
 import { EXPERIENCES_PRO, OPTIONS, PISCINES, PREDECESSEURS, REGLES_DU, SUITE, TRONC_COMMUN } from '../../partage/rncp/regles.js'
@@ -17,10 +17,14 @@ import { docsDuSlugIntra } from '../docs/registre.js'
 import { hashLogin } from '../observabilite.js'
 import type { SessionData } from '../session.js'
 import { blackholeDe } from './api.js'
+import { cleMe, PURGE_PERSONNELLE } from '../cachePersonnel.js'
 import { effacerSession, exigerSession } from './session.js'
 
 type Quoi = 'accueil' | 'projets' | 'progression' | 'cluster' | 'pairs'
 type Cohorte = 'me' | 'catalogue' | 'scale' | 'evenements' | 'locations' | 'cluster' | 'pairs'
+// Donnee de reference, non personnelle : gardee perimee pour degrader, absente de « lu il y a ».
+// Toute autre cohorte, y compris une nouvelle, est personnelle et purgee a 60 s.
+const estReference = (cohorte: Cohorte) => cohorte === 'catalogue'
 
 const FUSEAU = 'Europe/Paris' as const
 const JOUR_MS = 86_400_000
@@ -31,6 +35,12 @@ const AGE_CATALOGUE = 3600
 // Marque de la derniere relecture du catalogue en echec : la suivante attend 300 s.
 const PAUSE_CATALOGUE = 'catalogue:21:pause'
 const PAUSE_APRES_ECHEC = 300
+
+const mettreCatalogueEnPause = (cache: Deps['cache']) => cache.set(PAUSE_CATALOGUE, true)
+const catalogueEnPause = (cache: Deps['cache']) => {
+  const age = cache.staleAge(PAUSE_CATALOGUE)
+  return age !== undefined && age < PAUSE_APRES_ECHEC
+}
 
 const entreeJson = (e: Entree): Json.Entree => ({ ...e, debut: e.debut.toISOString(), fin: e.fin?.toISOString() ?? null })
 
@@ -45,8 +55,6 @@ const sansSession = <T>(f: () => Promise<T>) => async () => {
   }
 }
 
-const cleMe = (deps: Deps, login: string) => `me:${hashLogin(login, deps.config.sessionKey)}`
-
 /** File de projets du visiteur ; sans horizon (aucun blackhole, ou deja passe), rien ne le repousse. */
 function fileDe(catalogue: Projet[], me: Me, t: Date, cursusId: number): FileDeProjets {
   const f = fileDeProjets(catalogue, me.projects_users, t)
@@ -56,7 +64,6 @@ function fileDe(catalogue: Projet[], me: Me, t: Date, cursusId: number): FileDeP
   return { enCours: f.enCours.map(sans), inscriptibles: f.inscriptibles.map(sans), ensuite: f.ensuite.map(sans) }
 }
 
-// Memes champs que la v1 (ranking_service.py::_journalise_degradation) ; aucun login.
 function journaliserDegradation(deps: Deps, quoi: Quoi | 'rechauffe', cohorte: Cohorte, e: Error): void {
   deps.journal.warn('web', `degradation : ${quoi} (${cohorte}) -- ${e.name}`, {
     evenement: 'degradation',
@@ -77,7 +84,7 @@ async function relireCatalogue(deps: Deps, quoi: Quoi | 'rechauffe', lire: () =>
     await deps.cache.getOrSet(CATALOGUE, lire)
     return true
   } catch (e) {
-    deps.cache.set(PAUSE_CATALOGUE, true)
+    mettreCatalogueEnPause(deps.cache)
     if (e instanceof UpstreamError) journaliserDegradation(deps, quoi, 'catalogue', e)
     return false
   }
@@ -89,8 +96,7 @@ async function relireCatalogue(deps: Deps, quoi: Quoi | 'rechauffe', lire: () =>
  * Respecte la pause posee par un echec recent. Journalise `catalogue_rechauffe` (aucun login).
  */
 export async function rechaufferCatalogue(deps: Deps): Promise<void> {
-  const pause = deps.cache.staleAge(PAUSE_CATALOGUE)
-  if (pause !== undefined && pause < PAUSE_APRES_ECHEC) return
+  if (catalogueEnPause(deps.cache)) return
   const debut = performance.now()
   const compte = { pages: 0 }
   const lire = async () => deps.api.catalogueProjets(await deps.api.jetonApplication(), deps.config.campusId, compte)
@@ -121,16 +127,16 @@ class Lecture {
 
   /**
    * getOrSet ; sur 42 indisponible ou quota epuise, valeur perimee + evenement degradation.
-   * Sans elle, l'erreur remonte (503). Seules les cohortes non personnelles (le catalogue) ont une valeur perimee : les cles personnelles sont stockees en
-   * purgeOnExpiry, effacees a 60 s comme l'annonce la page de confidentialite, donc une panne
-   * totale de 42 au-dela de 60 s donne 503. C'est voulu : aucune donnee personnelle ne survit
-   * au TTL pour servir de repli.
+   * Sans elle, l'erreur remonte (503). Seul le catalogue (non personnel) garde une valeur perimee : toute
+   * autre cohorte est stockee en purgeOnExpiry, effacee a 60 s comme l'annonce la page de confidentialite,
+   * donc une panne totale de 42 au-dela de 60 s donne 503. C'est voulu : aucune donnee personnelle ne
+   * survit au TTL pour servir de repli.
    */
-  private async lire<T>(cohorte: Cohorte, cle: string, fabrique: () => Promise<T>, purgeOnExpiry: boolean): Promise<T> {
+  private async lire<T>(cohorte: Cohorte, cle: string, fabrique: () => Promise<T>): Promise<T> {
     const { cache } = this.deps
     let valeur: T
     try {
-      valeur = await cache.getOrSet(cle, fabrique, { purgeOnExpiry })
+      valeur = await cache.getOrSet(cle, fabrique, estReference(cohorte) ? {} : PURGE_PERSONNELLE)
     } catch (e) {
       const perimee = cache.getStale<T>(cle)
       if (!(e instanceof UpstreamUnavailable || e instanceof QuotaExhausted) || perimee === undefined) throw e
@@ -138,8 +144,7 @@ class Lecture {
       this.perime = Math.max(this.perime ?? 0, cache.staleAge(cle)!)
       valeur = perimee
     }
-    // Le catalogue (reference, relu chaque heure) ne compte pas dans « lu il y a ».
-    if (cohorte !== 'catalogue') this.ages.push(cache.staleAge(cle) ?? 0)
+    if (!estReference(cohorte)) this.ages.push(cache.staleAge(cle) ?? 0)
     return valeur
   }
 
@@ -152,7 +157,7 @@ class Lecture {
   }
 
   me(): Promise<Me> {
-    return this.lire('me', `me:${this.hash}`, () => this.deps.api.me(this.s.accessToken), true)
+    return this.lire('me', cleMe(this.deps.config, this.s.login), () => this.deps.api.me(this.s.accessToken))
   }
 
   /**
@@ -169,46 +174,42 @@ class Lecture {
     const age = cache.staleAge(CATALOGUE)
     if (age === undefined) {
       // Pause active apres un echec : pas de relecture a froid de 11 pages, 503 tout de suite.
-      const attente = cache.staleAge(PAUSE_CATALOGUE)
-      if (attente !== undefined && attente < PAUSE_APRES_ECHEC) throw new UpstreamUnavailable('catalogue en pause apres un echec recent')
-    }
-    if (age === undefined) {
+      if (catalogueEnPause(cache)) throw new UpstreamUnavailable('catalogue en pause apres un echec recent')
       try {
-        return await this.lire('catalogue', CATALOGUE, sansSession(lire), false)
+        return await this.lire('catalogue', CATALOGUE, sansSession(lire))
       } catch (e) {
-        // Comme relireCatalogue : un echec a froid espace aussi la tentative suivante.
-        cache.set(PAUSE_CATALOGUE, true)
+        // Un echec a froid espace aussi la tentative suivante.
+        mettreCatalogueEnPause(cache)
         throw e
       }
     }
-    const pause = cache.staleAge(PAUSE_CATALOGUE)
-    if (age >= AGE_CATALOGUE && (pause === undefined || pause >= PAUSE_APRES_ECHEC)) {
+    if (age >= AGE_CATALOGUE && !catalogueEnPause(cache)) {
       void relireCatalogue(this.deps, this.quoi, lire)
     }
     return cache.getStale<Projet[]>(CATALOGUE)!
   }
 
   scaleTeams(): Promise<ScaleTeam[]> {
-    return this.lire('scale', `scale:${this.hash}`, () => this.deps.api.scaleTeams(this.s.accessToken, this.s.login), true)
+    return this.lire('scale', `scale:${this.hash}`, () => this.deps.api.scaleTeams(this.s.accessToken, this.s.login))
   }
 
   // Meme cle pour Accueil et Projets : une seule lecture amont pour les deux ecrans.
   mesEvenements(): Promise<{ id: number; kind: string; debut: Date }[]> {
-    return this.lire('evenements', `evenements:v2:${this.hash}`, () => this.deps.api.mesEvenements(this.s.accessToken, this.s.userId), true)
+    return this.lire('evenements', `evenements:v2:${this.hash}`, () => this.deps.api.mesEvenements(this.s.accessToken, this.s.userId))
   }
 
   locations(): Promise<Location[]> {
     const depuis = new Date(this.maintenant.getTime() - 35 * JOUR_MS)
-    return this.lire('locations', `locations:${this.hash}`, () => this.deps.api.locations(this.s.accessToken, this.s.userId, depuis, this.maintenant), true)
+    return this.lire('locations', `locations:${this.hash}`, () => this.deps.api.locations(this.s.accessToken, this.s.userId, depuis, this.maintenant))
   }
 
   // Cle partagee par campus, purgee a 60 s (donnees d'etudiants en direct, jamais conservees au-dela).
   campusLocations(campusId: number): Promise<CampusLocation[]> {
-    return this.lire('cluster', `cluster:${campusId}`, sansSession(() => this.deps.api.campusLocations(this.s.accessToken, campusId)), true)
+    return this.lire('cluster', `cluster:${campusId}`, sansSession(() => this.deps.api.campusLocations(this.s.accessToken, campusId)))
   }
 
   projetPairs(campusId: number, projetId: number, userIds: number[]): Promise<ProjetPair[]> {
-    return this.lire('pairs', `pairs:${campusId}:${projetId}`, sansSession(() => this.deps.api.projetPairs(this.s.accessToken, projetId, userIds)), true)
+    return this.lire('pairs', `pairs:${campusId}:${projetId}`, sansSession(() => this.deps.api.projetPairs(this.s.accessToken, projetId, userIds)))
   }
 }
 

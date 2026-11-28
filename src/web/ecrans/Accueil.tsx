@@ -274,7 +274,6 @@ function CarteBlackhole({ blackhole }: { blackhole: Donnees['blackhole'] }) {
             </p>
             <p className="shrink-0 font-mono text-[12px] text-mist">{dateLongue(blackhole.date)}</p>
           </div>
-          {/* Mini arc Horizon signature */}
           <svg viewBox="0 0 284 34" className="h-8 w-full" aria-hidden="true">
             <path d="M8 26 Q 142 -10 276 26" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" strokeDasharray="2 4" />
             <line x1="0" y1="26" x2="284" y2="26" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />

@@ -96,19 +96,14 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
         </div>
       </section>
 
-      {/* Chapitre 1 : Comprendre & Ateliers interactifs (Scene 5/7) */}
       <ChapitreAteliers />
 
-      {/* Chapitre 2 : Cluster & Peer-to-peer temps réel (Scene 7/5) */}
       <ChapitreCluster />
 
-      {/* Chapitre 3 : Objectif & Simulateur RNCP 6 & 7 (Scene 5/7) */}
       <ChapitreRncp />
 
-      {/* Chapitre 4 : Progression & Palette ⌘K (Asymétrique 7/5) */}
       <ChapitreProgressionEtPalette />
 
-      {/* Chapitre 5 : Architecture & Confidentialité */}
       <section className="border-t border-white/[0.06]">
         <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-10 px-5 py-20 md:px-10 md:py-24">
           <div data-reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -155,7 +150,6 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
         </div>
       </section>
 
-      {/* Chapitre 6 : CTA Final avec halo solaire */}
       <section className="landing-cta-halo relative border-t border-white/[0.06]">
         <div className="mx-auto flex w-full max-w-[1160px] flex-col items-center gap-7 px-5 py-24 text-center md:px-10 md:py-28">
           <div data-reveal className="flex flex-col items-center gap-6">
@@ -185,7 +179,6 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
           </div>
         </div>
 
-        {/* Footer minimal */}
         <footer className="border-t border-white/[0.06]">
           <div className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[12px] text-[#5C606D] md:px-10">
             <span translate="no" className="font-titre text-[14px] font-extrabold tracking-[-0.04em] text-bone lowercase">
@@ -205,9 +198,6 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
   )
 }
 
-/* -------------------------------------------------------------------------- */
-/* Chapitre 1 : Comprendre & Ateliers (labo interactif manipulable)           */
-/* -------------------------------------------------------------------------- */
 
 function ChapitreAteliers() {
   const [onglet, setOnglet] = useState<OngletAtelier>('minishell')
@@ -220,7 +210,6 @@ function ChapitreAteliers() {
   return (
     <section id="ateliers" className="border-b border-white/[0.06]">
       <div className="mx-auto grid w-full max-w-[1160px] items-center gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
-        {/* Colonne éditoriale (5 cols) */}
         <div data-reveal className="flex flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-3">
             <span className="font-mono text-[11px] tracking-[0.12em] text-ember uppercase">01 · Comprendre &amp; Ateliers</span>
@@ -261,7 +250,6 @@ function ChapitreAteliers() {
           </div>
         </div>
 
-        {/* Scène interactive (7 cols) */}
         <div
           data-reveal
           className="surface-v8 landing-grille-fond relative flex min-h-[380px] flex-col justify-between gap-5 overflow-hidden rounded-[10px] border border-white/[0.08] bg-night p-6 md:p-8 lg:col-span-7"
@@ -280,7 +268,6 @@ function ChapitreAteliers() {
             </span>
           </div>
 
-          {/* Contenu manipulable selon l'onglet */}
           {onglet === 'minishell' && (
             <div className="relative z-1 flex flex-col gap-5">
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/[0.07] bg-ink px-4 py-2.5 font-mono text-[12.5px]">
@@ -295,7 +282,6 @@ function ChapitreAteliers() {
 
               {/* Schéma SVG pipeline animé */}
               <svg viewBox="0 0 560 112" role="img" aria-label="Schéma du pipeline minishell" className="w-full">
-                {/* Boîte cat */}
                 <rect x="6" y="24" width="112" height="58" rx="6" className="fill-raised stroke-white/[0.12]" strokeWidth="1" />
                 <text x="62" y="49" textAnchor="middle" className="fill-bone font-mono text-[12px]">
                   cat
@@ -304,7 +290,6 @@ function ChapitreAteliers() {
                   stdout → fd[1]
                 </text>
 
-                {/* Pipe 1 */}
                 <line
                   x1="118"
                   y1="53"
@@ -317,7 +302,6 @@ function ChapitreAteliers() {
                   pipe 0
                 </text>
 
-                {/* Boîte grep */}
                 <rect x="218" y="24" width="124" height="58" rx="6" className="fill-raised stroke-white/[0.12]" strokeWidth="1" />
                 <text x="280" y="49" textAnchor="middle" className="fill-bone font-mono text-[12px]">
                   grep todo
@@ -326,7 +310,6 @@ function ChapitreAteliers() {
                   stdin ← fd[0]
                 </text>
 
-                {/* Pipe 2 */}
                 <line
                   x1="342"
                   y1="53"
@@ -339,7 +322,6 @@ function ChapitreAteliers() {
                   {fdFerme ? 'EOF OK' : 'fd[1] ouvert'}
                 </text>
 
-                {/* Boîte wc */}
                 <rect
                   x="442"
                   y="24"
@@ -357,7 +339,6 @@ function ChapitreAteliers() {
                 </text>
               </svg>
 
-              {/* Interrupteur interactif */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-white/[0.07] bg-ink/90 px-4 py-3">
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[13px] font-medium text-bone">Fermer fd[1] dans le processus parent</span>
@@ -494,9 +475,6 @@ function ChapitreAteliers() {
   )
 }
 
-/* -------------------------------------------------------------------------- */
-/* Chapitre 2 : Cluster & Peer-to-peer temps réel (Scene 7/5)                 */
-/* -------------------------------------------------------------------------- */
 
 function ChapitreCluster() {
   const [zone, setZone] = useState<ZoneDemo>('f2')
@@ -511,7 +489,6 @@ function ChapitreCluster() {
   return (
     <section id="cluster" className="border-b border-white/[0.06]">
       <div className="mx-auto grid w-full max-w-[1160px] items-center gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:gap-12">
-        {/* Scène interactive Cluster (7 cols, à gauche sur desktop) */}
         <div
           data-reveal
           className="surface-v8 order-2 flex flex-col gap-5 rounded-[10px] border border-white/[0.08] bg-night p-6 md:p-7 lg:order-1 lg:col-span-7"
@@ -556,7 +533,6 @@ function ChapitreCluster() {
             </div>
           </div>
 
-          {/* Mini grille de postes visuels dans la zone */}
           <div className="flex flex-col gap-2 rounded-[8px] border border-white/[0.06] bg-ink p-4">
             <div className="flex items-center justify-between font-mono text-[10.5px] text-[#5C606D]">
               <span>PLAN SIMPLIFIÉ · CLUSTER {zone.toUpperCase()}</span>
@@ -605,7 +581,6 @@ function ChapitreCluster() {
             </div>
           </div>
 
-          {/* Liste des pairs filtrés */}
           <ul className="grid gap-2.5 sm:grid-cols-2">
             {pairsFiltres.slice(0, 4).map((p) => {
               const actif = selection === p.id
@@ -646,7 +621,6 @@ function ChapitreCluster() {
           </ul>
         </div>
 
-        {/* Colonne éditoriale (5 cols) */}
         <div data-reveal className="order-1 flex flex-col gap-5 lg:order-2 lg:col-span-5">
           <span className="font-mono text-[11px] tracking-[0.12em] text-ember uppercase">02 · Cluster &amp; Peer-to-peer</span>
           <h2 className="titre-point font-titre text-[34px] leading-[1.04] font-extrabold tracking-[-0.04em] text-balance text-bone lowercase sm:text-[42px]">
@@ -681,9 +655,6 @@ function ChapitreCluster() {
   )
 }
 
-/* -------------------------------------------------------------------------- */
-/* Chapitre 3 : Objectif & Simulateur RNCP 6 & 7 (Scene 5/7)                  */
-/* -------------------------------------------------------------------------- */
 
 function ChapitreRncp() {
   const [planDemo, setPlanDemo] = useState<Record<string, 80 | 100 | 125>>({
@@ -812,9 +783,6 @@ function ChapitreRncp() {
   )
 }
 
-/* -------------------------------------------------------------------------- */
-/* Chapitre 4 : Progression & Palette ⌘K (Asymétrique 7/5)                    */
-/* -------------------------------------------------------------------------- */
 
 function ChapitreProgressionEtPalette() {
   const [requete, setRequete] = useState('')
@@ -826,7 +794,6 @@ function ChapitreProgressionEtPalette() {
   return (
     <section id="progression">
       <div className="mx-auto grid w-full max-w-[1160px] gap-5 px-5 py-20 md:px-10 md:py-24 lg:grid-cols-12">
-        {/* Gauche : Progression (7 cols) */}
         <article
           data-reveal
           className="surface-v8 flex flex-col justify-between gap-6 rounded-[10px] border border-white/[0.07] bg-night p-6 md:p-7 lg:col-span-7"
@@ -905,7 +872,6 @@ function ChapitreProgressionEtPalette() {
           </div>
         </article>
 
-        {/* Droite : Palette ⌘K interactive (5 cols) */}
         <article
           data-reveal
           className="surface-v8 flex flex-col justify-between gap-5 rounded-[10px] border border-white/[0.07] bg-night p-6 md:p-7 lg:col-span-5"

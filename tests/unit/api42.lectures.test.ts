@@ -60,6 +60,8 @@ test('catalogueProjets : la fixture entiere passe le schema', async () => {
   const c = creer((n) => brut.slice((n - 1) * 50, n * 50))
   const r = await c.api.catalogueProjets('tok', 1)
   expect(r).toHaveLength(brut.length)
+  expect(r.some((p) => p.parentId !== null)).toBe(true)
+  expect(r.some((p) => p.enfantsIds.length > 0)).toBe(true)
   // Lues par deux apres la premiere : au plus une page de trop.
   expect(c.appels.length - (Math.floor(brut.length / 50) + 1)).toBeLessThanOrEqual(1)
 })

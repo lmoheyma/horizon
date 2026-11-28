@@ -224,13 +224,12 @@ test('quota_restant absent ou non numerique : null', async () => {
 })
 
 test('User-Agent et Authorization Bearer sur chaque requete /v2, via le limiteur', async () => {
-  const c = creer([new Response(null, { status: 204, headers: { 'x-total': '3' } })])
-  const r = await c.api.requete('HEAD', '/v2/cursus_users', 'tok', {})
-  expect(r.headers.get('x-total')).toBe('3')
+  const c = creer([json([])])
+  await c.api.requete('GET', '/v2/cursus_users', 'tok', {})
   const h = new Headers(c.appels[0]!.init.headers)
   expect(h.get('user-agent')).toBe('horizon/test')
   expect(h.get('authorization')).toBe('Bearer tok')
-  expect(c.appels[0]!.init.method).toBe('HEAD')
+  expect(c.appels[0]!.init.method).toBe('GET')
   expect(c.appels[0]!.url.href).toBe('https://api.test/v2/cursus_users')
   expect(c.appels[0]!.init.signal).toBeInstanceOf(AbortSignal)
   expect(c.acquis()).toBe(1)

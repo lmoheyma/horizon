@@ -1,8 +1,4 @@
 // Flux OAuth authorization_code avec protection CSRF par state.
-//
-// La toute premiere version n'envoyait aucun state et acceptait n'importe quel code sur
-// /auth/callback : une balise img sur un site tiers basculait la session d'une victime sur
-// l'identite d'un attaquant. Le logout etait un GET, donc declenchable en drive-by.
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import type { Context } from 'hono'
 import { Hono } from 'hono'
@@ -13,6 +9,7 @@ import type { Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
 import { hashLogin } from '../observabilite.js'
 import { decoderState, encoderState, expiresAtDepuis, type SessionData } from '../session.js'
+import { semerProfil } from '../cachePersonnel.js'
 import { COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
 
 const LOGGER = 'oauth'
@@ -105,8 +102,7 @@ oauth.get('/auth/callback', async (c) => {
   // 503 consommait le nonce et interdisait de rejouer une URL encore valide.
   nonces.marquerUtilise(decode.nonce)
 
-  // /api/me n'a pas a relire /v2/me juste apres le login : meme cle et meme valeur que routes/api.ts.
-  cache.set(`me:${hashLogin(me.login, config.sessionKey)}`, me, { purgeOnExpiry: true })
+  semerProfil(cache, config, me)
   poserSession(c, session)
   deleteCookie(c, COOKIE_OAUTH, OPTIONS_COOKIE)
   // Jamais le login en clair dans les journaux : seulement son pseudonyme.

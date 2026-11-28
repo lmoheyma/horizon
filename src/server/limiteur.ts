@@ -56,11 +56,6 @@ export class RateLimiter {
     return Math.max(0, this.observedRemaining ?? this.hourlyLimit - this.hourlyUsed)
   }
 
-  remainingRatio(): number {
-    if (this.hourlyLimit <= 0) return 0
-    return Math.max(0, Math.min(1, this.hourlyRemaining / this.hourlyLimit))
-  }
-
   // Le remaining ne monte jamais dans une fenetre (reponses desordonnees),
   // sauf si la limite change : la valeur accompagnante fait alors foi.
   observe(headers: Headers | Record<string, string>): void {
