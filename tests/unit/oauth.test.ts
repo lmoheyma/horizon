@@ -347,3 +347,17 @@ test('exigerSession : le refresh garde sid et debut', async () => {
   const s = await (await avecRoute(m)(sessionCookie(m, { expiresAt: NOW + 60 }))).json()
   expect(s).toMatchObject({ accessToken: 'acc-2', sid: 'sid-de-test-0000000', debut: NOW - 60 })
 })
+
+test('exigerSession : requetes paralleles a rafraichir -> un seul appel a 42', async () => {
+  let ouvrir!: () => void
+  const porte = new Promise<void>((r) => (ouvrir = r))
+  const m = monter({ rafraichir: async () => (await porte, { access_token: 'acc-2', expires_in: 7200 }) })
+  const route = avecRoute(m)
+  const cookie = sessionCookie(m, { expiresAt: NOW + 60 })
+  const reponses = Array.from({ length: 5 }, () => route(cookie))
+  await new Promise((r) => setTimeout(r, 0))
+  ouvrir()
+  const corps = await Promise.all((await Promise.all(reponses)).map((r) => r.json()))
+  expect(m.appels.rafraichir).toEqual(['ref-0'])
+  expect(corps.every((s) => s.accessToken === 'acc-2')).toBe(true)
+})

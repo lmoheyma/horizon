@@ -3,6 +3,7 @@ import type { Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import type { Env } from '../app.js'
+import type { Api42, JetonBrut } from '../api42/client.js'
 import { doitRafraichir, estExpiree, estTropVieille, expiresAtDepuis, type SessionData } from '../session.js'
 
 export const COOKIE_SESSION = 'horizon_session'
@@ -29,6 +30,18 @@ export function lireSession(c: Context<Env>): SessionData | null {
  * presenterait un token mort a chaque requete, et chaque route relancerait un refresh
  * voue a l'echec, sur le quota partage.
  */
+// Refresh en vol par refresh token : les requetes paralleles d'un meme visiteur (les avatars du
+// Cluster) attendent le meme appel a 42 au lieu d'en lancer un chacune, sur un token qui tourne.
+const refreshEnVol = new Map<string, Promise<JetonBrut>>()
+function rafraichirUneFois(api: Api42, refreshToken: string): Promise<JetonBrut> {
+  let p = refreshEnVol.get(refreshToken)
+  if (p === undefined) {
+    p = api.rafraichir(refreshToken).finally(() => refreshEnVol.delete(refreshToken))
+    refreshEnVol.set(refreshToken, p)
+  }
+  return p
+}
+
 export async function exigerSession(c: Context<Env>): Promise<SessionData | null> {
   const present = getCookie(c, COOKIE_SESSION) !== undefined
   const rejeter = () => {
@@ -44,7 +57,7 @@ export async function exigerSession(c: Context<Env>): Promise<SessionData | null
   if (doitRafraichir(s, now)) {
     let t
     try {
-      t = await c.var.deps.api.rafraichir(s.refreshToken!)
+      t = await rafraichirUneFois(c.var.deps.api, s.refreshToken!)
     } catch (e) {
       // Refresh token mort ou 42 muet : dans les deux cas, reauthentification.
       if (e instanceof TokenExpired || e instanceof UpstreamError) return rejeter()
