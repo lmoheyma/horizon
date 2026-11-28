@@ -358,17 +358,11 @@ test('/api/projets : evenements en panne -> evenementsPedago = -1, l ecran reste
   expect((await r.json()).rncp.etudiant.evenementsPedago).toBe(-1)
 })
 
-test('/api/projets : les evenements du visiteur sont lus une seule fois, partages avec /api/accueil', async () => {
-  const m = monterFixtures()
-  await m.get('/api/accueil')
-  await m.get('/api/projets')
-  expect(m.requetes.filter((c) => /^\/v2\/users\/\d+\/events$/.test(c))).toHaveLength(1)
-})
-
-test('cache des evenements du visiteur : Accueil puis Projets -> 200 et evenementsPedago juste', async () => {
+test('/api/projets : evenements du visiteur lus une seule fois, partages avec /api/accueil, evenementsPedago juste', async () => {
   const m = monterFixtures()
   await m.get('/api/accueil')
   const r = await m.get('/api/projets')
+  expect(m.requetes.filter((c) => /^\/v2\/users\/\d+\/events$/.test(c))).toHaveLength(1)
   expect(r.status).toBe(200)
   expect((await r.json()).rncp.etudiant.evenementsPedago).toBe(23)
 })

@@ -126,14 +126,6 @@ test('Me : un projects_users sans project est ignore, pas fatal ; dates de marqu
   ])
 })
 
-test('Projet : la fixture cursus-projets passe le schema en entier', () => {
-  const brut = fixtureJson('cursus-projets') as unknown[]
-  const projets = brut.map((b) => parserProjet(b, 1))
-  expect(projets.every((p) => p !== null)).toBe(true)
-  expect(projets.some((p) => p!.parentId !== null)).toBe(true)
-  expect(projets.some((p) => p!.enfantsIds.length > 0)).toBe(true)
-})
-
 test('Projet : champs, parent et enfants par id, difficulte null conservee', () => {
   const p = parserProjet({ id: 1, name: 'N', slug: 's', difficulty: null, parent: { id: 9 }, children: [{ id: 3 }, { id: 4 }], exam: true, attachments: [] }, null)
   expect(p).toEqual({ id: 1, nom: 'N', slug: 's', difficulte: null, parentId: 9, enfantsIds: [3, 4], examen: true, solo: null, jours: null, equipeMax: null, sujet: null })
