@@ -41,8 +41,10 @@ export function Confidentialite() {
       <Section titre="Ce qui reste, et combien de temps">
         <Point titre="Un cookie de session chiffré, dans ton navigateur : 2 heures.">
           Il contient ton jeton d’accès à l’API de 42 et son jeton de renouvellement, ton login, ton identifiant 42, ton
-          campus principal et l’adresse de ta photo. Il est chiffré, illisible par le JavaScript de la page, envoyé
-          seulement en HTTPS, et il n’est jamais copié sur le serveur. Pendant la connexion, un second cookie, valable
+          campus principal, l’adresse de ta photo, un identifiant de session tiré au hasard et l’heure de ta connexion.
+          Il est chiffré, illisible par le JavaScript de la page, envoyé seulement en HTTPS, et il n’est jamais copié sur
+          le serveur. Il se renouvelle tant que tu utilises Horizon, 7&nbsp;jours au plus&nbsp;: il faut ensuite te
+          reconnecter. Pendant la connexion, un second cookie, valable
           10&nbsp;minutes, sert à vérifier que la réponse de 42 correspond bien à ta demande.
         </Point>
         <Point titre="Un cache en mémoire vive, sur le serveur : 60 secondes.">
@@ -87,8 +89,10 @@ export function Confidentialite() {
 
       <Section titre="Tes droits">
         <p>
-          Te déconnecter supprime le cookie de session et demande à 42 de révoquer le jeton d’accès&nbsp;: il ne reste alors
-          plus rien te concernant sur le serveur, hormis les journaux décrits plus haut, effacés dans les délais indiqués.
+          Te déconnecter supprime le cookie de session, le rend inutilisable même si une copie en existait, et demande à 42
+          de révoquer tes jetons&nbsp;: il ne reste alors plus rien te concernant sur le serveur, hormis l’identifiant
+          aléatoire de la session fermée, gardé 7&nbsp;jours pour la refuser, et les journaux décrits plus haut, effacés
+          dans les délais indiqués.
           Tu peux aussi retirer l’accès d’Horizon depuis{' '}
           <a
             href="https://profile.intra.42.fr/oauth/applications"

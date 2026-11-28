@@ -2,6 +2,8 @@ import { randomBytes } from 'node:crypto'
 import { expect, test } from 'vitest'
 import {
   CodecSession,
+  DUREE_MAX_SESSION,
+  SessionsFermees,
   NoncesUtilises,
   type SessionData,
   cheminSur,
@@ -21,6 +23,8 @@ const base: SessionData = {
   userId: 42,
   imageUrl: null,
   campusId: 1,
+  sid: 'sid-de-test-0000000',
+  debut: 9_000,
 }
 
 test('aller-retour de la session', () => {
@@ -127,4 +131,22 @@ test('nonces : borne, le plus ancien est evince', () => {
   }
   expect(n.estUtilise('a')).toBe(false)
   for (const x of ['b', 'c', 'd']) expect(n.estUtilise(x)).toBe(true)
+})
+
+test('SessionsFermees : un sid ferme le reste 7 jours, puis est oublie', () => {
+  let t = 1_000
+  const f = new SessionsFermees({ now: () => t })
+  f.fermer('abc')
+  expect(f.estFermee('abc')).toBe(true)
+  expect(f.estFermee('autre')).toBe(false)
+  t += DUREE_MAX_SESSION
+  expect(f.estFermee('abc')).toBe(true)
+  t += 1
+  expect(f.estFermee('abc')).toBe(false)
+})
+
+test('session sans sid ni debut (ancien format) : refusee au decodage', () => {
+  const c = new CodecSession(cle)
+  const { sid: _sid, debut: _debut, ...ancien } = base
+  expect(c.decoder(c.encoder(ancien as SessionData))).toBeNull()
 })

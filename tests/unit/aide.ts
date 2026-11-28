@@ -10,7 +10,7 @@ import { TtlCache } from '../../src/server/cache.js'
 import type { Config } from '../../src/server/config.js'
 import { RateLimiter } from '../../src/server/limiteur.js'
 import { creerJournal } from '../../src/server/observabilite.js'
-import { CodecSession, NoncesUtilises, type SessionData } from '../../src/server/session.js'
+import { CodecSession, NoncesUtilises, SessionsFermees, type SessionData } from '../../src/server/session.js'
 
 export const NOW = 1_000_000
 export const ME: Me = { id: 1, login: 'jdupont', image_url: 'https://cdn.intra.42.fr/u/jdupont.jpg', cursus_users: [], projects_users: [], campusPrincipalId: null }
@@ -55,6 +55,7 @@ export function monter(faux: Faux = {}, surcharge: Partial<Deps> = {}) {
     cache: new TtlCache({ ttl: 60 }),
     codec,
     nonces,
+    fermees: new SessionsFermees({ now: () => NOW }),
     journal: creerJournal((l) => lignes.push(JSON.parse(l)), 'debug'),
     now: () => NOW,
     peer: () => '127.0.0.1',
@@ -70,7 +71,7 @@ export const cookies = (r: Response) => r.headers.getSetCookie()
 export const cookieDe = (r: Response, nom: string) => cookies(r).find((c) => c.startsWith(`${nom}=`))
 
 export const sessionCookie = (m: Monte, s: Partial<SessionData> = {}) =>
-  `horizon_session=${m.codec.encoder({ accessToken: 'acc-0', refreshToken: 'ref-0', expiresAt: NOW + 3600, login: 'jdupont', userId: 1, imageUrl: null, campusId: 1, ...s })}`
+  `horizon_session=${m.codec.encoder({ accessToken: 'acc-0', refreshToken: 'ref-0', expiresAt: NOW + 3600, login: 'jdupont', userId: 1, imageUrl: null, campusId: 1, sid: 'sid-de-test-0000000', debut: NOW - 60, ...s })}`
 
 // --- Montage sur fixtures : un vrai Api42, un fetch factice qui compte et sert tests/fixtures/api42 ---
 
@@ -151,7 +152,7 @@ export function monterFixtures(opts: { me?: unknown; scaleTeams?: unknown; catal
     sleep: async () => {},
   })
   const m = monter({}, { api, cache: new TtlCache({ ttl: 60, now: () => etat.t }), now: () => NOW_FIXTURES + etat.t })
-  const cookie = (s: Partial<SessionData> = {}) => sessionCookie(m, { expiresAt: NOW_FIXTURES + 86400, login: 'user_1', userId: 424242, ...s })
+  const cookie = (s: Partial<SessionData> = {}) => sessionCookie(m, { expiresAt: NOW_FIXTURES + 86400, debut: NOW_FIXTURES - 60, login: 'user_1', userId: 424242, ...s })
   return {
     ...m,
     requetes,

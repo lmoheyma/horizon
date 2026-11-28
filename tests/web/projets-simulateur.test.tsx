@@ -117,7 +117,8 @@ test('?ajouter=<slug> : ajouté à 100 puis le paramètre disparaît ; slug inco
   localStorage.setItem(cleObjectif, 'rncp7-sys')
   monter('/projets?ajouter=42cursus-ft_nmap')
   await screen.findByRole('button', { name: 'Ouvrir le simulateur' })
-  expect(plan()).toEqual({ '42cursus-ft_nmap': 100 })
+  // Le plan est ecrit par un effet, pas forcement au meme rendu que le bouton.
+  await vi.waitFor(() => expect(plan()).toEqual({ '42cursus-ft_nmap': 100 }))
   await vi.waitFor(() => expect(screen.getByTestId('ou').textContent).toBe('/projets'))
   cleanup()
   localStorage.removeItem(clePlan)

@@ -8,7 +8,7 @@ import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import type { Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
 import { hashLogin } from '../observabilite.js'
-import { decoderState, encoderState, expiresAtDepuis, type SessionData } from '../session.js'
+import { decoderState, encoderState, expiresAtDepuis, nouveauSid, type SessionData } from '../session.js'
 import { semerProfil } from '../cachePersonnel.js'
 import { COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
 
@@ -93,6 +93,8 @@ oauth.get('/auth/callback', async (c) => {
     userId: me.id,
     imageUrl: me.image_url,
     campusId: me.campusPrincipalId ?? 1,
+    sid: nouveauSid(),
+    debut: now,
   }
 
   // Le login vient d'aboutir (code echange, profil recupere) : marquer le nonce MAINTENANT,
@@ -111,7 +113,7 @@ oauth.get('/auth/callback', async (c) => {
 })
 
 oauth.post('/logout', async (c) => {
-  const { config, api, journal } = c.var.deps
+  const { config, api, journal, fermees } = c.var.deps
   // POST seul ne suffit pas : un formulaire d'un autre site sait en envoyer un. Sec-Fetch-Site
   // d'abord (il reste juste derriere le proxy Vite du dev, pas Origin) ; Origin pour les vieux navigateurs.
   const site = c.req.header('sec-fetch-site')
@@ -123,6 +125,8 @@ oauth.post('/logout', async (c) => {
   // Decodage brut : un token perime merite quand meme d'etre revoque.
   const s = lireSession(c)
   if (s !== null) {
+    // Avant tout appel a 42 : meme si la revocation echoue, plus aucune copie du cookie n'est acceptee.
+    fermees.fermer(s.sid)
     // Le refresh token d'abord, tant que le Bearer est valide : sinon une copie du cookie
     // pourrait encore obtenir un nouvel access token apres la deconnexion.
     // revoquer ne leve jamais : son echec n'empeche pas la deconnexion locale.

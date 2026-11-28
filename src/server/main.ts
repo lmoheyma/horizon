@@ -7,7 +7,7 @@ import { type Config, lireConfig } from './config.js'
 import { RateLimiter } from './limiteur.js'
 import { creerJournal, verifierProcessUnique } from './observabilite.js'
 import { rechaufferCatalogue } from './routes/ecrans.js'
-import { CodecSession, NoncesUtilises } from './session.js'
+import { CodecSession, NoncesUtilises, SessionsFermees } from './session.js'
 
 let config: Config
 try {
@@ -26,6 +26,7 @@ const deps: Deps = {
   cache: new TtlCache({ ttl: config.cacheTtlSeconds }),
   codec: new CodecSession(config.sessionKey),
   nonces: new NoncesUtilises(),
+  fermees: new SessionsFermees(),
   journal,
 }
 const { cache } = deps

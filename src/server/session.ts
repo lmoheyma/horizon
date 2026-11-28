@@ -10,6 +10,8 @@ import { z } from 'zod'
 // pendant les appels amont.
 export const REFRESH_MARGIN_SECONDS = 120
 const DUREE_TOKEN_42 = 7200 // duree documentee d'un token 42
+// Au-dela, plus de refresh : il faut se reconnecter. Borne aussi la vie d'une copie du cookie.
+export const DUREE_MAX_SESSION = 7 * 86_400
 const AAD_SESSION = 'horizon-session-v1'
 const AAD_STATE = 'horizon-state-v1'
 const IV = 12
@@ -23,12 +25,16 @@ export interface SessionData {
   // Id utilisateur 42 (/v2/me) : cle stable, le login pouvant changer.
   userId: number
   // Photo de profil donnee par /v2/me. Nullable : un compte 42 peut n'en avoir aucune.
-  // Champs de ce cookie a declarer sur la page de confidentialite (phase 3) : id utilisateur 42,
-  // campus principal, photo ; toute modification de ce type doit y etre reportee.
+  // Champs de ce cookie declares sur la page de confidentialite : id utilisateur 42, campus
+  // principal, photo, sid, heure de connexion ; toute modification de ce type doit y etre reportee.
   imageUrl: string | null
   // Campus principal (/v2/me, campus_users[is_primary]) : plus lu par aucun ecran, garde pour
   // ne pas changer le format du cookie.
   campusId: number
+  // Identifiant aleatoire de la session, garde a chaque refresh : la deconnexion le ferme cote serveur.
+  sid: string
+  // Heure de connexion (secondes epoch) : la session ne vit pas plus de DUREE_MAX_SESSION apres.
+  debut: number
 }
 
 const schemaSession = z.object({
@@ -39,6 +45,8 @@ const schemaSession = z.object({
   userId: z.number().int().positive(),
   imageUrl: z.string().nullable(),
   campusId: z.number().int().positive(),
+  sid: z.string().min(16),
+  debut: z.number().finite(),
 })
 const schemaState = z.object({ n: z.string(), u: z.string() })
 
@@ -94,6 +102,12 @@ export class CodecSession {
 
 export function estExpiree(s: SessionData, now: number): boolean {
   return now > s.expiresAt
+}
+
+export const nouveauSid = () => randomBytes(16).toString('base64url')
+
+export function estTropVieille(s: SessionData, now: number): boolean {
+  return now - s.debut > DUREE_MAX_SESSION
 }
 
 export function doitRafraichir(s: SessionData, now: number): boolean {
@@ -178,6 +192,45 @@ export class NoncesUtilises {
     for (const [n, t] of this.entrees) {
       if (t >= limite) break // ordre chronologique : le reste est plus recent
       this.entrees.delete(n)
+    }
+  }
+}
+
+/**
+ * Sessions fermees par une deconnexion. Le cookie est sans etat : sans cette liste, une copie
+ * faite avant la deconnexion resterait acceptee jusqu'a son expiration. Un sid y reste
+ * DUREE_MAX_SESSION, au-dela de quoi le cookie est refuse de toute facon (estTropVieille).
+ * Etat en memoire du process : perdu au redemarrage, ou la revocation aupres de 42 reste.
+ * ponytail: au-dela de 10 000 deconnexions en 7 jours, les plus anciennes sont oubliees ;
+ * un magasin partage si le volume l'exige.
+ */
+export class SessionsFermees {
+  private readonly maxEntries: number
+  private readonly now: () => number
+  private readonly entrees = new Map<string, number>()
+
+  constructor(opts: { maxEntries?: number; now?: () => number } = {}) {
+    this.maxEntries = opts.maxEntries ?? 10_000
+    this.now = opts.now ?? (() => Date.now() / 1000)
+  }
+
+  estFermee(sid: string): boolean {
+    this.purger()
+    return this.entrees.has(sid)
+  }
+
+  fermer(sid: string): void {
+    this.purger()
+    if (this.entrees.has(sid)) return
+    if (this.entrees.size >= this.maxEntries) this.entrees.delete(this.entrees.keys().next().value as string)
+    this.entrees.set(sid, this.now())
+  }
+
+  private purger(): void {
+    const limite = this.now() - DUREE_MAX_SESSION
+    for (const [sid, t] of this.entrees) {
+      if (t >= limite) break
+      this.entrees.delete(sid)
     }
   }
 }

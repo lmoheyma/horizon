@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ProjetDocs } from '../../partage/docs'
 
 export type CategorieProjet = 'Système' | 'Algorithmes' | 'Réseau' | 'C++ & Graphique'
 
@@ -8,7 +9,8 @@ export type MetaProjet = {
   resume: string
 }
 
-export const METAS_PROJET: Record<string, MetaProjet> = {
+// Un projet de PROJETS_DOCS sans entree ici ne compile pas.
+const METAS_PROJET: Record<ProjetDocs, MetaProjet> = {
   libft: { cercle: '00 · C', categorie: 'Système', resume: 'Pointeurs, mémoire brute, listes chaînées et Makefile.' },
   ft_printf: { cercle: '01 · C', categorie: 'Système', resume: 'Fonctions variadiques va_list, formatage et buffers.' },
   get_next_line: { cercle: '01 · C', categorie: 'Système', resume: 'Variables static, read() par blocs et plusieurs fd.' },
@@ -29,6 +31,9 @@ export const METAS_PROJET: Record<string, MetaProjet> = {
   webserv: { cercle: '05 · Réseau', categorie: 'Réseau', resume: 'Sockets non-bloquants, epoll/poll, HTTP/1.1 et CGI.' },
   ft_irc: { cercle: '05 · Réseau', categorie: 'Réseau', resume: 'Serveur TCP multiplexé, commandes RFC et gestion canaux.' },
 }
+
+export const metaProjet = (projet: string): MetaProjet | undefined =>
+  Object.hasOwn(METAS_PROJET, projet) ? METAS_PROJET[projet as ProjetDocs] : undefined
 
 const SVG_BASE = 'pointer-events-none absolute right-0 bottom-0 z-0 select-none'
 

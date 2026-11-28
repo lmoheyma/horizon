@@ -161,7 +161,8 @@ test('périmé : l’écran relit /api/accueil toutes les 30 s, sans repasser pa
   await act(async () => void vi.advanceTimersByTime(1))
   expect(f).toHaveBeenCalledTimes(2)
   expect(f).toHaveBeenLastCalledWith('/api/accueil', expect.anything())
-  expect(screen.queryByText(/^L'intra est saturé\. Ce que tu vois date/)).toBeNull()
+  // La relecture se termine en plusieurs taches (lecture du JSON, rendu) : on attend son effet.
+  await vi.waitFor(() => expect(screen.queryByText(/^L'intra est saturé\. Ce que tu vois date/)).toBeNull())
   expect(screen.queryByText("Lecture de l’intra…")).toBeNull()
   expect(screen.getByText('Dans 46 jours')).toBeTruthy()
   await act(async () => void vi.advanceTimersByTime(60_000))

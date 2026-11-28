@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+// Le cursus 42 (tronc commun) : la seule source de cet identifiant cote serveur.
+export const CURSUS_42 = 21
+
 const schema = z.object({
   FT_UID: z.string().min(1),
   FT_SECRET: z.string().min(1),
@@ -34,7 +37,7 @@ export type Config = {
   host: string
   logLevel: 'debug' | 'info' | 'warn' | 'error'
   userAgent: string
-  cursus42Id: 21
+  cursus42Id: typeof CURSUS_42
   campusId: 1
 }
 
@@ -60,7 +63,7 @@ export function lireConfig(env: Record<string, string | undefined>): Config {
     host: e.HOST,
     logLevel: e.LOG_LEVEL,
     userAgent: 'horizon/2.0 (+https://github.com/lmoheyma)',
-    cursus42Id: 21,
+    cursus42Id: CURSUS_42,
     campusId: 1,
   }
 }

@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { Cluster as Donnees, PairCluster, PairsProjet } from '../../partage/ecrans'
 import { ErreurHttp, lireCluster, lirePairsCluster } from '../api'
 import { Avatar } from '../composants/Avatar'
-import { BandeauDegrade, useRelecture } from '../composants/BandeauDegrade'
+import { BandeauDegrade } from '../composants/BandeauDegrade'
 import { BarreHaute } from '../composants/BarreHaute'
 import { normaliser } from '../composants/Palette'
+import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Incident } from './Incident'
 
@@ -20,29 +21,12 @@ function dureeEnLigne(debutIso: string): string {
 }
 
 export function Cluster() {
-  const { recharger } = useSession()
-  const [d, setD] = useState<Donnees | undefined | 'incident'>(undefined)
-  const [actualisation, setActualisation] = useState(false)
-
-  const charger = (discret = false) => {
-    if (!discret) setD(undefined)
-    else setActualisation(true)
-    lireCluster()
-      .then(setD, (e) => {
-        if (e instanceof ErreurHttp && e.status === 401) recharger()
-        else if (!discret) setD('incident')
-      })
-      .finally(() => setActualisation(false))
-  }
-  useEffect(() => charger(false), [])
-  useRelecture(d !== undefined && d !== 'incident' && d.perime !== null, () =>
-    lireCluster().then(setD, (e) => e instanceof ErreurHttp && e.status === 401 && recharger()),
-  )
-  if (d === 'incident') return <Incident reessayer={() => charger(false)} />
+  const { d, charger, actualiser, actualisation } = useEcran(lireCluster)
+  if (d === 'incident') return <Incident reessayer={charger} />
   return (
     <>
       <BarreHaute />
-      {d ? <Corps d={d} actualisation={actualisation} actualiser={() => charger(true)} /> : <Squelette />}
+      {d ? <Corps d={d} actualisation={actualisation} actualiser={actualiser} /> : <Squelette />}
     </>
   )
 }
