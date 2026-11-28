@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { PROJETS_DOCS } from '../../src/partage/docs.js'
+import { PROJETS_DOCS, type ProjetDocs } from '../../src/partage/docs.js'
 import { docsDuSlugIntra, pageDocs, projetDocs } from '../../src/server/docs/registre.js'
 import { monter, sessionCookie } from './aide.js'
 
@@ -63,136 +63,34 @@ describe('pont intra et liste', () => {
     expect(docsDuSlugIntra('42cursus-ft_irc')?.projet).toBe('ft_irc')
   })
 
-  it('index libft : 12 concepts, pages disponibles', () => {
-    const idx = projetDocs('libft')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'memoire-et-pointeurs', 'makefile-et-bibliotheque', 'octets-et-classification', 'mem-et-str', 'memcpy-et-memmove',
-      'strlcpy-et-strlcat', 'allocation-et-propriete', 'tableaux-de-chaines', 'nombres-et-texte', 'file-descriptors-et-write', 'pointeurs-de-fonction-et-listes',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'memoire-et-pointeurs', 'makefile-et-bibliotheque', 'octets-et-classification', 'mem-et-str', 'memcpy-et-memmove', 'strlcpy-et-strlcat', 'allocation-et-propriete', 'tableaux-de-chaines', 'nombres-et-texte', 'file-descriptors-et-write', 'pointeurs-de-fonction-et-listes'])
-  })
+  // Les slugs sont les URL publiques des pages (/comprendre/<projet>/<slug>) : un renommage casse des liens.
+  // Un projet ajoute a PROJETS_DOCS doit figurer ici : le Record est verifie a la compilation.
+  const SLUGS = {
+    libft: ['vue-ensemble', 'memoire-et-pointeurs', 'makefile-et-bibliotheque', 'octets-et-classification', 'mem-et-str', 'memcpy-et-memmove', 'strlcpy-et-strlcat', 'allocation-et-propriete', 'tableaux-de-chaines', 'nombres-et-texte', 'file-descriptors-et-write', 'pointeurs-de-fonction-et-listes'],
+    ft_printf: ['vue-ensemble', 'fonctions-variadiques', 'promotions-et-types', 'ecrire-et-compter', 'bases-et-representation', 'pointeurs-chaines-et-null', 'libftprintf-et-makefile', 'bonus-largeur-precision', 'bonus-signes-et-diese'],
+    get_next_line: ['vue-ensemble', 'fd-et-read', 'ligne-et-fin-de-fichier', 'lire-sans-revenir-en-arriere', 'variables-static', 'buffer-size', 'memoire-et-fuites', 'erreurs-et-fd-invalides', 'bonus-plusieurs-fd'],
+    'born2beroot': ['vue-ensemble', 'machine-virtuelle-et-debian', 'partitions-lvm-chiffrement', 'apparmor', 'utilisateurs-groupes-hostname', 'politique-mots-de-passe', 'sudo', 'ssh', 'pare-feu-ufw', 'cron-et-wall', 'mesurer-le-systeme'],
+    push_swap: ['vue-ensemble', 'piles-et-operations', 'arguments-et-erreurs', 'mesurer-et-verifier', 'petits-cas', 'complexite-et-bornes', 'familles-d-algorithmes', 'representer-une-pile', 'memoire-et-sorties', 'bonus-checker'],
+    pipex: ['vue-ensemble', 'comparer-a-bash', 'processes-et-waitpid', 'pipe-et-fd-a-fermer', 'dup2-et-fichiers', 'execve-argv-et-path', 'erreurs-et-exit-status', 'bonus-plusieurs-pipes', 'bonus-here-doc'],
+    minitalk: ['vue-ensemble', 'processus-et-pid', 'signaux-et-kill', 'sigaction-et-handler', 'handler-async-signal-safe', 'signaux-non-mis-en-file', 'octets-et-bits', 'synchronisation-accuse-reception', 'unicode-utf8'],
+    so_long: ['vue-ensemble', 'lire-le-fichier-ber', 'grille-en-memoire', 'valider-une-carte', 'chemin-valide', 'minilibx-compiler-et-ouvrir', 'images-et-tuiles', 'evenements-et-boucle', 'fermer-proprement', 'bonus-ennemis-animation'],
+    fdf: ['vue-ensemble', 'lire-une-carte-fdf', 'grille-de-hauteurs', 'reperes-et-coordonnees', 'projection-isometrique', 'tracer-un-segment', 'pixels-dans-une-image', 'couleurs-et-degrades', 'bonus-transformations'],
+    'fract-ol': ['vue-ensemble', 'arguments-et-aide', 'nombres-complexes', 'iteration-et-echappement', 'du-pixel-au-plan', 'iterations-et-couleurs', 'precision-des-double', 'souris-et-molette', 'image-et-rendu', 'bonus'],
+    philosophers: ['vue-ensemble', 'threads', 'data-races', 'mutex', 'deadlock', 'temps-et-usleep', 'surveiller-la-mort', 'afficher-sans-melanger', 'outils-data-races', 'bonus-processus-semaphores'],
+    minishell: ['vue-ensemble', 'processes', 'execve', 'pipes', 'redirections', 'heredoc', 'signals', 'parsing', 'builtins', 'exit-status', 'bonus'],
+    netpractice: ['vue-ensemble', 'ipv4-et-binaire', 'masque-et-cidr', 'reseau-broadcast-hotes', 'plages-privees-reservees', 'decouper-en-sous-reseaux', 'switch-et-routeur', 'passerelle-et-routage', 'internet-et-retour', 'lire-un-niveau'],
+    minirt: ['vue-ensemble', 'lire-une-scene-rt', 'vecteurs-en-c', 'camera-et-rayons', 'rayon-sphere', 'rayon-plan', 'rayon-cylindre', 'lumiere-et-couleurs', 'ombres-et-epsilon', 'bonus'],
+    'cub3d': ['vue-ensemble', 'lire-le-fichier-cub', 'valider-une-carte-fermee', 'joueur-direction-et-plan', 'lancer-un-rayon', 'distance-et-fisheye', 'textures-des-murs', 'deplacement-et-rotation', 'image-et-rendu', 'bonus'],
+    cpp: ['vue-ensemble', 'classes-et-encapsulation', 'memoire-references-pointeurs', 'forme-canonique-et-operateurs', 'heritage', 'polymorphisme', 'exceptions', 'casts', 'templates', 'stl'],
+    inception: ['vue-ensemble', 'images-et-conteneurs', 'dockerfile-et-pid-1', 'docker-compose', 'reseaux-docker', 'volumes-et-persistance', 'nginx-et-tls', 'mariadb', 'wordpress-et-php-fpm', 'secrets-et-variables'],
+    webserv: ['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'requetes-et-reponses-http', 'methodes-et-codes-de-statut', 'fichier-de-configuration', 'uploads', 'cgi', 'robustesse', 'tester-son-serveur'],
+    ft_irc: ['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'deconnexions-et-sigpipe', 'protocole-irc', 'messages-partiels-et-tampons', 'enregistrement', 'canaux-et-messages', 'operateurs-et-modes', 'client-de-reference-et-bonus'],
+  } satisfies Record<ProjetDocs, string[]>
 
-  it('index ft_printf : 9 concepts, pages disponibles', () => {
-    const idx = projetDocs('ft_printf')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'fonctions-variadiques', 'promotions-et-types', 'ecrire-et-compter', 'bases-et-representation',
-      'pointeurs-chaines-et-null', 'libftprintf-et-makefile', 'bonus-largeur-precision', 'bonus-signes-et-diese',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'fonctions-variadiques', 'promotions-et-types', 'ecrire-et-compter', 'bases-et-representation', 'pointeurs-chaines-et-null', 'libftprintf-et-makefile', 'bonus-largeur-precision', 'bonus-signes-et-diese'])
-  })
-
-  it('index get_next_line : 9 concepts, pages disponibles', () => {
-    const idx = projetDocs('get_next_line')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'fd-et-read', 'ligne-et-fin-de-fichier', 'lire-sans-revenir-en-arriere', 'variables-static',
-      'buffer-size', 'memoire-et-fuites', 'erreurs-et-fd-invalides', 'bonus-plusieurs-fd',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'fd-et-read', 'ligne-et-fin-de-fichier', 'lire-sans-revenir-en-arriere', 'variables-static', 'buffer-size', 'memoire-et-fuites', 'erreurs-et-fd-invalides', 'bonus-plusieurs-fd'])
-  })
-
-  it('index born2beroot : 11 concepts, pages disponibles', () => {
-    const idx = projetDocs('born2beroot')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'machine-virtuelle-et-debian', 'partitions-lvm-chiffrement', 'apparmor', 'utilisateurs-groupes-hostname',
-      'politique-mots-de-passe', 'sudo', 'ssh', 'pare-feu-ufw', 'cron-et-wall', 'mesurer-le-systeme',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'machine-virtuelle-et-debian', 'partitions-lvm-chiffrement', 'apparmor', 'utilisateurs-groupes-hostname', 'politique-mots-de-passe', 'sudo', 'ssh', 'pare-feu-ufw', 'cron-et-wall', 'mesurer-le-systeme'])
-  })
-
-  it('index push_swap : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('push_swap')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'piles-et-operations', 'arguments-et-erreurs', 'mesurer-et-verifier', 'petits-cas',
-      'complexite-et-bornes', 'familles-d-algorithmes', 'representer-une-pile', 'memoire-et-sorties', 'bonus-checker',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'piles-et-operations', 'arguments-et-erreurs', 'mesurer-et-verifier', 'petits-cas', 'complexite-et-bornes', 'familles-d-algorithmes', 'representer-une-pile', 'memoire-et-sorties', 'bonus-checker'])
-  })
-
-  it('index pipex : 9 concepts, pages disponibles', () => {
-    const idx = projetDocs('pipex')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'comparer-a-bash', 'processes-et-waitpid', 'pipe-et-fd-a-fermer', 'dup2-et-fichiers',
-      'execve-argv-et-path', 'erreurs-et-exit-status', 'bonus-plusieurs-pipes', 'bonus-here-doc',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'comparer-a-bash', 'processes-et-waitpid', 'pipe-et-fd-a-fermer', 'dup2-et-fichiers', 'execve-argv-et-path', 'erreurs-et-exit-status', 'bonus-plusieurs-pipes', 'bonus-here-doc'])
-  })
-
-  it('index minitalk : 9 concepts, pages disponibles', () => {
-    const idx = projetDocs('minitalk')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'processus-et-pid', 'signaux-et-kill', 'sigaction-et-handler', 'handler-async-signal-safe',
-      'signaux-non-mis-en-file', 'octets-et-bits', 'synchronisation-accuse-reception', 'unicode-utf8',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'processus-et-pid', 'signaux-et-kill', 'sigaction-et-handler', 'handler-async-signal-safe', 'signaux-non-mis-en-file', 'octets-et-bits', 'synchronisation-accuse-reception', 'unicode-utf8'])
-  })
-
-  it('index so_long : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('so_long')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual([
-      'vue-ensemble', 'lire-le-fichier-ber', 'grille-en-memoire', 'valider-une-carte', 'chemin-valide',
-      'minilibx-compiler-et-ouvrir', 'images-et-tuiles', 'evenements-et-boucle', 'fermer-proprement', 'bonus-ennemis-animation',
-    ])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-le-fichier-ber', 'grille-en-memoire', 'valider-une-carte', 'chemin-valide', 'minilibx-compiler-et-ouvrir', 'images-et-tuiles', 'evenements-et-boucle', 'fermer-proprement', 'bonus-ennemis-animation'])
-  })
-
-  it('index fdf : 9 concepts, pages disponibles', () => {
-    const idx = projetDocs('fdf')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-une-carte-fdf', 'grille-de-hauteurs', 'reperes-et-coordonnees', 'projection-isometrique', 'tracer-un-segment', 'pixels-dans-une-image', 'couleurs-et-degrades', 'bonus-transformations'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-une-carte-fdf', 'grille-de-hauteurs', 'reperes-et-coordonnees', 'projection-isometrique', 'tracer-un-segment', 'pixels-dans-une-image', 'couleurs-et-degrades', 'bonus-transformations'])
-  })
-
-  it('index fract-ol : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('fract-ol')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'arguments-et-aide', 'nombres-complexes', 'iteration-et-echappement', 'du-pixel-au-plan', 'iterations-et-couleurs', 'precision-des-double', 'souris-et-molette', 'image-et-rendu', 'bonus'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'arguments-et-aide', 'nombres-complexes', 'iteration-et-echappement', 'du-pixel-au-plan', 'iterations-et-couleurs', 'precision-des-double', 'souris-et-molette', 'image-et-rendu', 'bonus'])
-  })
-
-  it('index philosophers : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('philosophers')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'threads', 'data-races', 'mutex', 'deadlock', 'temps-et-usleep', 'surveiller-la-mort', 'afficher-sans-melanger', 'outils-data-races', 'bonus-processus-semaphores'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'threads', 'data-races', 'mutex', 'deadlock', 'temps-et-usleep', 'surveiller-la-mort', 'afficher-sans-melanger', 'outils-data-races', 'bonus-processus-semaphores'])
-  })
-
-  it('index netpractice : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('netpractice')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'ipv4-et-binaire', 'masque-et-cidr', 'reseau-broadcast-hotes', 'plages-privees-reservees', 'decouper-en-sous-reseaux', 'switch-et-routeur', 'passerelle-et-routage', 'internet-et-retour', 'lire-un-niveau'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'ipv4-et-binaire', 'masque-et-cidr', 'reseau-broadcast-hotes', 'plages-privees-reservees', 'decouper-en-sous-reseaux', 'switch-et-routeur', 'passerelle-et-routage', 'internet-et-retour', 'lire-un-niveau'])
-  })
-
-  it('index minirt : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('minirt')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-une-scene-rt', 'vecteurs-en-c', 'camera-et-rayons', 'rayon-sphere', 'rayon-plan', 'rayon-cylindre', 'lumiere-et-couleurs', 'ombres-et-epsilon', 'bonus'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-une-scene-rt', 'vecteurs-en-c', 'camera-et-rayons', 'rayon-sphere', 'rayon-plan', 'rayon-cylindre', 'lumiere-et-couleurs', 'ombres-et-epsilon', 'bonus'])
-  })
-
-  it('index cub3d : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('cub3d')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-le-fichier-cub', 'valider-une-carte-fermee', 'joueur-direction-et-plan', 'lancer-un-rayon', 'distance-et-fisheye', 'textures-des-murs', 'deplacement-et-rotation', 'image-et-rendu', 'bonus'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'lire-le-fichier-cub', 'valider-une-carte-fermee', 'joueur-direction-et-plan', 'lancer-un-rayon', 'distance-et-fisheye', 'textures-des-murs', 'deplacement-et-rotation', 'image-et-rendu', 'bonus'])
-  })
-
-  it('index cpp : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('cpp')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'classes-et-encapsulation', 'memoire-references-pointeurs', 'forme-canonique-et-operateurs', 'heritage', 'polymorphisme', 'exceptions', 'casts', 'templates', 'stl'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'classes-et-encapsulation', 'memoire-references-pointeurs', 'forme-canonique-et-operateurs', 'heritage', 'polymorphisme', 'exceptions', 'casts', 'templates', 'stl'])
-  })
-
-  it('index inception : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('inception')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'images-et-conteneurs', 'dockerfile-et-pid-1', 'docker-compose', 'reseaux-docker', 'volumes-et-persistance', 'nginx-et-tls', 'mariadb', 'wordpress-et-php-fpm', 'secrets-et-variables'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'images-et-conteneurs', 'dockerfile-et-pid-1', 'docker-compose', 'reseaux-docker', 'volumes-et-persistance', 'nginx-et-tls', 'mariadb', 'wordpress-et-php-fpm', 'secrets-et-variables'])
-  })
-
-  it('index webserv : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('webserv')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'requetes-et-reponses-http', 'methodes-et-codes-de-statut', 'fichier-de-configuration', 'uploads', 'cgi', 'robustesse', 'tester-son-serveur'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'requetes-et-reponses-http', 'methodes-et-codes-de-statut', 'fichier-de-configuration', 'uploads', 'cgi', 'robustesse', 'tester-son-serveur'])
-  })
-
-  it('index ft_irc : 10 concepts, pages disponibles', () => {
-    const idx = projetDocs('ft_irc')!
-    expect(idx.concepts.map((c) => c.slug)).toEqual(['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'deconnexions-et-sigpipe', 'protocole-irc', 'messages-partiels-et-tampons', 'enregistrement', 'canaux-et-messages', 'operateurs-et-modes', 'client-de-reference-et-bonus'])
-    expect(idx.concepts.filter((c) => c.disponible).map((c) => c.slug)).toEqual(['vue-ensemble', 'sockets-tcp', 'non-bloquant-et-poll', 'deconnexions-et-sigpipe', 'protocole-irc', 'messages-partiels-et-tampons', 'enregistrement', 'canaux-et-messages', 'operateurs-et-modes', 'client-de-reference-et-bonus'])
+  it.each(PROJETS_DOCS)('index %s : slugs publies, toutes les pages disponibles', (projet) => {
+    const idx = projetDocs(projet)!
+    expect(idx.concepts.map((c) => c.slug)).toEqual(SLUGS[projet])
+    expect(idx.concepts.every((c) => c.disponible)).toBe(true)
   })
 
   it('GET /api/docs/42cursus-minishell : 200 par le pont', async () => {
