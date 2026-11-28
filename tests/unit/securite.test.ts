@@ -116,3 +116,10 @@ test('nginx : chaque location proxifiee ecrase X-Real-IP, et « \\ » est refuse
   for (const b of proxifies) expect(b).toContain('proxy_set_header X-Real-IP $remote_addr;')
   expect(conf).toMatch(/if \(\$request_uri ~ "\\x5C"\) \{\s*return 400;/)
 })
+
+// installer.sh telecharge Node pour le VPS : meme version que celle des tests et de la CI (.nvmrc).
+test('deploy : la version de Node installee sur le VPS est celle de .nvmrc', () => {
+  const installeur = readFileSync(new URL('../../deploy/installer.sh', import.meta.url), 'utf8')
+  const nvmrc = readFileSync(new URL('../../.nvmrc', import.meta.url), 'utf8').trim()
+  expect(installeur).toMatch(new RegExp(`^NODE_VERSION=v${nvmrc.replaceAll('.', '\\.')}$`, 'm'))
+})
