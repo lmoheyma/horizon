@@ -9,7 +9,7 @@ import type { Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
 import { hashLogin } from '../observabilite.js'
 import { decoderState, encoderState, expiresAtDepuis, type SessionData } from '../session.js'
-import { cleMe } from '../cachePersonnel.js'
+import { semerProfil } from '../cachePersonnel.js'
 import { COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
 
 const LOGGER = 'oauth'
@@ -102,8 +102,7 @@ oauth.get('/auth/callback', async (c) => {
   // 503 consommait le nonce et interdisait de rejouer une URL encore valide.
   nonces.marquerUtilise(decode.nonce)
 
-  // /api/me n'a pas a relire /v2/me juste apres le login.
-  cache.set(cleMe(config, me.login), me, { purgeOnExpiry: true })
+  semerProfil(cache, config, me)
   poserSession(c, session)
   deleteCookie(c, COOKIE_OAUTH, OPTIONS_COOKIE)
   // Jamais le login en clair dans les journaux : seulement son pseudonyme.

@@ -17,7 +17,7 @@ import { docsDuSlugIntra } from '../docs/registre.js'
 import { hashLogin } from '../observabilite.js'
 import type { SessionData } from '../session.js'
 import { blackholeDe } from './api.js'
-import { cleMe } from '../cachePersonnel.js'
+import { cleMe, PURGE_PERSONNELLE } from '../cachePersonnel.js'
 import { effacerSession, exigerSession } from './session.js'
 
 type Quoi = 'accueil' | 'projets' | 'progression' | 'cluster' | 'pairs'
@@ -132,7 +132,7 @@ class Lecture {
     const { cache } = this.deps
     let valeur: T
     try {
-      valeur = await cache.getOrSet(cle, fabrique, { purgeOnExpiry: cohorte !== 'catalogue' })
+      valeur = await cache.getOrSet(cle, fabrique, cohorte === 'catalogue' ? {} : PURGE_PERSONNELLE)
     } catch (e) {
       const perimee = cache.getStale<T>(cle)
       if (!(e instanceof UpstreamUnavailable || e instanceof QuotaExhausted) || perimee === undefined) throw e
