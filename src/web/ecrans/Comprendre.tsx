@@ -416,6 +416,19 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
   const sections = page.comprendre.flatMap((b) => (b.type === 'titre' ? [{ id: b.id, texte: b.texte }] : []))
   const total = page.verifie.length
   const [score, setScore] = useState(0)
+  // « Revoir la section » : l'ancre vit dans l'onglet Comprendre, masque tant qu'il n'est pas affiche.
+  // On attend donc le rendu de cet onglet pour defiler, puis on y place le focus (clavier, lecteur d'ecran).
+  const [aRevoir, setARevoir] = useState<string | null>(null)
+  useEffect(() => {
+    if (aRevoir === null || onglet !== 'comprendre') return
+    const cible = document.getElementById(aRevoir)
+    setARevoir(null)
+    if (!cible) return
+    const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    cible.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' })
+    if (!cible.hasAttribute('tabindex')) cible.setAttribute('tabindex', '-1')
+    cible.focus({ preventScroll: true })
+  }, [aRevoir, onglet])
   const prerequis = page.prerequis
   return (
     <Cadre projet={projet} slug={page.slug} etats={etats} droite={onglet === 'comprendre' ? <SurCettePage sections={sections} /> : <div className="hidden xl:block" />}>
@@ -479,10 +492,8 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
                 setEtats(lireEtats(me.login))
               }}
               revoir={(id) => {
+                setARevoir(id)
                 choisirOnglet('comprendre')
-                const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-                // l'ancre est masquee tant que l'onglet Comprendre n'est pas affiche
-                setTimeout(() => document.getElementById(id)?.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' }))
               }}
             />
           </div>

@@ -240,3 +240,25 @@ test('onglets de page : navigation clavier (ArrowRight / ArrowLeft / End) et ouv
   fireEvent.keyDown(screen.getByRole('tab', { name: /Vérifie/ }), { key: 'Home' })
   expect(screen.getByRole('tab', { name: /Comprendre/ }).getAttribute('aria-selected')).toBe('true')
 })
+
+// Recette : « Revoir la section » change d'onglet PUIS fait defiler jusqu'a la section, visible, et y met le focus.
+test('quiz : « Revoir la section » ouvre Comprendre, défile jusqu’à la section visible et y place le focus', async () => {
+  const vus: { id: string; masque: boolean }[] = []
+  const origine = Element.prototype.scrollIntoView
+  Element.prototype.scrollIntoView = function (this: Element) {
+    vus.push({ id: this.id, masque: this.closest('[hidden]') !== null })
+  }
+  try {
+    monter('/comprendre/minishell/pipes?onglet=verifie')
+    await screen.findByText('Question 1 sur 2')
+    fireEvent.keyDown(window, { key: '1' })
+    fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }))
+    fireEvent.keyDown(window, { key: '1' })
+    fireEvent.click(screen.getByRole('button', { name: 'Revoir la section' }))
+    await vi.waitFor(() => expect(vus).toContainEqual({ id: 'fd', masque: false }))
+    expect(document.activeElement?.id).toBe('fd')
+    expect(screen.getByRole('tab', { name: 'Comprendre' }).getAttribute('aria-selected')).toBe('true')
+  } finally {
+    Element.prototype.scrollIntoView = origine
+  }
+})
