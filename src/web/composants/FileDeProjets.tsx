@@ -2,13 +2,13 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PROJETS_DOCS, sansPrefixeIntra } from '../../partage/docs'
 import type { LigneProjet, Projets } from '../../partage/ecrans'
+import { milliers } from '../format'
 
 type File = Pick<Projets, 'enCours' | 'inscriptibles' | 'ensuite'>
 type Tete = (p: { l: LigneProjet }) => ReactNode
 
 // Au-dela, la file d'inscription se replie : cinq lignes, le reste compte.
 const VISIBLES = 5
-const milliers = new Intl.NumberFormat('fr-FR')
 const liste = new Intl.ListFormat('fr', { type: 'conjunction' })
 
 export function FileDeProjets({ file }: { file: File }) {

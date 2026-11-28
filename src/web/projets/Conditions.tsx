@@ -1,4 +1,5 @@
 import type { Condition, IdCondition } from '../../partage/rncp/evaluer'
+import { niveau } from '../format'
 
 const noms: Record<IdCondition, string> = {
   tronc_commun: 'Tronc commun',
@@ -39,7 +40,7 @@ export function Conditions({ conditions, classe = '', integre = false }: { condi
               {c.etat === 'manque' && <span className="sr-only">(non remplie)</span>}
               {c.valeur !== '' && (
                 <span className="font-mono text-[12px] text-mist tabular-nums">
-                  {c.id === 'level' ? c.valeur.replace(/^[\d.]+/, (x) => Number(x).toFixed(2)) : c.valeur}
+                  {c.id === 'level' ? c.valeur.replace(/^[\d.]+/, (x) => niveau(Number(x))) : c.valeur}
                 </span>
               )}
             </>

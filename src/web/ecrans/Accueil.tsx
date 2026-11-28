@@ -8,15 +8,15 @@ import { BandeauDegrade } from '../composants/BandeauDegrade'
 import { BarreHaute } from '../composants/BarreHaute'
 import { lireEtats, progressionProjet } from '../docs/progression'
 import { Jauge } from '../projets/Blocs'
-import { ecart, niveau } from '../projets/ChoixObjectif'
+import { ecart } from '../projets/ChoixObjectif'
 import { lireObjectif, lirePlan } from '../projets/stockage'
 import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Incident } from './Incident'
+import { milliers, niveau } from '../format'
 
 // A 7 jours ou moins, le compte a rebours du blackhole prend le rose.
 const PROCHE = 7
-const milliers = new Intl.NumberFormat('fr-FR')
 
 export function Accueil() {
   const { d, charger } = useEcran(lireAccueil)

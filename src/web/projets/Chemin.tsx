@@ -4,9 +4,9 @@ import { cheminLePlusCourt } from '../../partage/rncp/chemin'
 import { evaluer, xpDeSlug } from '../../partage/rncp/evaluer'
 import { SUITE, type OptionRncp } from '../../partage/rncp/regles'
 import type { Plan } from '../../partage/rncp/types'
-import { ecart, niveau } from './ChoixObjectif'
+import { ecart } from './ChoixObjectif'
+import { milliers, niveau } from '../format'
 
-const milliers = new Intl.NumberFormat('fr-FR')
 
 // Nom du catalogue, sinon forme lisible du slug (« piscine-symfony » → « Piscine symfony »).
 export function nomProjet(slug: string, catalogue: Projets['rncp']['catalogue']): string {
