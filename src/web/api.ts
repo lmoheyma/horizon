@@ -17,50 +17,24 @@ export async function lireMe(): Promise<Me | null> {
   return (await r.json()) as Me
 }
 
-export async function lireAccueil(): Promise<Accueil> {
-  const r = await fetch('/api/accueil', { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/accueil')
-  return (await r.json()) as Accueil
+// `chemin` nomme l'endpoint dans le message d'erreur, sans les parametres.
+async function lire<T>(url: string, chemin = url): Promise<T> {
+  const r = await fetch(url, { credentials: 'same-origin' })
+  if (!r.ok) throw new ErreurHttp(r.status, chemin)
+  return (await r.json()) as T
 }
 
-export async function lireProjets(): Promise<Projets> {
-  const r = await fetch('/api/projets', { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/projets')
-  return (await r.json()) as Projets
-}
+export const lireAccueil = () => lire<Accueil>('/api/accueil')
+export const lireProjets = () => lire<Projets>('/api/projets')
+export const lireProgression = () => lire<Progression>('/api/progression')
+export const lireCluster = () => lire<Cluster>('/api/cluster')
 
-export async function lireProgression(): Promise<Progression> {
-  const r = await fetch('/api/progression', { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/progression')
-  return (await r.json()) as Progression
-}
+export const lirePairsCluster = (projetId: number) =>
+  lire<PairsProjet>(`/api/cluster/pairs?projet=${encodeURIComponent(String(projetId))}`, '/api/cluster/pairs')
 
-export async function lireCluster(): Promise<Cluster> {
-  const r = await fetch('/api/cluster', { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/cluster')
-  return (await r.json()) as Cluster
-}
+export const lireListeDocs = async () => (await lire<{ projets: ProjetListe[] }>('/api/docs')).projets
 
-export async function lirePairsCluster(projetId: number): Promise<PairsProjet> {
-  const r = await fetch(`/api/cluster/pairs?projet=${encodeURIComponent(String(projetId))}`, { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/cluster/pairs')
-  return (await r.json()) as PairsProjet
-}
+export const lireDocsProjet = (projet: string) => lire<DocsProjet>(`/api/docs/${encodeURIComponent(projet)}`, '/api/docs')
 
-export async function lireListeDocs(): Promise<ProjetListe[]> {
-  const r = await fetch('/api/docs', { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/docs')
-  return ((await r.json()) as { projets: ProjetListe[] }).projets
-}
-
-export async function lireDocsProjet(projet: string): Promise<DocsProjet> {
-  const r = await fetch(`/api/docs/${encodeURIComponent(projet)}`, { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/docs')
-  return (await r.json()) as DocsProjet
-}
-
-export async function lireDocsPage(projet: string, slug: string): Promise<DocsPage> {
-  const r = await fetch(`/api/docs/${encodeURIComponent(projet)}/${encodeURIComponent(slug)}`, { credentials: 'same-origin' })
-  if (!r.ok) throw new ErreurHttp(r.status, '/api/docs/page')
-  return (await r.json()) as DocsPage
-}
+export const lireDocsPage = (projet: string, slug: string) =>
+  lire<DocsPage>(`/api/docs/${encodeURIComponent(projet)}/${encodeURIComponent(slug)}`, '/api/docs/page')
