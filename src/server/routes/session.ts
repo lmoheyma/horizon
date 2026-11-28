@@ -3,12 +3,17 @@ import type { Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import type { Env } from '../app.js'
+import type { Config } from '../config.js'
+import { hashLogin } from '../observabilite.js'
 import { doitRafraichir, estExpiree, expiresAtDepuis, type SessionData } from '../session.js'
 
 export const COOKIE_SESSION = 'horizon_session'
 export const COOKIE_OAUTH = 'horizon_oauth'
 
 export const OPTIONS_COOKIE = { httpOnly: true, secure: true, sameSite: 'Lax', path: '/' } as const
+
+/** Cle du profil /v2/me en cache : la meme pour /api/me, le login et les ecrans. */
+export const cleMe = (config: Pick<Config, 'sessionKey'>, login: string) => `me:${hashLogin(login, config.sessionKey)}`
 
 const maintenant = (c: Context<Env>) => (c.var.deps.now ?? (() => Date.now() / 1000))()
 

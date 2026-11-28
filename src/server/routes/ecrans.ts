@@ -17,7 +17,7 @@ import { docsDuSlugIntra } from '../docs/registre.js'
 import { hashLogin } from '../observabilite.js'
 import type { SessionData } from '../session.js'
 import { blackholeDe } from './api.js'
-import { effacerSession, exigerSession } from './session.js'
+import { cleMe, effacerSession, exigerSession } from './session.js'
 
 type Quoi = 'accueil' | 'projets' | 'progression' | 'cluster' | 'pairs'
 type Cohorte = 'me' | 'catalogue' | 'scale' | 'evenements' | 'locations' | 'cluster' | 'pairs'
@@ -118,16 +118,16 @@ class Lecture {
 
   /**
    * getOrSet ; sur 42 indisponible ou quota epuise, valeur perimee + evenement degradation.
-   * Sans elle, l'erreur remonte (503). Seules les cohortes non personnelles (le catalogue) ont une valeur perimee : les cles personnelles sont stockees en
-   * purgeOnExpiry, effacees a 60 s comme l'annonce la page de confidentialite, donc une panne
-   * totale de 42 au-dela de 60 s donne 503. C'est voulu : aucune donnee personnelle ne survit
-   * au TTL pour servir de repli.
+   * Sans elle, l'erreur remonte (503). Seul le catalogue (non personnel) garde une valeur perimee : toute
+   * autre cohorte est stockee en purgeOnExpiry, effacee a 60 s comme l'annonce la page de confidentialite,
+   * donc une panne totale de 42 au-dela de 60 s donne 503. C'est voulu : aucune donnee personnelle ne
+   * survit au TTL pour servir de repli.
    */
-  private async lire<T>(cohorte: Cohorte, cle: string, fabrique: () => Promise<T>, purgeOnExpiry: boolean): Promise<T> {
+  private async lire<T>(cohorte: Cohorte, cle: string, fabrique: () => Promise<T>): Promise<T> {
     const { cache } = this.deps
     let valeur: T
     try {
-      valeur = await cache.getOrSet(cle, fabrique, { purgeOnExpiry })
+      valeur = await cache.getOrSet(cle, fabrique, { purgeOnExpiry: cohorte !== 'catalogue' })
     } catch (e) {
       const perimee = cache.getStale<T>(cle)
       if (!(e instanceof UpstreamUnavailable || e instanceof QuotaExhausted) || perimee === undefined) throw e
@@ -149,7 +149,7 @@ class Lecture {
   }
 
   me(): Promise<Me> {
-    return this.lire('me', `me:${this.hash}`, () => this.deps.api.me(this.s.accessToken), true)
+    return this.lire('me', cleMe(this.deps.config, this.s.login), () => this.deps.api.me(this.s.accessToken))
   }
 
   /**
@@ -171,7 +171,7 @@ class Lecture {
     }
     if (age === undefined) {
       try {
-        return await this.lire('catalogue', CATALOGUE, sansSession(lire), false)
+        return await this.lire('catalogue', CATALOGUE, sansSession(lire))
       } catch (e) {
         // Comme relireCatalogue : un echec a froid espace aussi la tentative suivante.
         cache.set(PAUSE_CATALOGUE, true)
@@ -186,26 +186,26 @@ class Lecture {
   }
 
   scaleTeams(): Promise<ScaleTeam[]> {
-    return this.lire('scale', `scale:${this.hash}`, () => this.deps.api.scaleTeams(this.s.accessToken, this.s.login), true)
+    return this.lire('scale', `scale:${this.hash}`, () => this.deps.api.scaleTeams(this.s.accessToken, this.s.login))
   }
 
   // Meme cle pour Accueil et Projets : une seule lecture amont pour les deux ecrans.
   mesEvenements(): Promise<{ id: number; kind: string; debut: Date }[]> {
-    return this.lire('evenements', `evenements:v2:${this.hash}`, () => this.deps.api.mesEvenements(this.s.accessToken, this.s.userId), true)
+    return this.lire('evenements', `evenements:v2:${this.hash}`, () => this.deps.api.mesEvenements(this.s.accessToken, this.s.userId))
   }
 
   locations(): Promise<Location[]> {
     const depuis = new Date(this.maintenant.getTime() - 35 * JOUR_MS)
-    return this.lire('locations', `locations:${this.hash}`, () => this.deps.api.locations(this.s.accessToken, this.s.userId, depuis, this.maintenant), true)
+    return this.lire('locations', `locations:${this.hash}`, () => this.deps.api.locations(this.s.accessToken, this.s.userId, depuis, this.maintenant))
   }
 
   // Cle partagee par campus, purgee a 60 s (donnees d'etudiants en direct, jamais conservees au-dela).
   campusLocations(campusId: number): Promise<CampusLocation[]> {
-    return this.lire('cluster', `cluster:${campusId}`, sansSession(() => this.deps.api.campusLocations(this.s.accessToken, campusId)), true)
+    return this.lire('cluster', `cluster:${campusId}`, sansSession(() => this.deps.api.campusLocations(this.s.accessToken, campusId)))
   }
 
   projetPairs(campusId: number, projetId: number, userIds: number[]): Promise<ProjetPair[]> {
-    return this.lire('pairs', `pairs:${campusId}:${projetId}`, sansSession(() => this.deps.api.projetPairs(this.s.accessToken, projetId, userIds)), true)
+    return this.lire('pairs', `pairs:${campusId}:${projetId}`, sansSession(() => this.deps.api.projetPairs(this.s.accessToken, projetId, userIds)))
   }
 }
 

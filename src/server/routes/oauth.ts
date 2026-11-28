@@ -9,7 +9,7 @@ import type { Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
 import { hashLogin } from '../observabilite.js'
 import { decoderState, encoderState, expiresAtDepuis, type SessionData } from '../session.js'
-import { COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
+import { cleMe, COOKIE_OAUTH, effacerSession, lireSession, OPTIONS_COOKIE, poserSession } from './session.js'
 
 const LOGGER = 'oauth'
 const INDISPONIBLE = "L'intra 42 ne repond pas. Reessaie dans un instant."
@@ -101,8 +101,8 @@ oauth.get('/auth/callback', async (c) => {
   // 503 consommait le nonce et interdisait de rejouer une URL encore valide.
   nonces.marquerUtilise(decode.nonce)
 
-  // /api/me n'a pas a relire /v2/me juste apres le login : meme cle et meme valeur que routes/api.ts.
-  cache.set(`me:${hashLogin(me.login, config.sessionKey)}`, me, { purgeOnExpiry: true })
+  // /api/me n'a pas a relire /v2/me juste apres le login.
+  cache.set(cleMe(config, me.login), me, { purgeOnExpiry: true })
   poserSession(c, session)
   deleteCookie(c, COOKIE_OAUTH, OPTIONS_COOKIE)
   // Jamais le login en clair dans les journaux : seulement son pseudonyme.

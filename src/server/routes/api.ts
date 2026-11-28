@@ -4,8 +4,7 @@ import type { Blackhole } from '../../partage/ecrans.js'
 import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import { cursusDe, type Me } from '../api42/modeles.js'
 import type { Env } from '../app.js'
-import { hashLogin } from '../observabilite.js'
-import { effacerSession, exigerSession } from './session.js'
+import { cleMe, effacerSession, exigerSession } from './session.js'
 
 const JOUR = 86400
 const isoJour = (d: Date) => d.toISOString().slice(0, 10)
@@ -29,7 +28,7 @@ api.get('/me', async (c) => {
   const s = await exigerSession(c)
   if (s === null) return c.json({ erreur: 'non_connecte' }, 401)
 
-  const cle = `me:${hashLogin(s.login, config.sessionKey)}`
+  const cle = cleMe(config, s.login)
   let me: Me
   try {
     // Purge reelle a expiration : aucun texte public n'annonce une conservation du profil au-dela du TTL.
