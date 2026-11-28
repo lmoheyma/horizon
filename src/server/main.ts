@@ -28,6 +28,7 @@ const deps: Deps = {
   nonces: new NoncesUtilises(),
   fermees: new SessionsFermees(),
   journal,
+  now: () => Date.now() / 1000,
 }
 const { cache } = deps
 const app = creerApp(deps)

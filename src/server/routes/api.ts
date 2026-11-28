@@ -42,7 +42,7 @@ api.get('/me', async (c) => {
     throw e
   }
 
-  const now = (c.var.deps.now ?? (() => Date.now() / 1000))()
+  const now = c.var.deps.now()
   return c.json({
     login: me.login,
     imageUrl: me.image_url,

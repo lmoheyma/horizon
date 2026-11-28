@@ -23,7 +23,7 @@ export type Deps = {
   nonces: NoncesUtilises
   fermees: SessionsFermees
   journal: Journal
-  now?: () => number // secondes epoch
+  now: () => number // secondes epoch ; l'unique horloge du serveur (fixe dans les tests)
   peer?: (c: Context) => string | undefined // pair TCP ; par defaut celui de @hono/node-server
   webDir?: string // repertoire du front compile, 'dist/web' par defaut
 }
@@ -43,7 +43,7 @@ export function creerApp(deps: Deps): Hono<Env> {
   const throttle = throttleConnexion({
     limite: 10,
     fenetre: 60,
-    now: deps.now ?? (() => Date.now() / 1000),
+    now: deps.now,
     pair: deps.peer,
   })
   app.use('/login', throttle)

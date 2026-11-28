@@ -122,7 +122,7 @@ class Lecture {
     private readonly s: SessionData,
     private readonly quoi: Quoi,
   ) {
-    this.maintenant = new Date((deps.now ?? (() => Date.now() / 1000))() * 1000)
+    this.maintenant = new Date(deps.now() * 1000)
     this.hash = hashLogin(s.login, deps.config.sessionKey)
   }
 
