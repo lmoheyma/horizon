@@ -6,7 +6,7 @@ import { creerApp, type Deps } from '../../src/server/app.js'
 import { TtlCache } from '../../src/server/cache.js'
 import type { Config } from '../../src/server/config.js'
 import { creerJournal } from '../../src/server/observabilite.js'
-import { CodecSession, NoncesUtilises } from '../../src/server/session.js'
+import { CodecSession, NoncesUtilises, SessionsFermees } from '../../src/server/session.js'
 
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://cdn.intra.42.fr data:; " +
@@ -22,6 +22,7 @@ function app(peer: string, now: () => number = () => 1_000) {
     cache: new TtlCache({ ttl: 60 }),
     codec: new CodecSession(cle),
     nonces: new NoncesUtilises(),
+    fermees: new SessionsFermees(),
     journal: creerJournal(() => {}, 'error'),
     now,
     peer: () => peer,

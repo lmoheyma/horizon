@@ -3,7 +3,7 @@ import type { Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { TokenExpired, UpstreamError } from '../api42/erreurs.js'
 import type { Env } from '../app.js'
-import { doitRafraichir, estExpiree, expiresAtDepuis, type SessionData } from '../session.js'
+import { doitRafraichir, estExpiree, estTropVieille, expiresAtDepuis, type SessionData } from '../session.js'
 
 export const COOKIE_SESSION = 'horizon_session'
 export const COOKIE_OAUTH = 'horizon_oauth'
@@ -38,6 +38,8 @@ export async function exigerSession(c: Context<Env>): Promise<SessionData | null
   const s = lireSession(c)
   if (s === null) return rejeter()
   const now = maintenant(c)
+  // Session fermee par une deconnexion (copie du cookie) ou plus vieille que la duree maximale.
+  if (c.var.deps.fermees.estFermee(s.sid) || estTropVieille(s, now)) return rejeter()
 
   if (doitRafraichir(s, now)) {
     let t

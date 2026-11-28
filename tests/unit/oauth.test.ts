@@ -130,6 +130,8 @@ test('succes : 307 vers next, cookie session pose, cookie nonce efface, connexio
     userId: ME.id,
     imageUrl: 'https://cdn.intra.42.fr/u/jdupont.jpg',
     campusId: 1,
+    sid: expect.stringMatching(/^[A-Za-z0-9_-]{22}$/),
+    debut: NOW,
   })
   expect(cookieDe(r, 'horizon_oauth')).toMatch(/Max-Age=0/)
   expect(m.nonces.estUtilise(nonce)).toBe(true)
@@ -317,4 +319,31 @@ test('succes : le campus principal du profil passe en session (1 si absent)', as
     const s = cookieDe(r, 'horizon_session')!
     expect(m.codec.decoder(s.split(';')[0]!.slice('horizon_session='.length))!.campusId).toBe(attendu)
   }
+})
+
+// --- Audit run-2 : une copie du cookie ne survit pas a la deconnexion, ni a la duree maximale ---
+
+test('apres POST /logout, une copie du cookie est refusee (et effacee), meme encore fraiche', async () => {
+  const m = monter()
+  const copie = sessionCookie(m)
+  const route = avecRoute(m)
+  expect((await (await route(copie)).json()).accessToken).toBe('acc-0')
+  expect((await m.app.request('/logout', { method: 'POST', headers: { cookie: copie } })).status).toBe(303)
+  const r = await route(copie)
+  expect(await r.json()).toBeNull()
+  expect(cookieDe(r, 'horizon_session')).toMatch(/Max-Age=0/)
+})
+
+test('exigerSession : session de plus de 7 jours -> refusee sans appel de refresh', async () => {
+  const m = monter()
+  const r = await avecRoute(m)(sessionCookie(m, { expiresAt: NOW + 60, debut: NOW - 7 * 86_400 - 1 }))
+  expect(await r.json()).toBeNull()
+  expect(m.appels.rafraichir).toEqual([])
+  expect(cookieDe(r, 'horizon_session')).toMatch(/Max-Age=0/)
+})
+
+test('exigerSession : le refresh garde sid et debut', async () => {
+  const m = monter({ rafraichir: async () => ({ access_token: 'acc-2', refresh_token: 'ref-2', expires_in: 7200 }) })
+  const s = await (await avecRoute(m)(sessionCookie(m, { expiresAt: NOW + 60 }))).json()
+  expect(s).toMatchObject({ accessToken: 'acc-2', sid: 'sid-de-test-0000000', debut: NOW - 60 })
 })

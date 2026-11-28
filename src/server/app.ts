@@ -13,7 +13,7 @@ import { docs } from './routes/docs.js'
 import { ecrans } from './routes/ecrans.js'
 import { oauth } from './routes/oauth.js'
 import { enTetesSecurite, throttleConnexion } from './securite.js'
-import type { CodecSession, NoncesUtilises } from './session.js'
+import type { CodecSession, NoncesUtilises, SessionsFermees } from './session.js'
 
 export type Deps = {
   config: Config
@@ -21,6 +21,7 @@ export type Deps = {
   cache: TtlCache
   codec: CodecSession
   nonces: NoncesUtilises
+  fermees: SessionsFermees
   journal: Journal
   now?: () => number // secondes epoch
   peer?: (c: Context) => string | undefined // pair TCP ; par defaut celui de @hono/node-server
