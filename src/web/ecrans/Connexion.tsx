@@ -266,20 +266,23 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
               '<0.1',
             )
 
-          // 3. Révélations au défilement des sections produit (GPU transform + opacity, clearProps propre)
+          // 3. Révélations au défilement des sections produit (GPU transform + opacity, clearProps propre).
+          // Opacité seule, jamais visibility : un bloc pas encore révélé reste lisible par les lecteurs
+          // d'écran et atteignable au clavier ; s'il reçoit le focus, il s'affiche tout de suite.
           gsap.utils.toArray<HTMLElement>('[data-reveal]', racineRef.current).forEach((el) => {
-            gsap.from(el, {
+            const revelation = gsap.from(el, {
               y: 22,
-              autoAlpha: 0,
+              opacity: 0,
               duration: 0.6,
               ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility',
+              clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: el,
                 start: 'top 86%',
                 once: true,
               },
             })
+            el.addEventListener('focusin', () => revelation.progress(1), { once: true })
           })
 
           // Pause propre si l'onglet passe en arriere-plan
