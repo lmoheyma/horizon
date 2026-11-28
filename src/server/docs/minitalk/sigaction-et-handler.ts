@@ -234,7 +234,7 @@ export const sigactionEtHandler: DocsPage = {
       texte: `Une \`struct sigaction\` déclarée dans une fonction est une variable locale${N}: tant que tu n'as rien écrit dedans, ses champs valent n'importe quoi. Un \`sa_mask\` jamais vidé peut bloquer des signaux au hasard, un \`sa_flags\` jamais écrit peut contenir \`SA_SIGINFO\` ou \`SA_NODEFER\` sans que tu le saches, et le comportement change d'une compilation à l'autre. Remplis **chaque** champ${N}: \`sigemptyset\` pour le masque, une valeur explicite pour \`sa_flags\`, ou toute la structure mise à zéro d'abord avec ta libft (\`ft_bzero\` ou \`ft_memset\`${N}; ceux de la libc ne sont pas dans la liste).`,
     },
 
-    { type: 'titre', id: 'masque', texte: 'sa_mask : qui attend pendant le handler' },
+    { type: 'titre', id: 'masque', texte: 'sa_mask : qui attend pendant le handler' },
     {
       type: 'texte',
       texte: `Pour voir le masque à l'œuvre sans rien envoyer de l'extérieur, ce programme s'envoie des signaux à lui-même. Un seul handler, \`noter\`, est posé pour SIGUSR1 et SIGUSR2${N}; il note dans la globale le **début** et la **fin** de chacun de ses appels. Pendant le handler de SIGUSR1, il s'envoie SIGUSR2. \`main\` affiche ensuite l'ordre des événements. Premier essai avec \`sa_mask\` vide, second avec SIGUSR2 dans \`sa_mask\`.`,
@@ -276,7 +276,7 @@ export const sigactionEtHandler: DocsPage = {
       verif: { commande: DEUX_FOIS, attendu: '(?<![\\s\\S])cc \\(sans option\\) : handler appele 2 fois\\nstatus 0\\ncc -std=c99 -D_POSIX_C_SOURCE=200809L : status 138\\s*(?![\\s\\S])' },
     },
 
-    { type: 'titre', id: 'qui', texte: 'SA_SIGINFO : qui a envoyé le signal' },
+    { type: 'titre', id: 'qui', texte: 'SA_SIGINFO : qui a envoyé le signal' },
     {
       type: 'texte',
       texte: `Avec \`SA_SIGINFO\` dans \`sa_flags\` et le handler dans \`sa_sigaction\`, le noyau passe au handler un \`siginfo_t\` qui décrit le signal. \`man 2 sigaction\` en liste les champs${N}; l'un d'eux, \`si_pid\`, est le PID de l'expéditeur${N}: «${N}Signals sent with kill(2) and sigqueue(3) fill in si_pid and si_uid.${N}»`,
@@ -325,12 +325,12 @@ export const sigactionEtHandler: DocsPage = {
       type: 'etapes',
       etapes: [
         {
-          titre: 'Terminal 1 : lance le programme',
+          titre: 'Terminal 1 : lance le programme',
           texte: `Recopie \`qui.c\` dans un dossier à toi, change le \`10\` de la boucle en \`60\` pour avoir le temps (il s'arrête quand même après deux signaux), et compile-le avec \`cc -Wall -Wextra -Werror qui.c -o qui\`. Il affiche \`pret\`, puis attend. Il ne dit pas son PID${N}: cherche-le depuis l'autre terminal.`,
           commande: { terminal: 'terminal 1', commande: './qui' },
         },
         {
-          titre: 'Terminal 2 : envoie-lui SIGUSR1',
+          titre: 'Terminal 2 : envoie-lui SIGUSR1',
           texte: `\`pgrep -x qui\` donne son PID, \`echo $$\` le tien${N}; remplace PID par le premier. Avant d'appuyer sur Entrée, écris le PID que le terminal 1 va afficher. Recommence depuis un troisième terminal${N}: l'affichage change-t-il${N}?`,
           commande: { terminal: 'terminal 2', commande: 'kill -USR1 PID' },
         },

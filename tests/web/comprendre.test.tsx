@@ -78,6 +78,7 @@ const monter = (url: string, recharger = () => {}) => {
 test('page : h1, trois onglets, Comprendre sélectionné, clic sur Essaie', async () => {
   const { container } = monter('/comprendre/minishell/pipes')
   expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('File descriptors et pipes')
+  expect(document.title).toMatch(/^File descriptors et pipes · .+ · Horizon$/)
   expect(container.querySelector('[style]')).toBeNull()
   const onglets = screen.getAllByRole('tab')
   expect(onglets.length).toBe(3)
@@ -239,4 +240,26 @@ test('onglets de page : navigation clavier (ArrowRight / ArrowLeft / End) et ouv
   expect(screen.getByRole('tab', { name: /Vérifie/ }).getAttribute('aria-selected')).toBe('true')
   fireEvent.keyDown(screen.getByRole('tab', { name: /Vérifie/ }), { key: 'Home' })
   expect(screen.getByRole('tab', { name: /Comprendre/ }).getAttribute('aria-selected')).toBe('true')
+})
+
+// Recette : « Revoir la section » change d'onglet PUIS fait defiler jusqu'a la section, visible, et y met le focus.
+test('quiz : « Revoir la section » ouvre Comprendre, défile jusqu’à la section visible et y place le focus', async () => {
+  const vus: { id: string; masque: boolean }[] = []
+  const origine = Element.prototype.scrollIntoView
+  Element.prototype.scrollIntoView = function (this: Element) {
+    vus.push({ id: this.id, masque: this.closest('[hidden]') !== null })
+  }
+  try {
+    monter('/comprendre/minishell/pipes?onglet=verifie')
+    await screen.findByText('Question 1 sur 2')
+    fireEvent.keyDown(window, { key: '1' })
+    fireEvent.click(screen.getByRole('button', { name: 'Question suivante' }))
+    fireEvent.keyDown(window, { key: '1' })
+    fireEvent.click(screen.getByRole('button', { name: 'Revoir la section' }))
+    await vi.waitFor(() => expect(vus).toContainEqual({ id: 'fd', masque: false }))
+    expect(document.activeElement?.id).toBe('fd')
+    expect(screen.getByRole('tab', { name: 'Comprendre' }).getAttribute('aria-selected')).toBe('true')
+  } finally {
+    Element.prototype.scrollIntoView = origine
+  }
 })

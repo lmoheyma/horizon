@@ -282,7 +282,7 @@ export const fermerProprement: DocsPage = {
       id: 'free-avant-display',
       terminal: 'bash',
       commande: FREE_AVANT,
-      placeholder: 'Que disent « in use at exit » et « ERROR SUMMARY »',
+      placeholder: 'Que disent « in use at exit » et « ERROR SUMMARY »',
       sortie: "Invalid read of size 8\nat 0x110094: mlx_destroy_display (in /tmp/tmp.oqfpX09yAY/demonte)\nby 0x10E955: main (demonte.c:34)\nAddress 0x4c3e040 is 0 bytes inside a block of size 136 free'd\nby 0x10E97D: main (demonte.c:36)\nBlock was alloc'd at\nby 0x10EBDF: mlx_init (in /tmp/tmp.oqfpX09yAY/demonte)\nby 0x10E838: main (demonte.c:20)\nin use at exit: 0 bytes in 0 blocks\nAll heap blocks were freed -- no leaks are possible\nERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)",
       surligner: ['block of size 136 free\'d', 'All heap blocks were freed', 'ERROR SUMMARY: 1 errors'],
       explication: `«${N}All heap blocks were freed${N}», et pourtant une erreur${N}: \`mlx_destroy_display\` (ligne 34) lit la structure de 136 octets que le \`free\` de la ligne 36 vient de rendre. Une lecture après \`free\`${N}: ici sans plantage, ailleurs peut-être pas. Un rapport propre, c'est zéro octet **et** «${N}ERROR SUMMARY: 0 errors${N}»${N}; ne t'arrête pas à la première ligne verte.`,

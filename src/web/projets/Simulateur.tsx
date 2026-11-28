@@ -232,6 +232,11 @@ export function Simulateur({ option, rncp, plan, changer, fermer }: Props) {
               </div>
             )}
           </div>
+          {q !== '' && affiches.every((g) => g.visibles.length === 0) && (
+            <p role="status" className="text-[13.5px] text-mist">
+              Aucun projet ne correspond à «{'\u00A0'}{recherche.trim()}{'\u00A0'}».
+            </p>
+          )}
           {affiches.map(({ nom, bloc, visibles }) => {
             if (visibles.length === 0) return q === '' ? <p key={nom} className="text-[13.5px] text-mist">Aucun projet de ce groupe sur ton campus.</p> : null
             const b = bloc && etatBloc(bloc.id)
@@ -350,7 +355,19 @@ export function Simulateur({ option, rncp, plan, changer, fermer }: Props) {
               {ev.valide ? `Titre validé · level ${niveau(ev.level)}` : `level ${niveau(avant.level)} → ${niveau(ev.level)}`}
             </span>
           </div>
-          <a href="#resultat" className={`shrink-0 rounded-[8px] bg-bone px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-bone/90 ${focus}`}>
+          {/* Défile sans pousser d'entrée d'historique : « Revenir à l'objectif » revient en arrière d'un cran (Objectif.tsx). */}
+          <a
+            href="#resultat"
+            onClick={(e) => {
+              e.preventDefault()
+              const cible = document.getElementById('resultat')
+              if (!cible) return
+              const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+              cible.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' })
+              if (!cible.hasAttribute('tabindex')) cible.setAttribute('tabindex', '-1')
+              cible.focus({ preventScroll: true })
+            }}
+            className={`shrink-0 rounded-[8px] bg-bone px-3.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-bone/90 ${focus}`}>
             Voir le résultat
           </a>
         </div>

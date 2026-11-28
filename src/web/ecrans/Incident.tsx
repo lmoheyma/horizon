@@ -19,7 +19,7 @@ export function Incident({ reessayer }: { reessayer: () => void }) {
     <main id="contenu-principal" className="flex min-h-dvh flex-col justify-between bg-ink px-6 py-8 pb-24 md:pb-8 lg:px-14">
       <div className="flex items-center justify-between">
         <Marque />
-        <p className="font-mono text-[11px] tracking-label text-[#5C606D]">API.INTRA.42.FR · AUCUNE RÉPONSE</p>
+        <p className="font-mono text-[11px] tracking-label text-mist">API.INTRA.42.FR · AUCUNE RÉPONSE</p>
       </div>
 
       {/* Sous l'horizon : la ligne, et le soleil passe dessous. */}
@@ -29,7 +29,7 @@ export function Incident({ reessayer }: { reessayer: () => void }) {
             <line x1="16" y1="48" x2="304" y2="48" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
             <path d="M132 48 A28 28 0 0 0 188 48 Z" fill="#FF7A1A" />
           </svg>
-          <span className="font-mono text-[11px] tracking-label text-[#5C606D]">SOUS L'HORIZON</span>
+          <span className="font-mono text-[11px] tracking-label text-mist">SOUS L'HORIZON</span>
         </div>
 
         <div className="flex flex-col items-center gap-3">

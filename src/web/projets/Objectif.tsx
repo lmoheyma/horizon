@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import type { Projets } from '../../partage/ecrans'
 import type { Plan } from '../../partage/rncp/types'
@@ -28,13 +28,35 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
   // Relu a chaque changement de cet etat : la palette peut y renvoyer alors que l'ecran est deja monte.
   const [params, setParams] = useSearchParams()
   const simulateur = params.get('vue') === 'simulateur'
-  const ouvrirSimulateur = () =>
+  // Ouvert depuis cet écran : fermer revient en arrière, sinon le simulateur resterait dans l'historique (deux « Retour »).
+  const ouvertIci = useRef(false)
+  // Le bouton cliqué disparaît avec la vue : le focus va au titre de la vue suivante plutôt que sur <body>.
+  const focusTitre = useRef(false)
+  useEffect(() => {
+    if (!simulateur) ouvertIci.current = false
+    if (!focusTitre.current) return
+    focusTitre.current = false
+    const titre = document.querySelector<HTMLElement>('#contenu-principal h1')
+    if (!titre) return
+    if (!titre.hasAttribute('tabindex')) titre.setAttribute('tabindex', '-1')
+    titre.focus()
+  }, [id, simulateur])
+  const ouvrirSimulateur = () => {
+    ouvertIci.current = true
+    focusTitre.current = true
     setParams((p) => {
       const suivant = new URLSearchParams(p)
       suivant.set('vue', 'simulateur')
       return suivant
     })
-  const fermerSimulateur = () =>
+  }
+  const fermerSimulateur = () => {
+    focusTitre.current = true
+    if (ouvertIci.current) {
+      ouvertIci.current = false
+      navigate(-1)
+      return
+    }
     setParams(
       (p) => {
         const suivant = new URLSearchParams(p)
@@ -45,6 +67,7 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
       },
       { replace: true },
     )
+  }
   const location = useLocation()
   const navigate = useNavigate()
   const ajouter: unknown = (location.state as { ajouter?: unknown } | null)?.ajouter
@@ -54,6 +77,7 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
     navigate(location.pathname + location.search + location.hash, { replace: true, state: null })
   }, [ajouter])
   const choisir = (o: OptionId) => {
+    focusTitre.current = true
     ecrireObjectif(login, o)
     setId(o)
   }
@@ -120,7 +144,10 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
             </button>
             <button
               type="button"
-              onClick={() => setId(null)}
+              onClick={() => {
+                focusTitre.current = true
+                setId(null)
+              }}
               className="cursor-pointer rounded-[8px] border border-white/[0.09] px-4 py-2 text-[13.5px] text-mist transition-colors hover:border-white/[0.18] hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
             >
               Changer d’objectif

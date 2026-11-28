@@ -46,3 +46,12 @@ test.each([
 ])('%s mène à %s', (depart, arrivee) => {
   expect(aller(depart)).toBe(arrivee)
 })
+
+test.each([
+  ['/cluster', 'Cluster · Horizon'],
+  ['/projets', 'Objectif RNCP · Horizon'],
+  ['/comprendre/minishell', 'Horizon'],
+])('titre de l’onglet du navigateur sur %s : « %s »', (depart, titre) => {
+  aller(depart)
+  expect(document.title).toBe(titre)
+})

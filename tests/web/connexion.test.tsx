@@ -39,7 +39,7 @@ test('Connexion : démonstrations interactives (ateliers, cluster, simulateur RN
   fireEvent.click(interrupteur)
   expect(screen.getByText(/BLOQUÉ · attend EOF/)).toBeTruthy()
   // Basculer sur l'atelier philosophers et déclencher le deadlock
-  fireEvent.click(screen.getByRole('tab', { name: /philosophers/ }))
+  fireEvent.click(screen.getByRole('button', { name: /philosophers/ }))
   expect(screen.getByText(/0 interblocage/)).toBeTruthy()
   fireEvent.click(screen.getByRole('switch'))
   expect(screen.getByText(/DEADLOCK · 5\/5 bloqués/)).toBeTruthy()

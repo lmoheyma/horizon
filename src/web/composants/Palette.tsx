@@ -66,7 +66,11 @@ export function Palette({ fermer }: { fermer: () => void }) {
       action: 'comprendre',
       choisir: () => aller(`/comprendre/${encodeURIComponent(l.slug)}`, false, { nom: l.nom }),
     })),
-    ...(typeof projets === 'object' && projets ? projets.inscriptibles : []).map((l) => ({
+    // Seulement ce que le simulateur accepte (Objectif.tsx) : un projet du catalogue RNCP pas encore validé.
+    ...(typeof projets === 'object' && projets
+      ? projets.inscriptibles.filter((l) => projets.rncp.catalogue.some((p) => p.slug === l.slug) && projets.rncp.etudiant.valides[l.slug] === undefined)
+      : []
+    ).map((l) => ({
       groupe: 'PROJETS' as const,
       id: `ajouter-${l.projetId}`,
       nom: l.nom,
@@ -109,7 +113,10 @@ export function Palette({ fermer }: { fermer: () => void }) {
       e.preventDefault()
       if (!visibles.length) return
       const pas = e.key === 'ArrowDown' ? 1 : -1
-      setChoix((actif + pas + visibles.length) % visibles.length)
+      const suivant = (actif + pas + visibles.length) % visibles.length
+      setChoix(suivant)
+      // Au clavier seulement (pas au survol) : la liste suit l'entree choisie.
+      document.getElementById(`palette-${visibles[suivant]!.id}`)?.scrollIntoView?.({ block: 'nearest' })
     } else if (e.key === 'Enter') {
       e.preventDefault()
       visibles[actif]?.choisir()
@@ -145,9 +152,9 @@ export function Palette({ fermer }: { fermer: () => void }) {
           }}
           onKeyDown={touche}
           placeholder="Chercher un projet, une page…"
-          className="h-full w-full bg-transparent text-[15px] text-bone outline-none placeholder:text-[#5C606D] focus-visible:outline-none"
+          className="h-full w-full bg-transparent text-[15px] text-bone outline-none placeholder:text-mist focus-visible:outline-none"
         />
-        <span aria-hidden="true" className="shrink-0 font-mono text-[11px] text-[#5C606D]">
+        <span aria-hidden="true" className="shrink-0 font-mono text-[11px] text-mist">
           esc
         </span>
       </div>
@@ -176,7 +183,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
                 <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${i === actif ? 'bg-ember' : 'bg-transparent'}`} />
                 <span className={`min-w-0 truncate ${i === actif ? 'font-medium text-bone' : ''}`}>{e.nom}</span>
               </span>
-              {e.action && <span className={`shrink-0 font-mono text-[11px] ${i === actif ? 'text-mist' : 'text-[#5C606D]'}`}>{e.action}</span>}
+              {e.action && <span className={`shrink-0 font-mono text-[11px] ${i === actif ? 'text-mist' : 'text-mist'}`}>{e.action}</span>}
             </li>
           </Fragment>
         ))}
@@ -184,7 +191,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
       {/* Hors de la listbox : un bouton n'a pas sa place parmi des options. */}
       {projets === 'echec' && (
         <div className="flex flex-col gap-1 px-5 pb-4">
-          <p className="text-[11px] tracking-label text-[#5C606D]">PROJETS</p>
+          <p className="text-[11px] tracking-label text-mist">PROJETS</p>
           <p className="text-[13px] leading-[19px] text-mist">
             Impossible de charger tes projets.{' '}
             <button type="button" onClick={reessayer} className="cursor-pointer rounded-sm text-bone hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">
@@ -201,7 +208,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
           </div>
         )}
       </div>
-      <div aria-hidden="true" className="flex h-9 items-center justify-between border-t border-white/[0.05] px-5 font-mono text-[11px] text-[#5C606D]">
+      <div aria-hidden="true" className="flex h-9 items-center justify-between border-t border-white/[0.05] px-5 font-mono text-[11px] text-mist">
         <span>↑↓ naviguer · ↵ ouvrir</span>
         <span>⌘K</span>
       </div>
@@ -211,7 +218,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
 
 function Groupe({ children }: { children: string }) {
   return (
-    <li role="presentation" className="px-3 pt-2.5 pb-1 text-[11px] tracking-label text-[#5C606D]">
+    <li role="presentation" className="px-3 pt-2.5 pb-1 text-[11px] tracking-label text-mist">
       {children}
     </li>
   )

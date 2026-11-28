@@ -96,7 +96,7 @@ export const iterationEtEchappement: DocsPage = {
     },
     {
       type: 'texte',
-      texte: `Deux comportements seulement intéressent fract-ol. Soit la suite reste **bornée**${N}: ses termes restent à distance raisonnable de l'origine, qu'ils tournent en rond ou se rapprochent d'un point. Soit elle **s'échappe**${N}: le module grandit sans limite. La question «${N}bornée ou pas${N}?» ne dépend que de deux nombres, z₀ et \`c\`. Toute la page consiste à la trancher sur quelques points, à la main.`,
+      texte: `Deux comportements seulement intéressent fract-ol. Soit la suite reste **bornée**${N}: ses termes restent à distance raisonnable de l'origine, qu'ils tournent en rond ou se rapprochent d'un point. Soit elle **s'échappe**${N}: le module grandit sans limite. La question «${N}bornée ou pas${N}? » ne dépend que de deux nombres, z₀ et \`c\`. Toute la page consiste à la trancher sur quelques points, à la main.`,
     },
 
     { type: 'titre', id: 'a-la-main', texte: 'Cinq points à la main' },
@@ -156,7 +156,7 @@ export const iterationEtEchappement: DocsPage = {
       placeholder: 'z₁, z₂ et z₃ pour c = -2, et leurs modules',
       sortie: MOINS_DEUX_SORTIE,
       surligner: ['2 +0i'],
-      explication: `|z| vaut 2 à partir de z₁, et ne le **dépasse** jamais. Avec «${N}|z| > 2${N}», c = -2 n'est jamais déclaré parti${N}: il est classé borné, et c'est juste (la suite est figée sur 2). Avec «${N}|z| ≥ 2${N}», le même point est déclaré parti dès z₁, à tort. Un seul caractère change le verdict d'un point. Tu ne le verras pas à l'œil, mais en soutenance, «${N}pourquoi > et pas ≥${N}?» a maintenant une réponse.`,
+      explication: `|z| vaut 2 à partir de z₁, et ne le **dépasse** jamais. Avec «${N}|z| > 2${N}», c = -2 n'est jamais déclaré parti${N}: il est classé borné, et c'est juste (la suite est figée sur 2). Avec «${N}|z| ≥ 2${N}», le même point est déclaré parti dès z₁, à tort. Un seul caractère change le verdict d'un point. Tu ne le verras pas à l'œil, mais en soutenance, «${N}pourquoi > et pas ≥${N}? » a maintenant une réponse.`,
       verif: { commande: MOINS_DEUX, attendu: exacte(MOINS_DEUX_SORTIE) },
     },
     {
@@ -201,7 +201,7 @@ export const iterationEtEchappement: DocsPage = {
       placeholder: 'Mandelbrot en c = i, puis Julia de c = -1 en z₀ = i',
       sortie: CROISE_SORTIE,
       surligner: ['-1 +1i', '3 +0i'],
-      explication: `Le même nombre \`i\`, deux verdicts opposés${N}: borné quand il joue le rôle de \`c\` (cycle -1 + i, -i), parti quand il joue celui de z₀ avec c = -1 (z₁ = -2, z₂ = 3). Dire «${N}le point i est-il dans la fractale${N}?» n'a de sens qu'en précisant laquelle. Remarque aussi${N}: l'ensemble de Julia de c = i, étudié au point z₀ = 0, donne exactement la suite du Mandelbrot en c = i. La même suite, lue sous deux angles.`,
+      explication: `Le même nombre \`i\`, deux verdicts opposés${N}: borné quand il joue le rôle de \`c\` (cycle -1 + i, -i), parti quand il joue celui de z₀ avec c = -1 (z₁ = -2, z₂ = 3). Dire «${N}le point i est-il dans la fractale${N}? » n'a de sens qu'en précisant laquelle. Remarque aussi${N}: l'ensemble de Julia de c = i, étudié au point z₀ = 0, donne exactement la suite du Mandelbrot en c = i. La même suite, lue sous deux angles.`,
       verif: { commande: CROISE, attendu: exacte(CROISE_SORTIE) },
     },
 

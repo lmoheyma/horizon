@@ -113,14 +113,16 @@ export function CourbeNiveau({ points }: { points: Point[] }) {
   const aire = `${trace} L ${fin.x.toFixed(1)} ${H - MARGE} L ${premier.x.toFixed(1)} ${H - MARGE} Z`
 
   return (
-    <div className="flex flex-col gap-2 font-mono text-[11px] text-[#5C606D] tabular-nums">
+    <div className="flex flex-col gap-2 font-mono text-[11px] text-mist tabular-nums">
       <div className="flex items-stretch gap-3">
         <div className="flex w-10 shrink-0 flex-col justify-between py-0.5 text-right">
           <span>{niveau(haut)}</span>
           <span>{niveau(milieu)}</span>
           <span>{niveau(bas)}</span>
         </div>
-        <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label="Courbe du niveau" className="h-40 min-w-0 flex-1">
+        {/* Étiré sur toute la boîte (preserveAspectRatio="none") : les lignes restent face aux graduations à gauche.
+            Les traits ne s'étirent pas (non-scaling-stroke) ; le point final est un trait de longueur nulle à bout rond, qui reste rond. */}
+        <svg viewBox={`0 0 ${L} ${H}`} preserveAspectRatio="none" role="img" aria-label="Courbe du niveau" className="h-40 min-w-0 flex-1">
           <defs>
             <linearGradient id="courbe-niveau-aire" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#FF7A1A" stopOpacity="0.18" />
@@ -140,7 +142,8 @@ export function CourbeNiveau({ points }: { points: Point[] }) {
             vectorEffect="non-scaling-stroke"
             className="stroke-ember"
           />
-          <circle cx={fin.x} cy={fin.y} r="4" strokeWidth="2" className="fill-bone stroke-ember" />
+          <line x1={fin.x} y1={fin.y} x2={fin.x} y2={fin.y} strokeWidth="12" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="stroke-ember" />
+          <line x1={fin.x} y1={fin.y} x2={fin.x} y2={fin.y} strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="stroke-bone" />
         </svg>
       </div>
       <div className="flex justify-between pl-13">

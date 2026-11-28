@@ -157,6 +157,8 @@ export function AtelierPipes() {
         </div>
       </div>
 
+      {/* Le schema fait 640 px : en mobile il defile, on le dit. */}
+      <p className="mt-4 px-4 text-[12px] text-mist sm:hidden">Fais glisser le schéma pour voir le child →</p>
       <div className="overflow-x-auto px-4">
         <div className="relative mx-auto mb-1.5 mt-5 h-[330px] w-[640px]">
           <div className="absolute left-0 top-0 w-[220px] rounded-md border border-rule bg-night">

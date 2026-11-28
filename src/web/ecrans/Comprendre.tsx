@@ -10,6 +10,7 @@ import { type EtatConcept, lireEtats, marquer, progressionProjet } from '../docs
 import { Quiz } from '../docs/Quiz'
 import { SurCettePage } from '../docs/SurCettePage'
 import { Texte } from '../docs/Texte'
+import { useTitre } from '../titre'
 import { useSession } from '../useSession'
 
 type Chargement<T> = T | undefined | 'introuvable' | 'erreur'
@@ -131,12 +132,12 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
                   className={`flex items-center gap-2.5 rounded-[6px] px-2.5 py-2 transition-colors ${focus} ${actif ? 'bg-raised font-medium text-bone' : 'text-[#8A8E99] hover:bg-night hover:text-bone'}`}
                 >
                   <Pastille etat={etat(c)} courant={actif} />
-                  <span className="min-w-0 truncate">{c.titre}</span>
+                  <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                 </Link>
               ) : (
-                <span className="flex items-center gap-2.5 px-2.5 py-2 text-[#5C606D]">
+                <span className="flex items-center gap-2.5 px-2.5 py-2 text-mist">
                   <Pastille etat="rien" />
-                  <span className="min-w-0 truncate">{c.titre}</span>
+                  <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                   <span className="ml-auto shrink-0 font-mono text-[10px]">bientôt</span>
                 </span>
               )}
@@ -149,8 +150,8 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
           <ul className="flex flex-col gap-0.5">
             {projet.outils.map((o) => (
               <li key={o.url}>
-                <a href={o.url} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] text-[#5C606D] transition-colors hover:text-bone ${focus}`}>
-                  <span className="min-w-0 truncate">{o.titre}</span>
+                <a href={o.url} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] text-mist transition-colors hover:text-bone ${focus}`}>
+                  <span className="min-w-0 leading-snug text-pretty">{o.titre}</span>
                   <span className="shrink-0" aria-hidden="true">↗</span>
                 </a>
               </li>
@@ -254,6 +255,7 @@ export function ComprendreIndexEcran() {
                     <button
                       key={cat}
                       type="button"
+                      aria-pressed={filtre === cat}
                       onClick={() => setFiltre(cat)}
                       className={`cursor-pointer rounded-[4px] transition-colors ${focus} ${filtre === cat ? 'font-semibold text-bone' : 'text-mist hover:text-bone'}`}
                     >
@@ -290,10 +292,11 @@ export function ComprendreIndexEcran() {
                           : 'surface-v8 border-white/[0.06] bg-night hover:border-white/[0.14]'
                       }`}
                     >
-                      <IllustrationProjet projet={p.projet} />
+                      {/* Bornée à 42 % de la carte, le texte prend le reste : l'illustration ne passe plus sous le résumé. */}
+                      <IllustrationProjet projet={p.projet} classe="max-w-[42%] !h-auto" />
 
                       <div className="relative z-1 flex items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="flex items-center gap-1.5 text-[#5C606D]">
+                        <span className="flex items-center gap-1.5 text-mist">
                           {entame && <span aria-hidden="true" className="size-1.5 rounded-full bg-ember" />}
                           {meta ? meta.cercle : '42'}
                         </span>
@@ -303,7 +306,7 @@ export function ComprendreIndexEcran() {
                         </span>
                       </div>
 
-                      <div className="relative z-1 flex max-w-[235px] flex-col gap-1.5">
+                      <div className="relative z-1 flex max-w-[56%] flex-col gap-1.5">
                         <span className="font-titre text-[20px] leading-6 font-bold tracking-[-0.03em] text-bone transition-colors group-hover:text-white">
                           {p.titre}
                         </span>
@@ -330,6 +333,7 @@ export function ComprendreProjetEcran() {
   const { me } = useSession()
   const { projet = '' } = useParams()
   const [d, reessayer] = useDocs(() => projetOuNull(projet), [projet])
+  useTitre(typeof d === 'object' && d !== null ? d.titre : '')
   if (d === undefined) return <ChargementDocs />
   if (d === null) return <Nom d="preparation" projet={projet} reessayer={reessayer} />
   if (d === 'introuvable' || d === 'erreur') return <Etat d="erreur" reessayer={reessayer} />
@@ -381,6 +385,7 @@ export function ComprendrePageEcran() {
 
 function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
   const { me } = useSession()
+  useTitre(`${page.titre} · ${projet.titre}`)
   const [params, setParams] = useSearchParams()
   const cle = `${page.projet}/${page.slug}`
   const [etats, setEtats] = useState(() => lireEtats(me.login))
@@ -416,11 +421,24 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
   const sections = page.comprendre.flatMap((b) => (b.type === 'titre' ? [{ id: b.id, texte: b.texte }] : []))
   const total = page.verifie.length
   const [score, setScore] = useState(0)
+  // « Revoir la section » : l'ancre vit dans l'onglet Comprendre, masque tant qu'il n'est pas affiche.
+  // On attend donc le rendu de cet onglet pour defiler, puis on y place le focus (clavier, lecteur d'ecran).
+  const [aRevoir, setARevoir] = useState<string | null>(null)
+  useEffect(() => {
+    if (aRevoir === null || onglet !== 'comprendre') return
+    const cible = document.getElementById(aRevoir)
+    setARevoir(null)
+    if (!cible) return
+    const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    cible.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' })
+    if (!cible.hasAttribute('tabindex')) cible.setAttribute('tabindex', '-1')
+    cible.focus({ preventScroll: true })
+  }, [aRevoir, onglet])
   const prerequis = page.prerequis
   return (
     <Cadre projet={projet} slug={page.slug} etats={etats} droite={onglet === 'comprendre' ? <SurCettePage sections={sections} /> : <div className="hidden xl:block" />}>
       <article className="max-w-[740px]">
-        <p className="text-[12px] text-[#5C606D]">
+        <p className="text-[12px] text-mist">
           <Link to="/comprendre" className={`rounded-[4px] hover:text-bone ${focus}`}>Comprendre</Link> /{' '}
           <Link to={`/comprendre/${page.projet}`} className={`rounded-[4px] hover:text-bone ${focus}`}>{projet.titre}</Link> /{' '}
           <span className="text-mist">{page.titre}</span>
@@ -479,10 +497,8 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
                 setEtats(lireEtats(me.login))
               }}
               revoir={(id) => {
+                setARevoir(id)
                 choisirOnglet('comprendre')
-                const reduit = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-                // l'ancre est masquee tant que l'onglet Comprendre n'est pas affiche
-                setTimeout(() => document.getElementById(id)?.scrollIntoView?.({ behavior: reduit ? 'auto' : 'smooth' }))
               }}
             />
           </div>
@@ -510,7 +526,7 @@ function CartePage({ sens, lien, projet }: { sens: string; lien: LienPage | null
   const droite = sens === 'Suivant'
   const corps = (
     <span className={`flex flex-col gap-0.5 ${droite ? 'sm:items-end sm:text-right' : ''}`}>
-      <span className="text-[11px] text-[#5C606D]">{sens}</span>
+      <span className="text-[11px] text-mist">{sens}</span>
       <span className="text-[13px] font-medium text-bone">
         {droite ? `${lien.titre} →` : `← ${lien.titre}`}
       </span>

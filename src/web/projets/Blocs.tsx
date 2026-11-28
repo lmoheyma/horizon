@@ -48,7 +48,8 @@ export function Blocs({ valides, blocs, catalogue }: { valides: EtatBloc[]; bloc
             <div key={b.id} className="surface-v8 flex flex-col gap-3.5 rounded-[8px] border border-white/[0.06] bg-night p-5">
               <h3 className="flex items-center justify-between gap-2 font-display text-[17px] font-semibold tracking-[-0.02em] text-bone">
                 <span>{b.nom}</span>
-                {b.rempli && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-ember" />}
+                {/* Même code que la légende : bone si le bloc est déjà rempli par les projets validés, ember s'il l'est grâce au plan. */}
+                {b.rempli && <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${v.rempli ? 'bg-bone' : 'bg-ember'}`} />}
               </h3>
               <div className="flex flex-col gap-1.5">
                 <Jauge valide={v.xp} plan={b.xp} min={b.xpMin} />

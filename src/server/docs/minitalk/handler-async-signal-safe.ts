@@ -233,7 +233,7 @@ export const handlerAsyncSignalSafe: DocsPage = {
       texte: `Un \`printf\` (ou un \`ft_printf\` à tampon) dans ton handler peut passer tous tes tests et casser en soutenance, sur un message plus long ou une autre machine. Le résultat dépend de l'endroit exact où tombe le signal${N}: un essai qui marche ne prouve rien. Les programmes de ces pages appellent \`printf\` seulement dans \`main\`, jamais dans un handler.`,
     },
 
-    { type: 'titre', id: 'volatile', texte: 'volatile : le compilateur ne voit pas le handler' },
+    { type: 'titre', id: 'volatile', texte: 'volatile : le compilateur ne voit pas le handler' },
     {
       type: 'texte',
       texte: `Deuxième danger, celui-là côté compilateur. \`attente.c\` attend un signal dans une boucle vide, \`while (!g_recu) ;\`, et son handler met \`g_recu\` à 1. Il est compilé avec gcc en \`-O2\` deux fois${N}: avec \`g_recu\` déclarée \`int\`, puis \`volatile sig_atomic_t\`. Au banc, \`cc\` est gcc${N}; sur macOS, \`cc\` est clang, qui se comporte autrement (voir plus bas), et la commande \`timeout\` n'existe pas. Le shell attend \`pret\`, envoie SIGUSR1, puis laisse 5 s au programme pour finir${N}; passé ce délai, une garde le tue.`,
