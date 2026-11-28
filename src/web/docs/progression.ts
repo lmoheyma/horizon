@@ -1,20 +1,17 @@
 import type { DocsProjet, LienPage } from '../../partage/docs'
+import { ecrireBrut, lireBrut } from '../stockageLocal'
 
 export type EtatConcept = 'rien' | 'lu' | 'compris'
 
 type Stock = { lus: string[]; compris: string[] }
 
-// Stockage navigateur uniquement : localStorage peut lever (mode prive, donnees bloquees).
+// Stockage navigateur uniquement, par login.
 const clefStock = (login: string) => `horizon:docs:${login}`
 
 // null : lecture impossible (on n'ecrit pas par-dessus). JSON corrompu : stock vide.
 function lireStock(login: string): Stock | null {
-  let brut: string | null
-  try {
-    brut = localStorage.getItem(clefStock(login))
-  } catch {
-    return null
-  }
+  const brut = lireBrut(clefStock(login))
+  if (brut === undefined) return null
   try {
     const val = JSON.parse(brut ?? 'null')
     const chaines = (v: unknown): string[] =>
@@ -27,7 +24,8 @@ function lireStock(login: string): Stock | null {
 
 export function lireEtats(login: string): Record<string, EtatConcept> {
   const stock = lireStock(login) ?? { lus: [], compris: [] }
-  const etats: Record<string, EtatConcept> = {}
+  // Sans prototype : une cle comme « __proto__ » reste une cle ordinaire.
+  const etats: Record<string, EtatConcept> = Object.create(null)
   for (const cle of stock.lus) etats[cle] = 'lu'
   for (const cle of stock.compris) etats[cle] = 'compris'
   return etats
@@ -43,11 +41,7 @@ export function marquer(login: string, cle: string, etat: 'lu' | 'compris'): voi
   } else if (!stock.lus.includes(cle)) {
     stock.lus.push(cle)
   }
-  try {
-    localStorage.setItem(clefStock(login), JSON.stringify(stock))
-  } catch {
-    // stockage indisponible : la progression reste simplement non sauvegardee
-  }
+  ecrireBrut(clefStock(login), JSON.stringify(stock))
 }
 
 // « Vue d'ensemble » ne peut jamais etre comprise : hors du compte et de la reprise.

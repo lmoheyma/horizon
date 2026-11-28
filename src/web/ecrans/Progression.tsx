@@ -7,8 +7,8 @@ import { CourbeNiveau } from '../composants/CourbeNiveau'
 import { useEcran } from '../useEcran'
 import { useSession } from '../useSession'
 import { Incident } from './Incident'
+import { milliers, niveau } from '../format'
 
-const milliers = new Intl.NumberFormat('fr-FR')
 const heures = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' })
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember'
@@ -50,7 +50,7 @@ function Corps({ d }: { d: Donnees }) {
         <dl className="surface-v8 grid grid-cols-2 overflow-hidden rounded-[10px] border border-white/[0.07] bg-night md:grid-cols-4">
           <Stat
             legende="Level"
-            valeur={d.sansCursus ? '—' : d.niveau.toFixed(2)}
+            valeur={d.sansCursus ? '—' : niveau(d.niveau)}
             detail={d.sansCursus ? 'hors cursus 42' : 'cursus 42'}
             classe="border-r border-b border-white/[0.06] md:border-b-0"
           />

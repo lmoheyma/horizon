@@ -45,7 +45,7 @@ test('useRelecture : un tour sauté tant que la relecture est en vol, et onglet 
   unmount()
 })
 
-test('Avatar : sans URL ou image en erreur, l’initiale ; cdn.intra.42.fr passe par /api/avatar', () => {
+test('Avatar : sans URL, hors CDN ou image en erreur, l’initiale ; cdn.intra.42.fr passe par /api/avatar', () => {
   const sans = render(<Avatar url={null} login="lmoheyma" />)
   expect(screen.getByText('l')).toBeTruthy()
   sans.unmount()
@@ -53,10 +53,12 @@ test('Avatar : sans URL ou image en erreur, l’initiale ; cdn.intra.42.fr passe
   expect(cdn.container.querySelector('img')!.getAttribute('src')).toBe(
     '/api/avatar?u=https%3A%2F%2Fcdn.intra.42.fr%2Fusers%2Fabc%2Fsmall_l.jpg',
   )
+  fireEvent.error(cdn.container.querySelector('img')!)
+  expect(cdn.container.querySelector('img')).toBeNull()
+  expect(screen.getByText('l')).toBeTruthy()
   cdn.unmount()
-  const { container } = render(<Avatar url="https://x/y.jpg" login="lmoheyma" />)
-  fireEvent.error(container.querySelector('img')!)
-  expect(container.querySelector('img')).toBeNull()
+  const ailleurs = render(<Avatar url="https://x/y.jpg" login="lmoheyma" />)
+  expect(ailleurs.container.querySelector('img')).toBeNull()
   expect(screen.getByText('l')).toBeTruthy()
 })
 

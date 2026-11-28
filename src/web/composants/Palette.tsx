@@ -54,7 +54,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
     }
   }, [])
 
-  const aller = (chemin: string, remplacer = false, state?: { nom: string }) => {
+  const aller = (chemin: string, remplacer = false, state?: { nom?: string; ajouter?: string }) => {
     fermer()
     navigate(chemin, { replace: remplacer, state })
   }
@@ -72,7 +72,7 @@ export function Palette({ fermer }: { fermer: () => void }) {
       nom: l.nom,
       action: 'ajouter à mon plan',
       // Deja sur /projets : on remplace l'entree plutot que d'en empiler une.
-      choisir: () => aller(`/projets?ajouter=${encodeURIComponent(l.slug)}`, location.pathname === '/projets'),
+      choisir: () => aller('/projets', location.pathname === '/projets', { ajouter: l.slug }),
     })),
     // Les projets de Comprendre toujours, leurs concepts seulement quand on tape : sinon la liste deborde.
     ...docs.flatMap((d) => [

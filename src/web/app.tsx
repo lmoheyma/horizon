@@ -15,10 +15,12 @@ import { SessionProvider } from './session'
 import { OuvrirPalette } from './usePalette'
 
 // /docs/:projet(/:slug) devient /comprendre/:projet(/:slug), en gardant les segments, la query et l’ancre.
+// useParams decode les segments : on les reencode, sinon « %3F » ou « ..%2F » changeraient la destination.
 function VersComprendre() {
   const { projet, slug } = useParams()
   const { search, hash } = useLocation()
-  return <Navigate to={['/comprendre', projet, slug].filter(Boolean).join('/') + search + hash} replace />
+  const segments = [projet, slug].filter((x) => x !== undefined && x !== '').map((x) => encodeURIComponent(x!))
+  return <Navigate to={['/comprendre', ...segments].join('/') + search + hash} replace />
 }
 
 export function Itineraire() {

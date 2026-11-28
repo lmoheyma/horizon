@@ -1,8 +1,8 @@
 import type { Projets } from '../../partage/ecrans'
 import type { EtatBloc } from '../../partage/rncp/evaluer'
 import { nomProjet } from './Chemin'
+import { milliers } from '../format'
 
-const milliers = new Intl.NumberFormat('fr-FR')
 
 // Jauge en SVG (CSP : pas d'attribut style). Validé en bone, plan en ember, sur le total min.
 export function Jauge({ valide, plan, min }: { valide: number; plan: number; min: number }) {

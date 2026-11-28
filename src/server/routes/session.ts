@@ -11,7 +11,7 @@ export const COOKIE_OAUTH = 'horizon_oauth'
 
 export const OPTIONS_COOKIE = { httpOnly: true, secure: true, sameSite: 'Lax', path: '/' } as const
 
-const maintenant = (c: Context<Env>) => (c.var.deps.now ?? (() => Date.now() / 1000))()
+const maintenant = (c: Context<Env>) => c.var.deps.now()
 
 /**
  * Decodage brut, SANS controle de fraicheur : un cookie expire depuis un an decode aussi

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import type { Projets } from '../../partage/ecrans'
 import type { Plan } from '../../partage/rncp/types'
 import { evaluer } from '../../partage/rncp/evaluer'
@@ -7,7 +7,8 @@ import { OPTIONS, type OptionId } from '../../partage/rncp/regles'
 import { FileDeProjets } from '../composants/FileDeProjets'
 import { AutresOptions } from './AutresOptions'
 import { Blocs, Jauge } from './Blocs'
-import { ChoixObjectif, ecart, niveau } from './ChoixObjectif'
+import { ChoixObjectif, ecart } from './ChoixObjectif'
+import { niveau } from '../format'
 import { Chemin } from './Chemin'
 import { Coche, Conditions } from './Conditions'
 import { Simulateur } from './Simulateur'
@@ -22,8 +23,9 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
     setPlan(suivant)
   }
   const mettreDansLePlan = (slugs: string[]) => changer({ ...Object.fromEntries(slugs.map((s) => [s, 100 as const])), ...plan })
-  // Entree de la palette : ?ajouter=<slug> met le projet au plan (s'il est au catalogue et pas valide), puis s'efface.
-  // Relu a chaque changement du parametre : la palette peut y renvoyer alors que l'ecran est deja monte.
+  // Entree de la palette : l'etat de navigation { ajouter: <slug> } met le projet au plan (s'il est au
+  // catalogue et pas valide), puis s'efface. Un etat, pas une query : un lien d'un autre site ne peut pas le poser.
+  // Relu a chaque changement de cet etat : la palette peut y renvoyer alors que l'ecran est deja monte.
   const [params, setParams] = useSearchParams()
   const simulateur = params.get('vue') === 'simulateur'
   const ouvrirSimulateur = () =>
@@ -43,18 +45,13 @@ export function Objectif({ login, rncp, file }: { login: string; rncp: Projets['
       },
       { replace: true },
     )
-  const ajouter = params.get('ajouter')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const ajouter: unknown = (location.state as { ajouter?: unknown } | null)?.ajouter
   useEffect(() => {
-    if (ajouter === null) return
+    if (typeof ajouter !== 'string') return
     if (rncp.catalogue.some((p) => p.slug === ajouter) && rncp.etudiant.valides[ajouter] === undefined) mettreDansLePlan([ajouter])
-    setParams(
-      (p) => {
-        const suivant = new URLSearchParams(p)
-        suivant.delete('ajouter')
-        return suivant
-      },
-      { replace: true },
-    )
+    navigate(location.pathname + location.search + location.hash, { replace: true, state: null })
   }, [ajouter])
   const choisir = (o: OptionId) => {
     ecrireObjectif(login, o)

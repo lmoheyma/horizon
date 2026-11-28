@@ -2,8 +2,7 @@ import { OPTIONS, type OptionId } from '../../partage/rncp/regles'
 import { evaluer } from '../../partage/rncp/evaluer'
 import type { Projets } from '../../partage/ecrans'
 import type { Plan } from '../../partage/rncp/types'
-
-export const niveau = (n: number) => n.toFixed(2)
+import { niveau } from '../format'
 
 // Ecart d'un titre pour un plan (vide par defaut), en une phrase.
 export function ecart(id: OptionId, r: Projets['rncp'], plan: Plan = {}): string {

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { IllustrationProjet } from '../docs/IllustrationsProjets'
+import { milliers, niveau } from '../format'
 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember'
-const milliers = new Intl.NumberFormat('fr-FR')
 
 const PREUVES = [
   { chiffre: 'Ateliers', label: 'interactifs par projet', detail: 'concepts visuels, zéro corrigé' },
@@ -711,14 +711,14 @@ function ChapitreRncp() {
             <div className="flex flex-col gap-1">
               <span className="font-mono text-[11px] text-mist uppercase">Projection · RNCP 7 Systèmes &amp; réseaux</span>
               <p className="font-titre text-[34px] leading-none font-extrabold tracking-[-0.04em] text-bone tabular-nums sm:text-[40px]">
-                {niveauBase.toFixed(2)}
+                {niveau(niveauBase)}
                 {' → '}
-                <span className={niveauSimule > niveauBase ? 'text-ember' : 'text-bone'}>{niveauSimule.toFixed(2)}</span>
+                <span className={niveauSimule > niveauBase ? 'text-ember' : 'text-bone'}>{niveau(niveauSimule)}</span>
               </p>
             </div>
             <div className="flex flex-col items-end gap-1">
               <span className={`font-mono text-[12px] ${atteint ? 'text-ember' : 'text-mist'}`}>
-                {atteint ? 'Seuil level 21 atteint' : `Encore ${(21 - niveauSimule).toFixed(2)} de level`}
+                {atteint ? 'Seuil level 21 atteint' : `Encore ${niveau(21 - niveauSimule)} de level`}
               </span>
               <span className="font-mono text-[11.5px] text-[#5C606D] tabular-nums">+{milliers.format(xpPlan)}&nbsp;XP simulés</span>
             </div>

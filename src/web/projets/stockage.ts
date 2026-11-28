@@ -1,28 +1,10 @@
 import { OPTIONS, type OptionId } from '../../partage/rncp/regles'
 import type { Plan } from '../../partage/rncp/types'
+import { ecrireBrut, lireBrut } from '../stockageLocal'
 
-// Stockage navigateur uniquement : localStorage peut lever (mode prive, donnees bloquees).
+// Stockage navigateur uniquement, par login.
 const clefObjectif = (login: string) => `horizon:objectif:${login}`
 const clefPlan = (login: string) => `horizon:plan:${login}`
-
-// undefined : lecture impossible. null : rien d'enregistre.
-function lireBrut(clef: string): string | null | undefined {
-  try {
-    return localStorage.getItem(clef)
-  } catch {
-    return undefined
-  }
-}
-
-// Une ecriture ne passe que si la lecture marche : sinon on pourrait ecraser des donnees illisibles.
-function ecrireBrut(clef: string, valeur: string): void {
-  if (lireBrut(clef) === undefined) return
-  try {
-    localStorage.setItem(clef, valeur)
-  } catch {
-    // stockage indisponible : le choix reste simplement non sauvegarde
-  }
-}
 
 export function lireObjectif(login: string): OptionId | null {
   const brut = lireBrut(clefObjectif(login))
@@ -42,7 +24,8 @@ export function lirePlan(login: string): Plan {
   } catch {
     return {}
   }
-  const plan: Plan = {}
+  // Sans prototype : un slug comme « __proto__ » reste une cle ordinaire.
+  const plan: Plan = Object.create(null)
   if (typeof val !== 'object' || val === null || Array.isArray(val)) return plan
   for (const [slug, note] of Object.entries(val)) {
     if (slug !== '' && (note === 80 || note === 100 || note === 125)) plan[slug] = note

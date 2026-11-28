@@ -84,7 +84,7 @@ oauth.get('/auth/callback', async (c) => {
     throw e
   }
 
-  const now = (c.var.deps.now ?? (() => Date.now() / 1000))()
+  const now = c.var.deps.now()
   const session: SessionData = {
     accessToken: access,
     refreshToken: typeof jeton.refresh_token === 'string' && jeton.refresh_token ? jeton.refresh_token : null,

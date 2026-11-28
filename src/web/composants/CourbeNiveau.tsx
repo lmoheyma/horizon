@@ -1,6 +1,7 @@
 // Niveau apres chaque validation : points du serveur, lisses en spline cubique monotone (Fritsch-Carlson)
 // pour une courbe fluide qui ne redescend jamais entre deux validations. Zero attribut style (CSP stricte).
 import type { Progression } from '../../partage/ecrans'
+import { niveau } from '../format'
 
 type Point = Progression['courbe'][number]
 type XY = { x: number; y: number }
@@ -115,9 +116,9 @@ export function CourbeNiveau({ points }: { points: Point[] }) {
     <div className="flex flex-col gap-2 font-mono text-[11px] text-[#5C606D] tabular-nums">
       <div className="flex items-stretch gap-3">
         <div className="flex w-10 shrink-0 flex-col justify-between py-0.5 text-right">
-          <span>{haut.toFixed(2)}</span>
-          <span>{milieu.toFixed(2)}</span>
-          <span>{bas.toFixed(2)}</span>
+          <span>{niveau(haut)}</span>
+          <span>{niveau(milieu)}</span>
+          <span>{niveau(bas)}</span>
         </div>
         <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label="Courbe du niveau" className="h-40 min-w-0 flex-1">
           <defs>

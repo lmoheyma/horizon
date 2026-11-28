@@ -6,12 +6,12 @@ import { OPTIONS, PISCINES, PREDECESSEURS, SUITE, type OptionRncp } from '../../
 import type { Plan } from '../../partage/rncp/types'
 import { normaliser } from '../composants/Palette'
 import { nomProjet } from './Chemin'
-import { ecart, niveau } from './ChoixObjectif'
+import { ecart } from './ChoixObjectif'
 import { Jauge } from './Blocs'
 import { Coche, Conditions } from './Conditions'
+import { milliers, niveau } from '../format'
 
 const NOTES = [80, 100, 125] as const
-const milliers = new Intl.NumberFormat('fr-FR')
 const liste = new Intl.ListFormat('fr', { type: 'conjunction' })
 const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember'
