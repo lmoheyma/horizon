@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { Api42 } from '../../src/server/api42/client.js'
+import { Api42, gabarit } from '../../src/server/api42/client.js'
 import {
   QuotaExhausted,
   TokenExpired,
@@ -414,4 +415,17 @@ test('avatar : 16 relais en vol, les suivants attendent leur tour, une file plei
   liberer()
   expect((await Promise.all(lances)).every((r) => r !== null)).toBe(true)
   expect(appels).toHaveLength(16 + 256)
+})
+
+// Chaque chemin d'Api42 qui porte un identifiant (visiteur, campus, projet) doit etre masque dans
+// les journaux : un nouvel endpoint oublie dans gabarit fait echouer ce test.
+test('gabarit masque l identifiant de chaque chemin construit par Api42', () => {
+  const source = readFileSync(new URL('../../src/server/api42/client.ts', import.meta.url), 'utf8')
+  const chemins = [...source.matchAll(/`(\/v2\/[^`\s]*\$\{[^`\s]*)`/g)].map((m) => m[1]!)
+  expect(chemins.length).toBeGreaterThanOrEqual(4)
+  for (const c of chemins) {
+    // L'id du cursus 42 est public et constant : il reste en clair.
+    const rempli = c.replace('${CURSUS_42}', '21').replace(/\$\{[^}]+\}/g, '987654')
+    expect(gabarit(rempli), c).not.toContain('987654')
+  }
 })
