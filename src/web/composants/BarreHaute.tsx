@@ -12,6 +12,9 @@ export const sections = [
   { chemin: '/cluster', nom: 'Cluster' },
 ]
 
+// 42ranking, le classement : site frere, ouvert dans un nouvel onglet.
+export const CLASSEMENT = 'https://42ranking.fr/'
+
 export function BarreHaute() {
   const { me } = useSession()
   const ouvrirPalette = useOuvrirPalette()
@@ -34,6 +37,10 @@ export function BarreHaute() {
             {s.nom}
           </NavLink>
         ))}
+        <span aria-hidden="true" className="h-3.5 w-px shrink-0 bg-white/[0.1]" />
+        <a href={CLASSEMENT} target="_blank" rel="noopener" className={`rounded-[4px] py-1 whitespace-nowrap text-mist transition-colors hover:text-bone ${focus}`}>
+          Classement&nbsp;↗<span className="sr-only"> (nouvel onglet)</span>
+        </a>
       </nav>
       <button
         type="button"

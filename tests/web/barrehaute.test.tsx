@@ -22,7 +22,7 @@ test('BarreHaute : un bouton Déconnexion poste sur /logout, l’initiale vient 
   expect(screen.getByText('j')).toBeTruthy()
 })
 
-test('BarreHaute et Onglets : exactement Accueil, Comprendre, Objectif RNCP, Progression, Cluster', () => {
+test('BarreHaute et Onglets : les cinq sections ; la barre ajoute « Classement ↗ » vers 42ranking, pas les onglets mobiles', () => {
   const me = { login: 'jdupont', imageUrl: null, level: null, blackhole: null, luIlYA: 0 }
   const { container } = render(
     <SessionProvider valeur={{ me, recharger: () => {} }}>
@@ -32,9 +32,15 @@ test('BarreHaute et Onglets : exactement Accueil, Comprendre, Objectif RNCP, Pro
       </MemoryRouter>
     </SessionProvider>,
   )
-  for (const nav of container.querySelectorAll('nav')) {
-    const noms = [...nav.querySelectorAll('a')].map((a) => a.textContent)
-    expect(noms).toEqual(['Accueil', 'Comprendre', 'Objectif RNCP', 'Progression', 'Cluster'])
-  }
-  expect(screen.queryByText(/Agenda|Docs|Classement/)).toBeNull()
+  const [barre, onglets] = [...container.querySelectorAll('nav')].map((nav) => [...nav.querySelectorAll('a')])
+  const cinq = ['Accueil', 'Comprendre', 'Objectif RNCP', 'Progression', 'Cluster']
+  expect(onglets!.map((a) => a.textContent)).toEqual(cinq)
+  expect(barre!.slice(0, 5).map((a) => a.textContent)).toEqual(cinq)
+  const classement = barre![5]!
+  expect(barre).toHaveLength(6)
+  expect(classement.textContent).toBe('Classement\u00A0↗ (nouvel onglet)')
+  expect(classement.getAttribute('href')).toBe('https://42ranking.fr/')
+  expect(classement.getAttribute('target')).toBe('_blank')
+  expect(classement.getAttribute('rel')).toBe('noopener')
+  expect(screen.queryByText(/Agenda|Docs/)).toBeNull()
 })
