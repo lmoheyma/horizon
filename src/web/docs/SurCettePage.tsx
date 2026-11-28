@@ -24,7 +24,7 @@ export function SurCettePage({ sections }: { sections: { id: string; texte: stri
   if (!sections.length) return <div className="hidden xl:block" />
   return (
     <nav aria-label="Sur cette page" className="sticky top-0 hidden max-h-screen self-start overflow-auto overscroll-contain py-10 pr-6 xl:block">
-      <p className="pb-3 text-[11px] font-medium text-[#5C606D]">Sur cette page</p>
+      <p className="pb-3 text-[11px] font-medium text-mist">Sur cette page</p>
       <ul className="flex flex-col gap-2 text-[12px]">
         {sections.map((s) => (
           <li key={s.id}>

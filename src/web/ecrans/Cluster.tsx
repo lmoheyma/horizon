@@ -267,7 +267,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
                     }`}
                   >
                     <span>{z.libelle}</span>
-                    <span className={`font-mono text-[11px] tabular-nums ${actif ? 'text-ember' : 'text-[#5C606D]'}`}>{z.compte}</span>
+                    <span className={`font-mono text-[11px] tabular-nums ${actif ? 'text-ember' : 'text-mist'}`}>{z.compte}</span>
                   </button>
                 )
               })}
@@ -281,7 +281,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
               onChange={(e) => setRecherche(e.target.value)}
               aria-label="Chercher un login ou un poste"
               placeholder="Chercher un login ou un poste (f2r4)…"
-              className="h-9 w-full rounded-[6px] border border-white/[0.08] bg-night px-3 text-[13px] text-bone outline-none transition-colors placeholder:text-[#5C606D] focus-visible:border-white/[0.22] focus-visible:bg-raised md:mb-2 md:w-72"
+              className="h-9 w-full rounded-[6px] border border-white/[0.08] bg-night px-3 text-[13px] text-bone outline-none transition-colors placeholder:text-mist focus-visible:border-white/[0.22] focus-visible:bg-raised md:mb-2 md:w-72"
             />
           </div>
 
@@ -315,7 +315,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
                               {projetActif.nom} · {pair.etat === 'en_cours' ? 'en cours' : pair.note !== null ? `validé ${pair.note}` : 'validé'}
                             </span>
                           ) : (
-                            <span className="font-mono text-[11px] text-[#5C606D] tabular-nums">en ligne · {dureeEnLigne(p.debut)}</span>
+                            <span className="font-mono text-[11px] text-mist tabular-nums">en ligne · {dureeEnLigne(p.debut)}</span>
                           )}
                         </div>
                       </div>
@@ -327,7 +327,7 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
             </ul>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[12px] text-[#5C606D]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[12px] text-mist">
             <span>
               {visibles.length} étudiant{visibles.length > 1 ? 's' : ''} affiché{visibles.length > 1 ? 's' : ''}
               {q === '' && zoneActive !== 'tous' ? ` dans ${zoneActive}` : ''} · triés par rangée et poste

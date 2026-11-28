@@ -460,7 +460,7 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
                 <span className="hidden text-mist md:inline">Cluster</span>
               </div>
 
-              <div className="ml-auto hidden h-7 w-48 items-center justify-between rounded-[6px] border border-white/[0.07] bg-night px-2.5 text-[11px] text-[#5C606D] lg:flex">
+              <div className="ml-auto hidden h-7 w-48 items-center justify-between rounded-[6px] border border-white/[0.07] bg-night px-2.5 text-[11px] text-mist lg:flex">
                 <span>Rechercher…</span>
                 <span className="font-mono text-[10px] text-mist">⌘&nbsp;K</span>
               </div>

@@ -134,7 +134,7 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
                   <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                 </Link>
               ) : (
-                <span className="flex items-center gap-2.5 px-2.5 py-2 text-[#5C606D]">
+                <span className="flex items-center gap-2.5 px-2.5 py-2 text-mist">
                   <Pastille etat="rien" />
                   <span className="min-w-0 leading-snug text-pretty">{c.titre}</span>
                   <span className="ml-auto shrink-0 font-mono text-[10px]">bientôt</span>
@@ -149,7 +149,7 @@ function NavComprendre({ projet, slug, etats }: { projet: DocsProjet; slug?: str
           <ul className="flex flex-col gap-0.5">
             {projet.outils.map((o) => (
               <li key={o.url}>
-                <a href={o.url} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] text-[#5C606D] transition-colors hover:text-bone ${focus}`}>
+                <a href={o.url} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-between gap-2 rounded-[6px] px-2.5 py-1.5 text-[12px] text-mist transition-colors hover:text-bone ${focus}`}>
                   <span className="min-w-0 leading-snug text-pretty">{o.titre}</span>
                   <span className="shrink-0" aria-hidden="true">↗</span>
                 </a>
@@ -294,7 +294,7 @@ export function ComprendreIndexEcran() {
                       <IllustrationProjet projet={p.projet} />
 
                       <div className="relative z-1 flex items-center justify-between gap-2 font-mono text-[11px]">
-                        <span className="flex items-center gap-1.5 text-[#5C606D]">
+                        <span className="flex items-center gap-1.5 text-mist">
                           {entame && <span aria-hidden="true" className="size-1.5 rounded-full bg-ember" />}
                           {meta ? meta.cercle : '42'}
                         </span>
@@ -434,7 +434,7 @@ function Page({ projet, page }: { projet: DocsProjet; page: DocsPage }) {
   return (
     <Cadre projet={projet} slug={page.slug} etats={etats} droite={onglet === 'comprendre' ? <SurCettePage sections={sections} /> : <div className="hidden xl:block" />}>
       <article className="max-w-[740px]">
-        <p className="text-[12px] text-[#5C606D]">
+        <p className="text-[12px] text-mist">
           <Link to="/comprendre" className={`rounded-[4px] hover:text-bone ${focus}`}>Comprendre</Link> /{' '}
           <Link to={`/comprendre/${page.projet}`} className={`rounded-[4px] hover:text-bone ${focus}`}>{projet.titre}</Link> /{' '}
           <span className="text-mist">{page.titre}</span>
@@ -522,7 +522,7 @@ function CartePage({ sens, lien, projet }: { sens: string; lien: LienPage | null
   const droite = sens === 'Suivant'
   const corps = (
     <span className={`flex flex-col gap-0.5 ${droite ? 'sm:items-end sm:text-right' : ''}`}>
-      <span className="text-[11px] text-[#5C606D]">{sens}</span>
+      <span className="text-[11px] text-mist">{sens}</span>
       <span className="text-[13px] font-medium text-bone">
         {droite ? `${lien.titre} →` : `← ${lien.titre}`}
       </span>

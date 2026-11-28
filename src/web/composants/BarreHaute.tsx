@@ -45,7 +45,7 @@ export function BarreHaute() {
           <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
           <path d="M10.5 10.5 L14 14" stroke="currentColor" strokeWidth="1.5" />
         </svg>
-        <span className="hidden text-[#5C606D] lg:inline">Rechercher…</span>
+        <span className="hidden text-mist lg:inline">Rechercher…</span>
         <kbd className="hidden font-mono text-[11px] text-mist lg:inline">⌘&nbsp;K</kbd>
       </button>
       <form method="post" action="/logout" className="shrink-0">

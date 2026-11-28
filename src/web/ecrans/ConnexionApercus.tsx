@@ -101,7 +101,7 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
                 {p.chiffre}
               </span>
               <span className="mt-1 text-[13px] font-medium text-bone/90">{p.label}</span>
-              <span className="font-mono text-[11px] text-[#8A8E99]">{p.detail}</span>
+              <span className="font-mono text-[11px] text-mist">{p.detail}</span>
             </div>
           ))}
         </div>
@@ -204,13 +204,13 @@ export function SectionFonctionnalites({ lienConnexion }: { lienConnexion: strin
                   →
                 </span>
               </a>
-              <span className="font-mono text-[11.5px] text-[#8A8E99]">Accès en lecture seule · sans création de compte</span>
+              <span className="font-mono text-[11.5px] text-mist">Accès en lecture seule · sans création de compte</span>
             </div>
           </div>
         </div>
 
         <footer className="border-t border-white/[0.06]">
-          <div className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[12px] text-[#8A8E99] md:px-10">
+          <div className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[12px] text-mist md:px-10">
             <span translate="no" className="font-titre text-[14px] font-extrabold tracking-[-0.04em] text-bone lowercase">
               horizon<span className="text-ember">.</span>
             </span>
@@ -279,7 +279,7 @@ function ChapitreAteliers() {
                         {a.nom}
                       </span>
                     </span>
-                    <span className="font-mono text-[11px] text-[#8A8E99]">{a.cercle}</span>
+                    <span className="font-mono text-[11px] text-mist">{a.cercle}</span>
                   </span>
                   {actif && <span className="pl-4 text-[13px] leading-[20px] text-mist">{a.resume}</span>}
                 </button>
@@ -573,7 +573,7 @@ function ChapitreCluster() {
           </div>
 
           <div className="flex flex-col gap-2 rounded-[8px] border border-white/[0.06] bg-ink p-4">
-            <div className="flex items-center justify-between font-mono text-[10.5px] text-[#8A8E99]">
+            <div className="flex items-center justify-between font-mono text-[10.5px] text-mist">
               <span>PLAN SIMPLIFIÉ · CLUSTER {zone.toUpperCase()}</span>
               <span className="flex items-center gap-3">
                 <span className="flex items-center gap-1.5 text-ember">
@@ -760,7 +760,7 @@ function ChapitreRncp() {
               <span className={`font-mono text-[12px] ${atteint ? 'text-ember' : 'text-mist'}`}>
                 {atteint ? 'Seuil level 21 atteint' : `Encore ${niveau(21 - niveauSimule)} de level`}
               </span>
-              <span className="font-mono text-[11.5px] text-[#8A8E99] tabular-nums">+{milliers.format(xpPlan)}&nbsp;XP simulés</span>
+              <span className="font-mono text-[11.5px] text-mist tabular-nums">+{milliers.format(xpPlan)}&nbsp;XP simulés</span>
             </div>
           </div>
 
@@ -785,7 +785,7 @@ function ChapitreRncp() {
                     />
                     <span className="flex min-w-0 flex-col">
                       <span className={`truncate text-[14px] font-medium ${actif ? 'text-bone' : 'text-mist'}`}>{p.nom}</span>
-                      <span className="font-mono text-[11px] text-[#8A8E99]">
+                      <span className="font-mono text-[11px] text-mist">
                         {p.bloc} · {p.jours}&nbsp;j
                       </span>
                     </span>
@@ -811,7 +811,7 @@ function ChapitreRncp() {
                       ))}
                     </div>
                   ) : (
-                    <span className="font-mono text-[12px] text-[#8A8E99] tabular-nums">+{milliers.format(p.xp)}&nbsp;XP</span>
+                    <span className="font-mono text-[12px] text-mist tabular-nums">+{milliers.format(p.xp)}&nbsp;XP</span>
                   )}
                 </li>
               )
@@ -858,7 +858,7 @@ function ChapitreProgressionEtPalette() {
                 <span className="font-titre text-[28px] font-extrabold tracking-[-0.04em] text-bone tabular-nums">17.42</span>
                 <span className="font-mono text-[12px] text-mist tabular-nums">112,5&nbsp;h · 5&nbsp;sem.</span>
               </div>
-              <span className="font-mono text-[11px] text-[#8A8E99]">minishell validé à 125</span>
+              <span className="font-mono text-[11px] text-mist">minishell validé à 125</span>
             </div>
 
             <svg viewBox="0 0 540 112" aria-hidden="true" className="h-28 w-full">
@@ -937,9 +937,9 @@ function ChapitreProgressionEtPalette() {
                 onChange={(e) => setRequete(e.target.value)}
                 aria-label="Tester la palette de commandes"
                 placeholder="Essaie « pipe », « cluster », « rncp »…"
-                className="h-full w-full bg-transparent text-[13px] text-bone outline-none placeholder:text-[#8A8E99]"
+                className="h-full w-full bg-transparent text-[13px] text-bone outline-none placeholder:text-mist"
               />
-              <span aria-hidden="true" className="shrink-0 font-mono text-[10.5px] text-[#8A8E99]">
+              <span aria-hidden="true" className="shrink-0 font-mono text-[10.5px] text-mist">
                 esc
               </span>
             </div>
@@ -958,12 +958,12 @@ function ChapitreProgressionEtPalette() {
                       <span aria-hidden="true" className={`size-1.5 shrink-0 rounded-full ${idx === 0 ? 'bg-ember' : 'bg-transparent'}`} />
                       <span className="truncate font-medium">{r.titre}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-[10.5px] text-[#8A8E99]">{r.meta}</span>
+                    <span className="shrink-0 font-mono text-[10.5px] text-mist">{r.meta}</span>
                   </li>
                 ))
               )}
             </ul>
-            <div aria-hidden="true" className="flex items-center justify-between border-t border-white/[0.05] px-3.5 py-2 font-mono text-[10.5px] text-[#8A8E99]">
+            <div aria-hidden="true" className="flex items-center justify-between border-t border-white/[0.05] px-3.5 py-2 font-mono text-[10.5px] text-mist">
               <span>↑↓ naviguer · ↵ ouvrir</span>
               <span>⌘K</span>
             </div>

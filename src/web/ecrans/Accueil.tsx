@@ -51,7 +51,7 @@ function Corps({ d }: { d: Donnees }) {
 
         {autres.length > 0 && (
           <section className="flex flex-col gap-2 pt-2">
-            <h2 className="pb-1 text-[12px] font-medium text-[#5C606D]">Aussi en cours</h2>
+            <h2 className="pb-1 text-[12px] font-medium text-mist">Aussi en cours</h2>
             <div className="flex flex-col border-b border-white/[0.06]">
               {autres.map((p) => (
                 <Autre key={p.projetId} p={p} />
@@ -201,7 +201,7 @@ function Autre({ p }: { p: ProjetAccueil }) {
       )}
       <div className="flex shrink-0 items-center gap-6">
         <p className="text-[13px] text-mist">{p.examen ? 'Examen' : p.detail}</p>
-        {!p.examen && p.xp > 0 && <span className="hidden font-mono text-[12px] text-[#5C606D] tabular-nums sm:inline">{milliers.format(p.xp)}&nbsp;XP</span>}
+        {!p.examen && p.xp > 0 && <span className="hidden font-mono text-[12px] text-mist tabular-nums sm:inline">{milliers.format(p.xp)}&nbsp;XP</span>}
       </div>
     </div>
   )
