@@ -58,7 +58,6 @@ function Corps({ d }: { d: Donnees }) {
           )}
         </div>
 
-        {/* Rail 4 indicateurs separes par filets */}
         <dl className="surface-v8 grid grid-cols-2 overflow-hidden rounded-[10px] border border-white/[0.07] bg-night md:grid-cols-4">
           <Stat
             legende="Level"
@@ -88,7 +87,6 @@ function Corps({ d }: { d: Donnees }) {
 
         {d.sansCursus && <p className="text-[13.5px] text-mist">Pas de cursus 42 sur ce compte.</p>}
 
-        {/* Courbe d'evolution du level */}
         <section className="surface-v8 flex flex-col gap-5 rounded-[10px] border border-white/[0.07] bg-night p-5 md:p-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[11px] font-medium tracking-[0.12em] text-mist uppercase">Évolution du level</h2>
@@ -101,7 +99,6 @@ function Corps({ d }: { d: Donnees }) {
           <CourbeNiveau points={d.courbe} />
         </section>
 
-        {/* Bas : Validations recentes + Presence au cluster */}
         <div className="grid gap-4 lg:grid-cols-12">
           <section className="surface-v8 flex flex-col justify-between gap-4 rounded-[10px] border border-white/[0.07] bg-night p-5 md:p-6 lg:col-span-7">
             <div className="flex items-baseline justify-between gap-3">

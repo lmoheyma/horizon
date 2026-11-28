@@ -1,4 +1,3 @@
-// Client de l'API du serveur Horizon (meme origine, cookie de session).
 import type { DocsPage, DocsProjet, ProjetListe } from '../partage/docs'
 import type { Accueil, Cluster, Me, PairsProjet, Progression, Projets } from '../partage/ecrans'
 

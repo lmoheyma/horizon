@@ -317,7 +317,6 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
   return (
     <main ref={racineRef} id="contenu-principal" className="flex flex-col bg-ink">
       <div className="relative flex min-h-dvh flex-col overflow-hidden bg-[#F7F6F2] text-[#0B0C10]">
-        {/* Couche 0 : Mur typographique cinetique en mouvement (textes 42) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 flex flex-col justify-between overflow-hidden pt-16 pb-6"
@@ -335,10 +334,8 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
           ))}
         </div>
 
-        {/* Couche 1 : Voile radial doux pour isoler la pile centrale */}
         <div aria-hidden="true" className="connexion-voile pointer-events-none absolute inset-x-0 top-0 z-1 h-[580px]" />
 
-        {/* Couche 2 : Contenu principal */}
         <header
           data-anim="barre"
           className="relative z-2 mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pt-6 sm:px-10 lg:px-14"
@@ -424,7 +421,6 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
           </div>
         </section>
 
-        {/* Apercu de l'application (cockpit v8 Clean Premium) qui remonte du bas */}
         <section
           aria-hidden="true"
           className="relative z-2 mx-auto flex min-h-0 w-full max-w-[1320px] flex-1 flex-col justify-end px-4 sm:px-10 lg:px-[110px]"
@@ -433,7 +429,6 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
             data-anim="fenetre"
             className="connexion-ombre-fenetre flex max-h-full w-full flex-col overflow-hidden rounded-t-[12px] border border-b-0 border-white/[0.08] bg-ink text-bone"
           >
-            {/* Barre haute v8 avec les 5 onglets */}
             <div className="flex h-11 shrink-0 items-center gap-5 border-b border-white/[0.06] bg-ink px-5 sm:px-6">
               <span className="inline-flex items-center gap-2">
                 <svg viewBox="0 0 48 48" className="size-4 text-bone">
@@ -466,9 +461,7 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
               </div>
             </div>
 
-            {/* Contenu Accueil v8 : bandeau correction + bento 8/4 */}
             <div className="flex flex-col gap-3.5 p-4 sm:p-6">
-              {/* Bandeau correction */}
               <div className="flex items-center gap-2.5 rounded-[6px] border border-white/[0.06] bg-night px-3.5 py-2 text-[12px]">
                 <span className="size-1.5 shrink-0 rounded-full bg-ember" />
                 <span className="truncate font-medium text-bone">Tu corriges Camille sur minishell</span>
@@ -476,9 +469,7 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
                 <span className="ml-auto hidden shrink-0 text-[11px] text-[#9A9EA9] md:inline">Ouvrir dans l’intra ↗</span>
               </div>
 
-              {/* Bento 8 / 4 */}
               <div className="grid gap-3.5 lg:grid-cols-12">
-                {/* Carte projet actif */}
                 <div className="surface-v8 flex flex-col justify-between gap-5 rounded-[10px] border border-white/[0.07] bg-night p-5 sm:p-6 lg:col-span-8">
                   <div className="flex flex-col gap-3.5">
                     <div className="flex items-center justify-between gap-3">
@@ -503,7 +494,6 @@ export function Connexion({ retour = null }: { retour?: string | null }) {
                   </div>
                 </div>
 
-                {/* Colonne droite : Blackhole + Objectif RNCP */}
                 <div className="flex flex-col gap-3.5 lg:col-span-4">
                   <div
                     data-anim="ligne-rncp"

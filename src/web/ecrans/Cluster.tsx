@@ -118,7 +118,6 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
     <div className="pb-24 md:pb-12">
       {d.perime && <BandeauDegrade age={d.perime.age} />}
       <main id="contenu-principal" className="mx-auto flex w-full max-w-[1160px] flex-col gap-6 px-5 py-8 md:px-10 md:py-10">
-        {/* En-tete */}
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="flex flex-col gap-1.5">
             <h1 className="titre-point font-titre text-[36px] leading-[38px] font-extrabold tracking-[-0.045em] text-bone lowercase sm:text-[42px] sm:leading-[44px]">
@@ -144,7 +143,6 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
           </div>
         </div>
 
-        {/* Bloc Peer-to-peer sur ton projet */}
         {projetActif && (
           <section className="surface-v8 flex flex-col gap-4 rounded-[10px] border border-white/[0.07] bg-night p-5 md:p-6">
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
@@ -260,7 +258,6 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
           </section>
         )}
 
-        {/* Barre filtres zones + recherche */}
         <section className="flex flex-col gap-4">
           <div className="flex flex-col justify-between gap-3 border-b border-white/[0.06] pb-3 md:flex-row md:items-center md:pb-0">
             <div role="tablist" aria-label="Zones du cluster" className="-mx-5 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
@@ -304,7 +301,6 @@ function Corps({ d, actualisation, actualiser }: { d: Donnees; actualisation: bo
             />
           </div>
 
-          {/* Grille des presents */}
           {d.enLigne.length === 0 ? (
             <p className="py-6 text-[14px] text-mist">Personne n’est connecté au cluster en ce moment.</p>
           ) : visibles.length === 0 ? (

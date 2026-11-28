@@ -65,7 +65,6 @@ function RienAInscrire({ premier }: { premier: LigneProjet | undefined }) {
   )
 }
 
-// Repliee par defaut au-dela de cinq lignes.
 function Inscriptibles({ lignes }: { lignes: LigneProjet[] }) {
   const [ouvert, setOuvert] = useState(false)
   const caches = lignes.slice(VISIBLES)
