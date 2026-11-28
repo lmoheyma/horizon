@@ -370,7 +370,7 @@ ecrans.get(
       validesRecents: valides.slice(0, 5).map((p) => ({ nom: noms.get(p.projetId)!, date: p.marqueA!.toISOString(), note: p.noteFinale })),
       heuresParSemaine: hebdo,
       celebration,
-      courbe: courbeDeNiveau(catalogue, me.projects_users),
+      courbe: courbeDeNiveau(catalogue, me.projects_users, niveau),
     }
   }),
 )

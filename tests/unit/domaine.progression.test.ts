@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { courbeDeNiveau } from '../../src/server/domaine/courbe.js'
+import { niveauDepuisXp } from '../../src/partage/niveau.js'
 import { heuresParSemaine, serieDeJours } from '../../src/server/domaine/serie.js'
 
 test('serieDeJours et heuresParSemaine : serie active, record et 14 jours', () => {
@@ -26,18 +27,21 @@ test('courbeDeNiveau : point initial a 0 puis monte apres chaque validation du c
   const pts = courbeDeNiveau(catalogue, [
     { projetId: 1, statut: 'finished', noteFinale: 100, valide: true, retriableA: null, marqueA: new Date('2026-09-01T10:00:00Z'), creeA: null, cursusIds: [21] },
     { projetId: 2, statut: 'finished', noteFinale: 125, valide: true, retriableA: null, marqueA: new Date('2026-10-15T10:00:00Z'), creeA: null, cursusIds: [21] },
-  ])
+  ], 4.2)
   expect(pts).toHaveLength(3)
   expect(pts[0]!.niveau).toBe(0)
   expect(pts[2]!.niveau).toBeGreaterThan(pts[1]!.niveau)
 })
 
-// Le simulateur arrondit l'XP par projet comme l'intra (xpProjet) : la courbe doit faire pareil.
-// 412 x 87 / 100 = 358,44 : arrondi a 358, soit level 0,77 (0,78 sans arrondi).
-test('courbeDeNiveau : XP arrondi par projet, comme xpProjet', () => {
-  const catalogue = [{ id: 1, nom: 'P', slug: 'p', difficulte: 412, parentId: null, enfantsIds: [], examen: false, solo: true, jours: 7, equipeMax: 1, sujet: null }]
-  const pts = courbeDeNiveau(catalogue, [
-    { projetId: 1, statut: 'finished', noteFinale: 87, valide: true, retriableA: null, marqueA: new Date('2026-09-01T10:00:00Z'), creeA: null, cursusIds: [21] },
-  ])
-  expect(pts.at(-1)!.niveau).toBe(0.77)
+// L'intra compte de l'XP que le catalogue ne voit pas (bonus, arrondis) : la courbe finit au level affiche,
+// les points intermediaires gardent la part d'XP de chaque validation.
+test('courbeDeNiveau : recalee sur le level reel, le dernier point vaut ce level', () => {
+  const catalogue = [
+    { id: 1, nom: 'A', slug: 'a', difficulte: 1000, parentId: null, enfantsIds: [], examen: false, solo: true, jours: 7, equipeMax: 1, sujet: null },
+    { id: 2, nom: 'B', slug: 'b', difficulte: 1000, parentId: null, enfantsIds: [], examen: false, solo: true, jours: 7, equipeMax: 1, sujet: null },
+  ]
+  const miens = [1, 2].map((projetId) => ({ projetId, statut: 'finished', noteFinale: 100, valide: true, retriableA: null, marqueA: new Date(`2026-09-0${projetId}T10:00:00Z`), creeA: null, cursusIds: [21] }))
+  // 2 000 XP au catalogue, 4 000 XP reels : chaque validation compte double.
+  const pts = courbeDeNiveau(catalogue, miens, niveauDepuisXp(4000))
+  expect(pts.map((p) => p.niveau)).toEqual([0, niveauDepuisXp(2000), niveauDepuisXp(4000)])
 })

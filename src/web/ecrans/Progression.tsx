@@ -146,7 +146,7 @@ function Stat({ legende, valeur, detail, accent = false, classe = '' }: { legend
       <dd className={`font-titre text-[28px] leading-none font-extrabold tracking-[-0.04em] tabular-nums md:text-[34px] ${accent ? 'text-ember' : 'text-bone'}`}>
         {valeur}
       </dd>
-      <dd className="font-mono text-[11.5px] text-[#5C606D] tabular-nums">{detail}</dd>
+      <dd className="font-mono text-[11.5px] text-mist tabular-nums">{detail}</dd>
     </div>
   )
 }
@@ -157,14 +157,15 @@ function Heures({ heures: liste }: { heures: number[] }) {
   const max = Math.max(1, ...liste)
   return (
     <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-5 gap-3 font-mono text-[11px] tabular-nums">
+      <div className="grid grid-cols-5 font-mono text-[11px] tabular-nums">
         {liste.map((h, i) => (
-          <span key={i} className={`text-center ${i === liste.length - 1 ? 'text-ember' : 'text-[#5C606D]'}`}>
+          <span key={i} className={`text-center ${i === liste.length - 1 ? 'text-ember' : 'text-mist'}`}>
             {heures.format(h)}&nbsp;h
           </span>
         ))}
       </div>
-      <svg viewBox={`0 0 ${liste.length * 44} 84`} role="img" aria-label="Heures par semaine" className="h-24 w-full">
+      {/* Une colonne de 44 unités par semaine, étirée sur toute la largeur : chaque barre reste sous son étiquette (grilles sans gouttière). */}
+      <svg viewBox={`0 0 ${liste.length * 44} 84`} preserveAspectRatio="none" role="img" aria-label="Heures par semaine" className="h-24 w-full">
         {liste.map((h, i) => {
           const hauteur = Math.max(3, (h / max) * 78)
           return (
@@ -174,15 +175,15 @@ function Heures({ heures: liste }: { heures: number[] }) {
               y={82 - hauteur}
               width="36"
               height={hauteur}
-              rx="3"
+              rx="1.5"
               className={i === liste.length - 1 ? 'fill-ember' : 'fill-bone/20'}
             />
           )
         })}
       </svg>
-      <div className="grid grid-cols-5 gap-3 font-mono text-[10.5px] tabular-nums">
+      <div className="grid grid-cols-5 font-mono text-[10.5px] tabular-nums">
         {liste.map((_, i) => (
-          <span key={i} className={`text-center ${i === liste.length - 1 ? 'text-bone' : 'text-[#5C606D]'}`}>
+          <span key={i} className={`text-center ${i === liste.length - 1 ? 'text-bone' : 'text-mist'}`}>
             {ETIQUETTES_SEMAINES[i] ?? `S-${liste.length - 1 - i}`}
           </span>
         ))}
