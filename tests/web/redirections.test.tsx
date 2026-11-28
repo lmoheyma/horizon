@@ -35,6 +35,9 @@ test.each([
   ['/docs/minishell?x=1#a', '/comprendre/minishell?x=1#a'],
   ['/docs/minishell', '/comprendre/minishell'],
   ['/docs', '/comprendre'],
+  // Un segment decode ne doit ni ajouter une query ni remonter d'un dossier.
+  ['/docs/a%3Fajouter%3Dx', '/comprendre/a%3Fajouter%3Dx'],
+  ['/docs/..%2Fprojets', '/comprendre/..%2Fprojets'],
   ['/agenda', '/'],
   ['/progression', '/progression'],
   ['/cluster', '/cluster'],
